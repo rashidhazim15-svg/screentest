@@ -282,6 +282,7 @@ private final class NativeBridge: NSObject, WKScriptMessageHandler {
             case "start": self.owner?.startNativeCapture()
             case "stop": self.owner?.stopNativeCapture()
             case "notify": self.owner?.notify(body: body["body"] as? String)
+            case "exit": self.owner?.exitToHomeScreen()
             default: break
             }
         }
@@ -289,6 +290,13 @@ private final class NativeBridge: NSObject, WKScriptMessageHandler {
 }
 
 // MARK: - Main controller
+
+/// r136: hide the iOS keyboard accessory bar (arrows/Done strip above the
+/// keyboard) inside the app. Web PWA cannot do this; a WKWebView subclass
+/// returning nil inputAccessoryView is the native way.
+private final class NoAccessoryWebView: WKWebView {
+    override var inputAccessoryView: UIView? { nil }
+}
 
 final class LiveViewController: UIViewController,
                                 SCContentSharingPickerObserver,
@@ -331,7 +339,7 @@ final class LiveViewController: UIViewController,
         config.mediaTypesRequiringUserActionForPlayback = []
         config.defaultWebpagePreferences?.allowsContentJavaScript = true
 
-        webView = WKWebView(frame: .zero, configuration: config)
+        webView = NoAccessoryWebView(frame: .zero, configuration: config)
         webView.isOpaque = true
         webView.backgroundColor = UIColor(hex: "#0d0f14")
         webView.scrollView.backgroundColor = UIColor(hex: "#0d0f14")
@@ -365,6 +373,13 @@ final class LiveViewController: UIViewController,
     }
 
     private func loadPage() {
+        // r136: load the bundled current website (folder reference "web") from
+        // disk so relative styles/scripts/fonts resolve locally, matching the
+        // PWA copy exactly. Fallbacks: flat index.html string load, then remote.
+        if let url = Bundle.main.url(forResource: "index", withExtension: "html", subdirectory: "web") {
+            webView.loadFileURL(url, allowingReadAccessTo: url.deletingLastPathComponent())
+            return
+        }
         guard let path = Bundle.main.path(forResource: "index", ofType: "html"),
               let html = try? String(contentsOfFile: path, encoding: .utf8) else {
             if let url = URL(string: SITE_BASE) {
@@ -373,6 +388,21 @@ final class LiveViewController: UIViewController,
             return
         }
         webView.loadHTMLString(html, baseURL: URL(string: SITE_BASE))
+    }
+
+    // MARK: - Swipe-to-exit
+
+    /// iOS gives apps no public API to terminate themselves. Moving the app to
+    /// the background is the closest equivalent to "close the app": the next
+    /// thing the user sees is the home screen, which is what the swipe asks
+    /// for. Uses the same suspend selector UIKit responds to at runtime.
+    func exitToHomeScreen() {
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.05) {
+            let sel = NSSelectorFromString("suspend")
+            if UIApplication.shared.responds(to: sel) {
+                _ = UIApplication.shared.perform(sel)
+            }
+        }
     }
 
     // MARK: - Notifications

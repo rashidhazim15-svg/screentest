@@ -1,0 +1,1497 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" id="sweepRoot">
+<head>
+<!-- Cache-breaker for devices still running an old build: older copies of the
+     app look for APP_BUILD in the served HTML and reload when it changes.
+     Bump this together with APP_REV / APP_TAG. -->
+<!-- APP_BUILD = 'r136' -->
+<meta charset="UTF-8">
+
+<script>
+/* iOS glass switch — done in JS on purpose.
+   The CSS-only detector `@supports (-webkit-touch-callout: none)` is NOT
+   dependable: on the user's iPhone the whole blur-kill block was skipped, so
+   the live blur never went away. A class on <html> plus inline custom
+   properties cannot be skipped by any @supports evaluation. */
+try {
+  var _d = document.documentElement;
+  var _ios = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+             (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (_ios) {
+    _d.className += (_d.className ? ' ' : '') + 'ios-glass';
+    _d.style.setProperty('--isl-blur', 'none');
+    _d.style.setProperty('--isl-bg', 'rgba(24,26,34,.90)');
+    _d.style.setProperty('--isl-bg-btn', 'rgba(24,26,34,.95)');
+  } else {
+    /* Explicit opt-in for the Android/Xiaomi keyboard glide. iPhone never
+       gets it, even if its user agent is spoofed or a class gets stripped. */
+    _d.className += (_d.className ? ' ' : '') + 'kbd-smooth';
+    /* r101: Android edge-to-edge stage (full-bleed top→bottom like iPhone
+       standalone, no coloured system strips above/below the stage). */
+    if (/Android/i.test(navigator.userAgent || '')) {
+      _d.className += (_d.className ? ' ' : '') + 'android-edge';
+    }
+  }
+} catch (e) {}
+</script>
+
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content, viewport-fit=cover">
+<meta name="theme-color" content="#3C4A34">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="برنامج الحياة الصحية">
+<meta name="application-name" content="برنامج الحياة الصحية">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="apple-touch-icon" sizes="192x192" href="icon-192.png">
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="dns-prefetch" href="https://chatapp-e436f-default-rtdb.firebaseio.com">
+<link rel="dns-prefetch" href="https://itunes.apple.com">
+<link rel="dns-prefetch" href="https://api.deezer.com">
+<link rel="dns-prefetch" href="https://image.pollinations.ai">
+<link rel="dns-prefetch" href="https://text.pollinations.ai">
+<title>برنامج الحياة الصحية</title>
+<!-- r131 first-open restructure: only the body font preloads; the chat CSS
+     (hidden until the chat opens) loads async so the health shell paints
+     with 01-shell alone; 04/05/06 scripts are deferred below. -->
+<link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/almarai-400-arabic.woff2">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="styles/01-shell.css?v=r136">
+<link rel="preload" as="style" href="styles/02-chat.css?v=r136" onload="this.onload=null;this.rel='stylesheet'">
+<link rel="preload" as="style" href="styles/03-overrides.css?v=r136" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="styles/02-chat.css?v=r136"><link rel="stylesheet" href="styles/03-overrides.css?v=r136"></noscript>
+</head>
+<body>
+<svg style="display:none">
+  <symbol id="ic-bowl" viewBox="0 0 40 40">
+    <path d="M5 18h30a15 15 0 01-30 0z"/>
+    <ellipse cx="20" cy="18" rx="15" ry="3" opacity=".5"/>
+    <path d="M14 8c-1.5 2 1 3 0 5M20 6c-1.5 2 1 3 0 5M26 8c-1.5 2 1 3 0 5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" opacity=".7"/>
+  </symbol>
+  <symbol id="ic-egg" viewBox="0 0 40 40">
+    <ellipse cx="20" cy="22" rx="13" ry="15"/>
+    <circle cx="20" cy="20" r="5" fill="#fff" opacity=".85"/>
+  </symbol>
+  <symbol id="ic-wrap" viewBox="0 0 40 40">
+    <path d="M8 14h24l-4 20H12z"/>
+    <path d="M8 14a12 5 0 0124 0" fill="none" stroke="currentColor" stroke-width="3"/>
+  </symbol>
+  <symbol id="ic-fruit" viewBox="0 0 40 40">
+    <circle cx="19" cy="23" r="13"/>
+    <path d="M20 10c0-3 3-4 5-4" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <path d="M20 8c3-2 6 0 6 3-3 1-5-1-6-3z" opacity=".8"/>
+  </symbol>
+  <symbol id="ic-bag" viewBox="0 0 40 40">
+    <path d="M8 15h24l-2 18H10z"/>
+    <path d="M14 15c0-6 3-9 6-9s6 3 6 9" fill="none" stroke="currentColor" stroke-width="3"/>
+  </symbol>
+  <symbol id="ic-noodles" viewBox="0 0 40 40">
+    <path d="M5 20h30a15 12 0 01-30 0z"/>
+    <path d="M11 15c2-3 2-5 0-7M18 15c2-3 2-5 0-7M25 15c2-3 2-5 0-7" stroke="currentColor" stroke-width="2.3" fill="none" stroke-linecap="round" opacity=".8"/>
+  </symbol>
+  <symbol id="ic-coffee" viewBox="0 0 40 40">
+    <path d="M8 14h18v10a9 9 0 01-9 9 9 9 0 01-9-9z"/>
+    <path d="M26 16h3a4 4 0 010 8h-3" fill="none" stroke="currentColor" stroke-width="2.5"/>
+    <path d="M14 10c-1.5-1.5 1-3-0.5-5M20 10c-1.5-1.5 1-3-0.5-5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" opacity=".7"/>
+  </symbol>
+  <symbol id="ic-fry" viewBox="0 0 40 40">
+    <path d="M6 22a14 6 0 0028 0z"/>
+    <path d="M32 20l5-3" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="16" cy="14" r="1.6" opacity=".7"/>
+    <circle cx="22" cy="12" r="1.6" opacity=".7"/>
+    <circle cx="26" cy="15" r="1.6" opacity=".7"/>
+  </symbol>
+  <symbol id="ic-pepper" viewBox="0 0 40 40">
+    <path d="M14 8c3 0 3 3 1 4-6 3-8 10-4 17 3 5 12 6 15-1 3-7-1-14-7-16-2-1-3-2-5-4z"/>
+  </symbol>
+  <symbol id="ic-garlic" viewBox="0 0 40 40">
+    <path d="M20 8c6 0 10 6 10 13s-4 12-10 12-10-5-10-12S14 8 20 8z"/>
+    <path d="M20 8v25M14 14c2 1 2 4 0 5M26 14c-2 1-2 4 0 5M13 22c2 1 2 4 0 5M27 22c-2 1-2 4 0 5" stroke="var(--cream)" stroke-width="1.4" fill="none" opacity=".6"/>
+  </symbol>
+  <symbol id="ic-milk" viewBox="0 0 40 40">
+    <path d="M14 6h12l1 6-3 3v18a2 2 0 01-2 2H18a2 2 0 01-2-2V15l-3-3z"/>
+  </symbol>
+  <symbol id="ic-sugar" viewBox="0 0 40 40">
+    <rect x="7" y="16" width="11" height="11" rx="1.5" transform="rotate(-8 12 21)"/>
+    <rect x="20" y="19" width="11" height="11" rx="1.5" transform="rotate(10 25 24)"/>
+    <rect x="14" y="6" width="11" height="11" rx="1.5" transform="rotate(4 19 11)" opacity=".85"/>
+  </symbol>
+  <symbol id="ic-gum" viewBox="0 0 40 40">
+    <circle cx="15" cy="16" r="9"/>
+    <circle cx="26" cy="25" r="7" opacity=".8"/>
+  </symbol>
+  <symbol id="ic-check" viewBox="0 0 40 40">
+    <circle cx="20" cy="20" r="17" opacity=".18"/>
+    <path d="M12 21l5 5 11-12" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="ic-leaf" viewBox="0 0 40 40">
+    <path d="M8 32C8 16 20 6 34 6c0 16-10 26-26 26z"/>
+    <path d="M10 30C16 22 22 16 32 8" fill="none" stroke="var(--cream)" stroke-width="1.6" opacity=".5"/>
+  </symbol>
+  <symbol id="ic-refresh" viewBox="0 0 40 40">
+    <path d="M9 20a11 11 0 0119-7M31 20a11 11 0 01-19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+    <path d="M28 8v6h-6M12 32v-6h6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+
+  <symbol id="dish-bowl" viewBox="0 0 100 100">
+    <ellipse cx="50" cy="70" rx="40" ry="8" fill="#EFE5CD"/>
+    <path d="M18 45h64a32 25 0 01-64 0z" fill="#D4972A"/>
+    <path d="M18 45h64a32 25 0 01-64 0z" fill="#3C4A34" opacity=".12"/>
+    <ellipse cx="50" cy="45" rx="32" ry="7" fill="#E8B355"/>
+    <circle cx="40" cy="43" r="2.6" fill="#7A3B4A" opacity=".5"/>
+    <circle cx="52" cy="46" r="2.6" fill="#7A3B4A" opacity=".5"/>
+    <circle cx="60" cy="42" r="2.6" fill="#7A3B4A" opacity=".5"/>
+    <path d="M40 26c-2 3 2 4 0 7M50 22c-2 3 2 4 0 7M60 26c-2 3 2 4 0 7" stroke="#3C4A34" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".5"/>
+  </symbol>
+
+  <symbol id="dish-egg" viewBox="0 0 100 100">
+    <ellipse cx="50" cy="72" rx="40" ry="8" fill="#EFE5CD"/>
+    <ellipse cx="50" cy="52" rx="34" ry="20" fill="#FBF7EC" stroke="#DDD0AE" stroke-width="1.5"/>
+    <ellipse cx="46" cy="52" rx="12" ry="11" fill="#D4972A"/>
+    <ellipse cx="42" cy="48" rx="4" ry="3.4" fill="#E8B355" opacity=".7"/>
+    <path d="M70 38c3-4 8-3 9 1" stroke="#4E5D45" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+    <circle cx="76" cy="34" r="2" fill="#4E5D45" opacity=".6"/>
+  </symbol>
+
+  <symbol id="dish-wrap" viewBox="0 0 100 100">
+    <ellipse cx="50" cy="72" rx="40" ry="8" fill="#EFE5CD"/>
+    <ellipse cx="50" cy="50" rx="36" ry="22" fill="#E9C88A"/>
+    <path d="M50 32c14 0 24 8 24 18s-10 18-24 18-24-8-24-18 10-18 24-18z" fill="#D4972A" opacity=".55"/>
+    <path d="M38 44c6-4 18-4 24 0" stroke="#7A3B4A" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".55"/>
+    <circle cx="35" cy="55" r="2.4" fill="#3C4A34" opacity=".5"/>
+    <circle cx="65" cy="55" r="2.4" fill="#3C4A34" opacity=".5"/>
+    <circle cx="50" cy="60" r="2.4" fill="#3C4A34" opacity=".5"/>
+  </symbol>
+
+  <symbol id="dish-fruit" viewBox="0 0 100 100">
+    <path d="M32 30h36l-4 44a10 10 0 01-10 9H46a10 10 0 01-10-9z" fill="#8FAE6E" opacity=".9"/>
+    <path d="M32 30h36" stroke="#3C4A34" stroke-width="3" stroke-linecap="round"/>
+    <rect x="47" y="12" width="6" height="22" rx="3" fill="#D4972A"/>
+    <path d="M56 20c6-3 10 1 9 6-6 1-8-2-9-6z" fill="#4E5D45"/>
+    <ellipse cx="50" cy="46" rx="15" ry="6" fill="#FBF7EC" opacity=".5"/>
+  </symbol>
+
+  <symbol id="dish-milk" viewBox="0 0 100 100">
+    <ellipse cx="50" cy="72" rx="38" ry="8" fill="#EFE5CD"/>
+    <path d="M22 40h56a28 24 0 01-56 0z" fill="#FBF7EC" stroke="#DDD0AE" stroke-width="1.5"/>
+    <path d="M32 40c4 6 4 8 10 8s6-2 10-8 6-8 10-8" stroke="#D4972A" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+    <circle cx="38" cy="34" r="1.6" fill="#7A3B4A" opacity=".6"/>
+    <circle cx="46" cy="30" r="1.6" fill="#7A3B4A" opacity=".6"/>
+    <circle cx="55" cy="33" r="1.6" fill="#7A3B4A" opacity=".6"/>
+    <circle cx="63" cy="29" r="1.6" fill="#7A3B4A" opacity=".6"/>
+  </symbol>
+</svg>
+
+<div class="wrap">
+
+  <div class="hero">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="float-ic" style="top:14px; left:6%;"><svg><use href="#ic-leaf"></use></svg></div>
+    <div class="float-ic" style="bottom:10px; right:8%; animation-delay:1.2s;"><svg><use href="#ic-bowl"></use></svg></div>
+    <div class="float-ic" style="top:40px; right:20%; width:26px; height:26px; animation-delay:2.4s;"><svg><use href="#ic-fruit"></use></svg></div>
+    <div class="eyebrow" id="secretLabel" data-act="secretTap" style="cursor:default; user-select:none;">برنامج صحي</div>
+    <h1 id="secretTitle" data-act="secretTap" style="cursor:default; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none;">خطة حياة صحية</h1>
+    <p>جدول مبني على أوقات الفراغ الحقيقية، مع اقتراحات أكل بسيطة تراعي فقر الدم والكولون العصبي</p>
+  </div>
+
+  <div class="legend">
+    <span id="settingsTrigger" style="user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; cursor:default;">🌿 غني بالحديد</span>
+    <span>💚 لطيف على الكولون</span>
+    <span>🍋 مع فيتامين C لامتصاص أفضل للحديد</span>
+  </div>
+
+  <div class="week-switcher">
+    <div class="week-info">
+      <span class="icon-badge ib-green"><svg class="icon"><use href="#ic-leaf"></use></svg></span>
+      <div>
+        <b id="week-label">الأسبوع ١ من ٤</b>
+        <small>كل أسبوع أكل مختلف، وبعد ٤ أسابيع بيرجع الدور — مش نفس الأكل كل أسبوع</small>
+      </div>
+    </div>
+    <button class="week-btn" id="next-week-btn" type="button">
+      <svg class="icon"><use href="#ic-refresh"></use></svg>
+      الأسبوع الجاي
+    </button>
+  </div>
+
+  <div class="section-title">أيام النادي — الأحد إلى الأربعاء</div>
+  <div class="days">
+
+    <div class="day-card">
+      <div class="day-head"><h3>الأحد</h3><span>يوم ١</span></div>
+      <div class="timeline">
+        <div class="slot"><div class="time">صباحاً</div><div class="what"><b>شي خفيف جداً قبل النادي</b><small>تمرة أو نص موزة + رشفة مي</small></div></div>
+        <div class="slot"><div class="time">١٠ - ١٢</div><div class="what"><b>النادي</b></div></div>
+        <div class="slot"><div class="time">١٢ - ١</div><div class="what"><b>الدواء + الفطور المفيد</b><small>أول أكلة حقيقية باليوم - هون أهم وجبة</small></div></div>
+      </div>
+      <div class="meal-box has-photo" id="meal-1">
+        <div class="meal-photo"><svg><use id="meal-1-photo" href="#dish-bowl"></use></svg></div>
+        <div class="meal-body">
+          <div class="m-title">
+            <span class="meal-text" id="meal-1-title">شوفان بالحليب والعسل والزبيب</span>
+          </div>
+          <small class="meal-desc" id="meal-1-desc">شوفان مطبوخ ومحلى بقليل عسل مع بضع حبات زبيب</small>
+          <div class="tags" id="meal-1-tags"><span class="tag">💚 كولون</span></div>
+        </div>
+      </div>
+      <div class="timeline">
+        <div class="slot"><div class="time">١ - ٥</div><div class="what"><b>شغل البيت</b><small>سناك بالنص: تمرات أو موزة</small></div></div>
+        <div class="slot"><div class="time">٥ - ٨</div><div class="what"><b>وقت فاضي + الدواء الثاني</b></div></div>
+        <div class="slot"><div class="time">٨ - ١١</div><div class="what"><b>تحضير العشاء أو أعمال المنزل</b><small>وقت لترتيب البيت أو تجهيز الأكل</small></div></div>
+      </div>
+      <div class="timeline">
+        <div class="slot"><div class="time">١١ - ١</div><div class="what"><b>وقت فاضي وعشاء (معك / مع الأهل)</b><small>تاكل من أكل البيت العادي هون</small></div></div>
+      </div>
+      <div class="meal-box">
+        <div class="m-title">
+          <span class="icon-badge ib-cream"><svg class="icon"><use href="#ic-bag"></use></svg></span>
+          <span>إذا طلبتوا جاهز</span>
+        </div>
+        <small>صحن حمص أو فتة بسيطة بدل الأرز الدسم - أخف عالكولون</small>
+        <div class="tags"><span class="tag">💚 كولون</span></div>
+      </div>
+      <div class="drink-tip">
+        <span class="icon-badge ib-cream drink-icon"><svg class="icon"><use href="#ic-leaf"></use></svg></span>
+        <span>كمون مغلي، أو ليمون، أو فوار فيتامين سي</span>
+      </div>
+    </div>
+
+    <div class="day-card">
+      <div class="day-head"><h3>الاثنين</h3><span>يوم ٢</span></div>
+      <div class="timeline">
+        <div class="slot"><div class="time">صباحاً</div><div class="what"><b>شي خفيف جداً قبل النادي</b><small>حبة تمر أو بسكوتة شاي بسيطة + مي</small></div></div>
+        <div class="slot"><div class="time">١٠ - ١٢</div><div class="what"><b>النادي</b></div></div>
+        <div class="slot"><div class="time">١٢ - ١</div><div class="what"><b>الدواء + الفطور المفيد</b><small>أول أكلة حقيقية باليوم - هون أهم وجبة</small></div></div>
+      </div>
+      <div class="meal-box has-photo" id="meal-2">
+        <div class="meal-photo"><svg><use id="meal-2-photo" href="#dish-bowl"></use></svg></div>
+        <div class="meal-body">
+          <div class="m-title">
+            <span class="meal-text" id="meal-2-title">شوربة عدس أصفر ناعمة بالليمون</span>
+          </div>
+          <small class="meal-desc" id="meal-2-desc">مطحونة خفيفة مع عصرة ليمون حامض</small>
+          <div class="tags" id="meal-2-tags"><span class="tag">🌿 حديد</span><span class="tag">🍋</span></div>
+        </div>
+      </div>
+      <div class="timeline">
+        <div class="slot"><div class="time">١ - ٥</div><div class="what"><b>شغل البيت</b><small>سناك: خيار وجزر</small></div></div>
+        <div class="slot"><div class="time">٥ - ٨</div><div class="what"><b>وقت فاضي + الدواء الثاني</b></div></div>
+        <div class="slot"><div class="time">٨ - ١١</div><div class="what"><b>تحضير العشاء أو أعمال المنزل</b><small>وقت لترتيب البيت أو تجهيز الأكل</small></div></div>
+      </div>
+      <div class="timeline">
+        <div class="slot"><div class="time">١١ - ١</div><div class="what"><b>وقت فاضي وعشاء (معك / مع الأهل)</b><small>تاكل من أكل البيت العادي هون</small></div></div>
+      </div>
+      <div class="meal-box">
+        <div class="m-title">
+          <span class="icon-badge ib-cream"><svg class="icon"><use href="#ic-bag"></use></svg></span>
+          <span>إذا طلبتوا جاهز</span>
+        </div>
+        <small>صحن سلطة كبيرة + قطعة وحدة بدل ما تعتمد على الجاهز لحالها</small>
+        <div class="tags"><span class="tag">💚 كولون</span></div>
+      </div>
+      <div class="drink-tip">
+        <span class="icon-badge ib-cream drink-icon"><svg class="icon"><use href="#ic-leaf"></use></svg></span>
+        <span>كمون مغلي، أو ليمون، أو فوار فيتامين سي</span>
+      </div>
+    </div>
+
+    <div class="day-card">
+      <div class="day-head"><h3>الثلاثاء</h3><span>يوم ٣</span></div>
+      <div class="timeline">
+        <div class="slot"><div class="time">صباحاً</div><div class="what"><b>شي خفيف جداً قبل النادي</b><small>نص موزة أو قطعة تمر + مي</small></div></div>
+        <div class="slot"><div class="time">١٠ - ١٢</div><div class="what"><b>النادي</b></div></div>
+        <div class="slot"><div class="time">١٢ - ١</div><div class="what"><b>الدواء + الفطور المفيد</b><small>أول أكلة حقيقية باليوم - هون أهم وجبة</small></div></div>
+      </div>
+      <div class="meal-box has-photo" id="meal-3">
+        <div class="meal-photo"><svg><use id="meal-3-photo" href="#dish-egg"></use></svg></div>
+        <div class="meal-body">
+          <div class="m-title">
+            <span class="meal-text" id="meal-3-title">بيض أومليت بالسبانخ</span>
+          </div>
+          <small class="meal-desc" id="meal-3-desc">سبانخ مفرومة ومطبوخة جيداً بزيت الزيتون</small>
+          <div class="tags" id="meal-3-tags"><span class="tag">🌿 حديد</span></div>
+        </div>
+      </div>
+      <div class="timeline">
+        <div class="slot"><div class="time">١ - ٥</div><div class="what"><b>شغل البيت</b><small>سناك: علبة زبادي</small></div></div>
+        <div class="slot"><div class="time">٥ - ٨</div><div class="what"><b>وقت فاضي + الدواء الثاني</b></div></div>
+        <div class="slot"><div class="time">٨ - ١١</div><div class="what"><b>تحضير العشاء أو أعمال المنزل</b><small>وقت لترتيب البيت أو تجهيز الأكل</small></div></div>
+      </div>
+      <div class="timeline">
+        <div class="slot"><div class="time">١١ - ١</div><div class="what"><b>وقت فاضي وعشاء (معك / مع الأهل)</b><small>تاكل من أكل البيت العادي هون</small></div></div>
+      </div>
+      <div class="meal-box">
+        <div class="m-title">
+          <span class="icon-badge ib-cream"><svg class="icon"><use href="#ic-bag"></use></svg></span>
+          <span>إذا طلبتوا جاهز</span>
+        </div>
+        <small>ساندويش مشوي (مش مقلي) بديل أخف</small>
+        <div class="tags"><span class="tag">💚 كولون</span></div>
+      </div>
+      <div class="drink-tip">
+        <span class="icon-badge ib-cream drink-icon"><svg class="icon"><use href="#ic-leaf"></use></svg></span>
+        <span>كمون مغلي، أو ليمون، أو فوار فيتامين سي</span>
+      </div>
+    </div>
+
+    <div class="day-card">
+      <div class="day-head"><h3>الأربعاء</h3><span>يوم ٤</span></div>
+      <div class="timeline">
+        <div class="slot"><div class="time">صباحاً</div><div class="what"><b>شي خفيف جداً قبل النادي</b><small>تمرة أو رشفة عصير طبيعي + مي</small></div></div>
+        <div class="slot"><div class="time">١٠ - ١٢</div><div class="what"><b>النادي</b></div></div>
+        <div class="slot"><div class="time">١٢ - ١</div><div class="what"><b>الدواء + الفطور المفيد</b><small>أول أكلة حقيقية باليوم - هون أهم وجبة</small></div></div>
+      </div>
+      <div class="meal-box has-photo" id="meal-4">
+        <div class="meal-photo"><svg><use id="meal-4-photo" href="#dish-bowl"></use></svg></div>
+        <div class="meal-body">
+          <div class="m-title">
+            <span class="meal-text" id="meal-4-title">فول مدمس مهروس ومصفى</span>
+          </div>
+          <small class="meal-desc" id="meal-4-desc">متبل بكمون وزيت زيتون مع خبز أسمر</small>
+          <div class="tags" id="meal-4-tags"><span class="tag">🌿 حديد</span><span class="tag">💚 كولون</span></div>
+        </div>
+      </div>
+      <div class="timeline">
+        <div class="slot"><div class="time">١ - ٥</div><div class="what"><b>شغل البيت</b><small>سناك: تفاحة</small></div></div>
+        <div class="slot"><div class="time">٥ - ٨</div><div class="what"><b>وقت فاضي + الدواء الثاني</b></div></div>
+        <div class="slot"><div class="time">٨ - ١١</div><div class="what"><b>تحضير العشاء أو أعمال المنزل</b><small>وقت لترتيب البيت أو تجهيز الأكل</small></div></div>
+      </div>
+      <div class="timeline">
+        <div class="slot"><div class="time">١١ - ١</div><div class="what"><b>وقت فاضي وعشاء (معك / مع الأهل)</b><small>تاكل من أكل البيت العادي هون</small></div></div>
+      </div>
+      <div class="meal-box">
+        <div class="m-title">
+          <span class="icon-badge ib-cream"><svg class="icon"><use href="#ic-bag"></use></svg></span>
+          <span>إذا طلبتوا جاهز</span>
+        </div>
+        <small>مناقيش زعتر بدل اللحمة أو الجبنة الدسمة - أخف عالمعدة</small>
+        <div class="tags"><span class="tag">💚 كولون</span></div>
+      </div>
+      <div class="drink-tip">
+        <span class="icon-badge ib-cream drink-icon"><svg class="icon"><use href="#ic-leaf"></use></svg></span>
+        <span>كمون مغلي، أو ليمون، أو فوار فيتامين سي</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="section-title">أيام بيت الجد — الخميس، الجمعة، السبت</div>
+  <div class="jeddo-lead">
+    <span class="icon-badge ib-cream"><svg class="icon"><use href="#ic-leaf"></use></svg></span>
+    <span>بهاي الأيام مش لازم جدول صارم — بس خيارات سريعة سهلة التحضير حتى لو ما في وقت طبخ، تبعدها عن الأكل الجاهز وقت الاستعجال.</span>
+  </div>
+  <div class="jeddo-chips">
+
+    <div class="chip-card">
+      <span class="icon-badge ib-mustard"><svg class="icon"><use href="#ic-egg"></use></svg></span>
+      <div class="chip-title">بيض مسلوق محضّر مسبقاً</div>
+      <div class="chip-desc">يتاكل مع خبز في أي وقت بدون تحضير</div>
+      <div class="tags"><span class="tag">🌿 حديد</span></div>
+    </div>
+
+    <div class="chip-card">
+      <span class="icon-badge ib-mustard"><svg class="icon"><use href="#ic-wrap"></use></svg></span>
+      <div class="chip-title">سندويشة حمص أو لبنة</div>
+      <div class="chip-desc">جاهزة بدقيقتين، خيار سريع بين الزيارة والراحة</div>
+      <div class="tags"><span class="tag">💚 كولون</span></div>
+    </div>
+
+    <div class="chip-card">
+      <span class="icon-badge ib-mustard"><svg class="icon"><use href="#ic-bowl"></use></svg></span>
+      <div class="chip-title">سلطة عدس محضّرة من البيت</div>
+      <div class="chip-desc">تتحمل التخزين، تاخدها معها جاهزة</div>
+      <div class="tags"><span class="tag">🌿 حديد</span></div>
+    </div>
+
+    <div class="chip-card">
+      <span class="icon-badge ib-mustard"><svg class="icon"><use href="#ic-fruit"></use></svg></span>
+      <div class="chip-title">فواكه متوفرة</div>
+      <div class="chip-desc">كسناك بين الأوقات بدل الوجبات الجاهزة</div>
+      <div class="tags"><span class="tag">💚 كولون</span></div>
+    </div>
+
+  </div>
+
+  <div class="section-title">أكلات يومية بتهيّج الكولون العصبي — وبدائلها</div>
+  <div class="harm-intro">
+    هاي أكتر الأشياء يلي بتتاكل يومياً بشكل عادي بس بتزيد التشنج والانتفاخ عند الكولون العصبي. مو لازم نلغيها بشكل قاسي دفعة وحدة، بس كل ما قللنا منها كل ما ارتاحت أكتر.
+  </div>
+  <div class="harm-grid">
+
+    <div class="harm-card">
+      <div class="bad">
+        <span class="icon-badge ib-plum"><svg class="icon"><use href="#ic-fry"></use></svg></span>
+        <span class="tag-label">مضر ❌</span>
+        <div class="food-name">المشروبات الغازية</div>
+        <div class="reason">الغازات فيها بتنفخ الكولون مباشرة وبتزيد التشنج بعد الأكل</div>
+      </div>
+      <div class="swap-badge">⟷</div>
+      <div class="good">
+        <span class="icon-badge ib-green"><svg class="icon"><use href="#ic-check"></use></svg></span>
+        <span class="tag-label">البديل ✅</span>
+        <div class="food-name">مي وليمون بالنعناع</div>
+        <div class="alt-desc">أو شاي بابونج أو يانسون بعد الأكل، بيهدي المعدة بدل ما ينفخها</div>
+      </div>
+    </div>
+
+    <div class="harm-card">
+      <div class="bad">
+        <span class="icon-badge ib-plum"><svg class="icon"><use href="#ic-noodles"></use></svg></span>
+        <span class="tag-label">مضر ❌</span>
+        <div class="food-name">النودلز الجاهزة (إندومي) والأكل شديد التصنيع</div>
+        <div class="reason">مليانة ملح ومواد حافظة وفقيرة بأي فايدة، وبتهيج جدار الأمعاء مع الوقت</div>
+      </div>
+      <div class="swap-badge">⟷</div>
+      <div class="good">
+        <span class="icon-badge ib-green"><svg class="icon"><use href="#ic-check"></use></svg></span>
+        <span class="tag-label">البديل ✅</span>
+        <div class="food-name">شعرية أو معكرونة بمرقة بيت بسيطة</div>
+        <div class="alt-desc">نفس فكرة الوجبة السريعة بس بمكونات حقيقية</div>
+      </div>
+    </div>
+
+    <div class="harm-card">
+      <div class="bad">
+        <span class="icon-badge ib-plum"><svg class="icon"><use href="#ic-coffee"></use></svg></span>
+        <span class="tag-label">مضر ❌</span>
+        <div class="food-name">القهوة الكتيرة عالريق</div>
+        <div class="reason">الكافيين الزايد ع معدة فاضية بحفز الأمعاء وبيسبب تشنج وإسهال</div>
+      </div>
+      <div class="swap-badge">⟷</div>
+      <div class="good">
+        <span class="icon-badge ib-green"><svg class="icon"><use href="#ic-check"></use></svg></span>
+        <span class="tag-label">البديل ✅</span>
+        <div class="food-name">كوب مي دافي، والقهوة بعد الأكل بكمية قليلة</div>
+        <div class="alt-desc">مش لازم نلغيها، بس نأخرها ونقللها</div>
+      </div>
+    </div>
+
+    <div class="harm-card">
+      <div class="bad">
+        <span class="icon-badge ib-plum"><svg class="icon"><use href="#ic-fry"></use></svg></span>
+        <span class="tag-label">مضر ❌</span>
+        <div class="food-name">المقالي اليومية</div>
+        <div class="reason">الدسم الزايد بيبطي الهضم وبيسبب ثقل وانتفاخ وألم بعد الأكل</div>
+      </div>
+      <div class="swap-badge">⟷</div>
+      <div class="good">
+        <span class="icon-badge ib-green"><svg class="icon"><use href="#ic-check"></use></svg></span>
+        <span class="tag-label">البديل ✅</span>
+        <div class="food-name">نفس الأكل بس مشوي أو بالفرن</div>
+        <div class="alt-desc">حتى البطاطا والدجاج - نفس الطعم تقريباً بدسم أقل</div>
+      </div>
+    </div>
+
+    <div class="harm-card">
+      <div class="bad">
+        <span class="icon-badge ib-plum"><svg class="icon"><use href="#ic-pepper"></use></svg></span>
+        <span class="tag-label">مضر ❌</span>
+        <div class="food-name">التوابل الحارة جداً (شطة، فلفل حار)</div>
+        <div class="reason">بتهيج جدار الأمعاء مباشرة وبتسبب حرقة وألم بطن</div>
+      </div>
+      <div class="swap-badge">⟷</div>
+      <div class="good">
+        <span class="icon-badge ib-green"><svg class="icon"><use href="#ic-check"></use></svg></span>
+        <span class="tag-label">البديل ✅</span>
+        <div class="food-name">بهارات خفيفة كالكمون والزعتر والكزبرة</div>
+        <div class="alt-desc">بتعطي طعم منيح بدون تهييج</div>
+      </div>
+    </div>
+
+    <div class="harm-card">
+      <div class="bad">
+        <span class="icon-badge ib-plum"><svg class="icon"><use href="#ic-garlic"></use></svg></span>
+        <span class="tag-label">مضر ❌</span>
+        <div class="food-name">الثوم والبصل النيء بكمية كبيرة</div>
+        <div class="reason">من أكتر الأشياء يلي بتسبب غازات وانتفاخ عند الكولون العصبي تحديداً</div>
+      </div>
+      <div class="swap-badge">⟷</div>
+      <div class="good">
+        <span class="icon-badge ib-green"><svg class="icon"><use href="#ic-check"></use></svg></span>
+        <span class="tag-label">البديل ✅</span>
+        <div class="food-name">نفس النكهة بس مطبوخة أو مقلية خفيف</div>
+        <div class="alt-desc">الطبخ بيقلل من تأثيرها المهيج</div>
+      </div>
+    </div>
+
+    <div class="harm-card">
+      <div class="bad">
+        <span class="icon-badge ib-plum"><svg class="icon"><use href="#ic-milk"></use></svg></span>
+        <span class="tag-label">مضر ❌</span>
+        <div class="food-name">الحليب كامل الدسم ومشتقاته الدسمة</div>
+        <div class="reason">كتير من مرضى الكولون العصبي عندهم حساسية خفيفة عليه بتزيد الانتفاخ</div>
+      </div>
+      <div class="swap-badge">⟷</div>
+      <div class="good">
+        <span class="icon-badge ib-green"><svg class="icon"><use href="#ic-check"></use></svg></span>
+        <span class="tag-label">البديل ✅</span>
+        <div class="food-name">حليب أو لبن قليل الدسم، أو لبنة بكمية معتدلة</div>
+        <div class="alt-desc">بتضل تاخد الكالسيوم بدون ما تثقل معدتها</div>
+      </div>
+    </div>
+
+    <div class="harm-card">
+      <div class="bad">
+        <span class="icon-badge ib-plum"><svg class="icon"><use href="#ic-sugar"></use></svg></span>
+        <span class="tag-label">مضر ❌</span>
+        <div class="food-name">السكر الزائد والحلويات الكتيرة</div>
+        <div class="reason">بيغير توازن البكتيريا النافعة بالأمعاء وبيزيد الالتهاب مع الوقت</div>
+      </div>
+      <div class="swap-badge">⟷</div>
+      <div class="good">
+        <span class="icon-badge ib-green"><svg class="icon"><use href="#ic-check"></use></svg></span>
+        <span class="tag-label">البديل ✅</span>
+        <div class="food-name">تمر أو فاكهة طازة</div>
+        <div class="alt-desc">حلو طبيعي وبنفس الوقت مفيد لفقر الدم</div>
+      </div>
+    </div>
+
+    <div class="harm-card">
+      <div class="bad">
+        <span class="icon-badge ib-plum"><svg class="icon"><use href="#ic-gum"></use></svg></span>
+        <span class="tag-label">مضر ❌</span>
+        <div class="food-name">العلكة والمشروبات "الدايت" الخالية من السكر</div>
+        <div class="reason">فيها محليات صناعية (سوربيتول) بتسبب غازات وإسهال عند كتير ناس</div>
+      </div>
+      <div class="swap-badge">⟷</div>
+      <div class="good">
+        <span class="icon-badge ib-green"><svg class="icon"><use href="#ic-check"></use></svg></span>
+        <span class="tag-label">البديل ✅</span>
+        <div class="food-name">مي عادية أو عصير طبيعي مخفف بالمي</div>
+        <div class="alt-desc">بسيط ومرتاح على المعدة</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="balance-note">
+    ⚖️ ملاحظة مهمة: العدس والفول والحمص مفيدين كتير لفقر الدم، بس أكل طبق كبير منهم دفعة وحدة ممكن يسبب انتفاخ. الحل مش إلغاؤهم، إنما كمية معتدلة، منقوعين ومطبوخين منيح، وتوزيعها على الأسبوع أفضل من تكديسها بيوم واحد.
+  </div>
+
+  <div class="section-title">مستلزمات تحضير وجبات الفطور</div>
+  <div class="harm-intro">
+    كل هاي المكونات بتستخدم بأكتر من وصفة بالجدول فوق - مش لازم تشتروا كل إشي دفعة وحدة، ممكن توفروها تدريجياً.
+  </div>
+  <div class="needs-grid">
+
+    <div class="need-card">
+      <div class="need-head">
+        <span class="icon-badge ib-mustard"><svg class="icon"><use href="#ic-bowl"></use></svg></span>
+        <span class="need-title">بقوليات ونشويات أساسية</span>
+      </div>
+      <div class="need-list">
+        <span class="need-item">خبز أسمر</span>
+        <span class="need-item">شوفان</span>
+        <span class="need-item">عدس أصفر</span>
+        <span class="need-item">فول مدمس</span>
+        <span class="need-item">حمص حب</span>
+        <span class="need-item">بطاطا</span>
+      </div>
+    </div>
+
+    <div class="need-card">
+      <div class="need-head">
+        <span class="icon-badge ib-mustard"><svg class="icon"><use href="#ic-egg"></use></svg></span>
+        <span class="need-title">بروتينات وألبان</span>
+      </div>
+      <div class="need-list">
+        <span class="need-item">بيض</span>
+        <span class="need-item">حليب</span>
+        <span class="need-item">لبن زبادي</span>
+        <span class="need-item">لبنة</span>
+        <span class="need-item">جبنة بيضاء / جبن قريش</span>
+      </div>
+    </div>
+
+    <div class="need-card">
+      <div class="need-head">
+        <span class="icon-badge ib-mustard"><svg class="icon"><use href="#ic-leaf"></use></svg></span>
+        <span class="need-title">خضار طازجة</span>
+      </div>
+      <div class="need-list">
+        <span class="need-item">سبانخ طازجة</span>
+        <span class="need-item">بقدونس</span>
+        <span class="need-item">خيار</span>
+        <span class="need-item">ليمون حامض</span>
+        <span class="need-item">موز</span>
+      </div>
+    </div>
+
+    <div class="need-card">
+      <div class="need-head">
+        <span class="icon-badge ib-mustard"><svg class="icon"><use href="#ic-fruit"></use></svg></span>
+        <span class="need-title">مغذيات مكمّلة لفقر الدم</span>
+      </div>
+      <div class="need-list">
+        <span class="need-item">زبيب</span>
+        <span class="need-item">سمسم محمص</span>
+        <span class="need-item">حبة البركة</span>
+        <span class="need-item">زيتون</span>
+      </div>
+    </div>
+
+    <div class="need-card">
+      <div class="need-head">
+        <span class="icon-badge ib-mustard"><svg class="icon"><use href="#ic-bag"></use></svg></span>
+        <span class="need-title">زيوت ومطيبات</span>
+      </div>
+      <div class="need-list">
+        <span class="need-item">زيت زيتون</span>
+        <span class="need-item">طحينة سمسم</span>
+        <span class="need-item">عسل طبيعي</span>
+        <span class="need-item">دبس تمر</span>
+        <span class="need-item">كمون مطحون</span>
+        <span class="need-item">ملح</span>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    ملاحظة: هاي الأفكار للدعم الغذائي العام، ومش بديل عن متابعة دكتور أو أخصائي تغذية لحالتها الخاصة.<br>
+    فيتامين C (ليمون، بندورة، برتقال) مع الوجبات الغنية بالحديد بيساعد الجسم يمتصه أحسن.
+  </footer>
+
+</div>
+
+<script src="scripts/01-health-data.js?v=r136"></script>
+
+
+
+
+
+  <div id="rolePick" role="dialog" aria-label="اختيار المستخدم">
+    <button class="rp-x" type="button" data-act="closeRolePick" aria-label="إغلاق"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.4 6.4 17.6 17.6M17.6 6.4 6.4 17.6" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg></button>
+    <div class="rp-card">
+      <span class="rp-badge">أول دخول</span>
+      <h2>مين انت؟</h2>
+      <p>اختَر هلق وبس — بيظل اسمك مثبّت على هالجهاز وما بيتغيّر.</p>
+      <div class="rp-btns">
+        <button type="button" data-role="A"><b>A</b><span>المستخدم الأول</span></button>
+        <button type="button" data-role="B"><b>B</b><span>المستخدم الثاني</span></button>
+      </div>
+      <small class="rp-hint">لما تخلّصوا التسمية، بيولّع بالاسم اللي حطّيته انت وهي بالإعدادات.</small>
+    </div>
+  </div>
+<div id="chatBox">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="igFlame" x="-50%" y="-40%" width="200%" height="180%"><feTurbulence type="fractalNoise" baseFrequency="0.03 0.06" numOctaves="2" seed="4" result="n"><animate attributeName="baseFrequency" dur="2.4s" values="0.03 0.06;0.04 0.08;0.03 0.06" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="14" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+
+  <div id="chatHeader">
+    <div class="ch-id" id="chId">
+      <span class="ch-ava" id="chAva"></span>
+      <span class="ch-meta">
+        <strong id="chNick"></strong>
+        <small id="statusText"><i class="st-dot"></i><span id="statusTxt">جارٍ الاتصال…</span></small>
+        <small id="devStatus"></small>
+      </span>
+    </div>
+    <div class="header-actions">
+      <button id="cinemaBtn" data-act="openCinemaModal" aria-label="مشاهدة معاً" title="مشاهدة معاً"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2.8" y="6.4" width="18.4" height="13.6" rx="2.5" stroke="currentColor" stroke-width="1.7"/><path d="M3 10.3h18" stroke="currentColor" stroke-width="1.7"/><path d="M7.6 6.6 5.7 10.2M12.1 6.6l-1.9 3.6M16.6 6.6l-1.9 3.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M10.4 13.4v3.8l3.4-1.9z" fill="currentColor"/></svg></button>
+      <button id="gamesBtn" data-act="openGamesModal" aria-label="الألعاب" title="الألعاب"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7.5 8h9a5 5 0 0 1 4.9 4l.6 3.9a2.6 2.6 0 0 1-4.6 2l-1-1.4a2 2 0 0 0-1.6-.8H9.2a2 2 0 0 0-1.6.8l-1 1.4a2.6 2.6 0 0 1-4.6-2l.6-3.9A5 5 0 0 1 7.5 8Z" stroke="currentColor" stroke-width="1.7"/><path d="M8 11.6h2.6M9.3 10.3v2.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="15.6" cy="11.4" r="1.15" fill="currentColor"/><circle cx="17.9" cy="13.4" r="1.15" fill="currentColor"/></svg></button>
+      <button id="chatClose" data-act="chatCloseAction" aria-label="إغلاق"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.4 6.4 17.6 17.6M17.6 6.4 6.4 17.6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+
+  <button type="button" id="streakBtn" class="streak-pill" data-act="streakInfo" hidden aria-label="ستريك الصور" title="ستريك الصور"><span class="st-flame" aria-hidden="true">🔥</span><span id="streakNum">0</span></button>
+
+  <div id="watchSection">
+    <button id="watchClose" class="watch-x" data-act="closeWatch" aria-label="إغلاق السينما"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.4 6.4 17.6 17.6M17.6 6.4 6.4 17.6" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg></button>
+    <div id="stageId" aria-hidden="true">
+      <span class="si-ava" id="siAva"></span>
+      <span class="si-meta"><strong id="siNick"></strong><small id="siStatus"><i class="st-dot"></i><span id="siStatusTxt">جارٍ الاتصال…</span></small></span>
+      <button id="stageChatX" class="stage-chatx" type="button" data-act="hideWatchChat" aria-label="إخفاء الدردشة"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.4 6.4 17.6 17.6M17.6 6.4 6.4 17.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    </div>
+    <button id="stageClose" class="stage-x" data-act="closeWatch" aria-label="إغلاق"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.4 6.4 17.6 17.6M17.6 6.4 6.4 17.6" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg></button>
+    <button id="streamMute" class="stage-mute" type="button" data-act="toggleStreamMute" aria-label="كتم صوت البث">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path class="sm-wave" d="M15.5 8.5a5 5 0 0 1 0 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="sm-wave" d="M18.2 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="sm-cross" d="m16 9 5 5M21 9l-5 5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+    </button>
+    <button id="streamFs" class="stage-mute" type="button" data-act="toggleStreamFullscreen" aria-label="تكبير الشاشة" title="تكبير الشاشة">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path class="fs-open" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+        <path class="fs-close" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+    <button id="chatCallout" class="chatCallout" type="button" data-act="showWatchChat" aria-label="إظهار الدردشة"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 11.5c0 3.9-3.6 7-8 7-1 0-2-.2-2.9-.5L4 20l1.2-3.4C4.4 15.4 4 13.5 4 11.5c0-3.9 3.6-7 8-7s8 3.1 8 7Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg></button>
+    <div id="screenBar"><span>أنت تشارك شاشتك الآن</span><button data-act="stopScreenShare">إيقاف المشاركة</button></div>
+    <div id="screenWrap">
+      <video id="ambLight" muted playsinline></video>
+      <video id="screenVideo" autoplay playsinline webkit-playsinline x-webkit-airplay="deny" disablepictureinpicture disableremoteplayback muted></video>
+      <div id="screenMsg">جارٍ الاتصال بالشاشة المشتركة…</div>
+      <div id="mmBadge" hidden>🎬 وضع الفلم — البث مفلتر</div>
+    </div>
+    <div id="ytWrap">
+      <div id="ytPlayer"></div>
+    </div>
+    <div id="viewEdge" aria-hidden="true"></div>
+  </div>
+
+  <div id="messagesList"><div id="typingRow" class="chat-row other" aria-hidden="true"><div class="typing-bubble"><i></i><i></i><i></i></div></div><div id="recRow" class="chat-row other" aria-hidden="true"><div class="rec-bubble"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="9.2" y="3" width="5.6" height="10.4" rx="2.8" stroke="currentColor" stroke-width="1.9"/><path d="M5.6 11.4a6.4 6.4 0 0 0 12.8 0M12 17.8V21M8.6 21h6.8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><span>يسجّل صوتاً…</span><span class="rec-wave" aria-hidden="true"><i></i><i></i><i></i></span></div></div></div>
+
+  <div id="pinBar" role="button" tabindex="0" aria-label="رسالة مثبتة" data-act="jumpToPinned">
+    <span class="pin-ic"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.6 3.6 20.4 9.4l-3.1 1.2-3.5 3.5-1 4.2-2.1-2.1-4.1 4.1-1.4-1.4 4.1-4.1-2.1-2.1 4.2-1 3.5-3.5 1.2-3.1Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span>
+    <span class="pin-tx"><b>رسالة مثبتة</b><span id="pinBarTxt"></span></span>
+    <button class="pin-x" type="button" data-act="unpinMsg" aria-label="إلغاء التثبيت"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.4 6.4 17.6 17.6M17.6 6.4 6.4 17.6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+  </div>
+
+  <button id="scrollDownBtn" type="button" data-act="scrollChatBottom" data-arg1="true" aria-label="النزول لآخر الرسائل">
+    <span class="sd-badge" id="scrollDownBadge">0</span>
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4.5v14M5.8 12.5 12 18.7l6.2-6.2" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+
+
+  <div id="replyPreview">
+    <div class="rp-body"><b id="replyUser"></b><span id="replyText"></span></div>
+    <button data-act="cancelReply" aria-label="إلغاء الرد"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.4 6.4 17.6 17.6M17.6 6.4 6.4 17.6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></button>
+  </div>
+
+  <div id="floatBar">
+    <button id="fbGames" type="button" data-act="openGamesModal" aria-label="الألعاب" title="الألعاب"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7.5 8h9a5 5 0 0 1 4.9 4l.6 3.9a2.6 2.6 0 0 1-4.6 2l-1-1.4a2 2 0 0 0-1.6-.8H9.2a2 2 0 0 0-1.6.8l-1 1.4a2.6 2.6 0 0 1-4.6-2l.6-3.9A5 5 0 0 1 7.5 8Z" stroke="currentColor" stroke-width="1.7"/><path d="M8 11.6h2.6M9.3 10.3v2.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="15.6" cy="11.4" r="1.15" fill="currentColor"/><circle cx="17.9" cy="13.4" r="1.15" fill="currentColor"/></svg></button>
+    <button id="fbCinema" type="button" data-act="openCinemaModal" aria-label="مشاهدة معاً" title="مشاهدة معاً"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2.8" y="6.4" width="18.4" height="13.6" rx="2.5" stroke="currentColor" stroke-width="1.7"/><path d="M3 10.3h18" stroke="currentColor" stroke-width="1.7"/><path d="M7.6 6.6 5.7 10.2M12.1 6.6l-1.9 3.6M16.6 6.6l-1.9 3.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M10.4 13.4v3.8l3.4-1.9z" fill="currentColor"/></svg></button>
+    <button id="fbClose" type="button" data-act="fbCloseAction" aria-label="إغلاق"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.4 6.4 17.6 17.6M17.6 6.4 6.4 17.6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></button>
+  </div>
+
+  <div id="chatComposer">
+    <button id="attachBtn" type="button" aria-label="هدايا وتأثيرات" title="هدية · قلوب · نار"><span class="a-plus">+</span><svg class="a-gift" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.4" y="9.6" width="17.2" height="10.8" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M2.6 9.6h18.8v1.5H2.6z" fill="currentColor"/><path d="M12 9.8v10.4" stroke="currentColor" stroke-width="1.7"/><path d="M12 9.4C10.8 6.3 9.6 5 8.2 5a2.1 2.1 0 0 0 0 4.2M12 9.4C13.2 6.3 14.4 5 15.8 5a2.1 2.1 0 0 1 0 4.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+    <input type="file" id="mediaPick" accept="image/*,video/*" multiple class="offscreen-file">
+    <input type="text" id="chatInput" placeholder="اكتب رسالة… أو / للمساعد" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="send" />
+    <div id="recBar">
+      <button id="recCancel" type="button" aria-label="إلغاء التسجيل"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M9.5 7V5.2A1.2 1.2 0 0 1 10.7 4h2.6a1.2 1.2 0 0 1 1.2 1.2V7M6.3 7l.9 12.1a1.6 1.6 0 0 0 1.6 1.5h6.4a1.6 1.6 0 0 0 1.6-1.5L17.7 7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <span class="rec-dot"></span><span id="recTime">0:00</span>
+      <span class="rec-hint">جاري التسجيل…</span>
+      <button id="recFilterBtn" type="button" aria-pressed="false" title="فلترة الصوت أثناء التسجيل (RNNoise)">مفلتر</button>
+    </div>
+    <button id="micBtn" type="button" aria-label="تسجيل صوتي" title="تسجيل صوتي"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="9.2" y="3" width="5.6" height="10.4" rx="2.8" stroke="currentColor" stroke-width="1.7"/><path d="M5.6 11.4a6.4 6.4 0 0 0 12.8 0M12 17.8V21M8.6 21h6.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+    <button id="chatSend" type="button" aria-label="إرسال (اضغط مطولاً للتأثيرات)"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.2 11.6 20 4.4 12.6 20l-1.9-6.3z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></button>
+  </div>
+
+  <div id="capsuleDock" aria-live="polite">
+    <div id="capShell" class="cap-shell tip" role="button" tabindex="0" aria-label="كبسولة الزمن — اضغط للإبراز، واضغط مطولاً للسحب">
+      <span class="cap-halo"></span>
+      <span class="cap-float">
+        <span class="cap-half l"><span class="cap-fill"><span class="cap-wave"></span><i class="cap-bubble"></i><i class="cap-bubble"></i><i class="cap-bubble"></i></span></span>
+        <span class="cap-half r"><span class="cap-fill"><span class="cap-wave"></span><i class="cap-bubble"></i><i class="cap-bubble"></i><i class="cap-bubble"></i></span></span>
+        <span class="cap-seam"></span>
+      </span>
+      <span class="cap-spark"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      <span class="cap-label"><b id="capTime">—</b><small id="capTitle">كبسولة</small></span>
+    </div>
+  </div>
+
+  <div id="recTrWrap"><span id="recTr"></span></div>
+
+  <canvas id="fxCanvas"></canvas>
+  <div id="secretVideo"><video id="secretVid" muted playsinline webkit-playsinline preload="auto"></video></div>
+
+  <div id="fxMenu" role="menu">
+    <button type="button" class="fxp chat-msg fxmsg effect-hearts" data-fx="heart"><i class="hh n1"></i><i class="hh n2"></i><i class="hh n3"></i><i class="hh n4"></i><i class="hh n5"></i><i class="hh n6"></i><i class="hh n7"></i><b class="fxt"></b></button>
+    <button type="button" class="fxp chat-msg fxmsg effect-celebrate" data-fx="meh"><span class="cfw"><i class="cf r" style="left:6%;top:16%;--s:16px;--c:#ec2f93"></i><i class="cf r" style="left:25%;top:60%;--s:12px;--c:#c03fe0"></i><i class="cf s" style="left:14%;top:6%;--s:16px;--r0:-30deg"></i><i class="cf p" style="left:34%;top:68%;--r0:20deg"></i><i class="cf r" style="left:57%;top:10%;--s:18px;--c:#ec2f93"></i><i class="cf s" style="left:69%;top:56%;--s:15px;--r0:35deg"></i><i class="cf p" style="left:83%;top:16%;--r0:-25deg;background:#ff7ab8"></i><i class="cf r" style="left:91%;top:58%;--s:13px;--c:#c03fe0"></i><i class="cf s" style="left:49%;top:76%;--s:13px;--r0:-50deg"></i><i class="cf r" style="left:40%;top:30%;--s:9px;--c:#ffd166"></i><i class="cf p" style="left:3%;top:64%;--r0:40deg;background:#c03fe0"></i><i class="cf s" style="left:78%;top:2%;--s:13px;--r0:20deg"></i><i class="cfe" style="left:17%;top:50%"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke="#fff" stroke-width="2"/><circle cx="9" cy="9.8" r="1.35" fill="#fff"/><circle cx="15" cy="9.8" r="1.35" fill="#fff"/><path d="M8.4 15.2h7.2" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></i><i class="cfe" style="left:80%;top:12%"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke="#fff" stroke-width="2"/><circle cx="9" cy="9.8" r="1.35" fill="#fff"/><circle cx="15" cy="9.8" r="1.35" fill="#fff"/><path d="M8.4 15.2h7.2" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></i></span><b class="fxt"></b></button>
+    <button type="button" class="fxp chat-msg fxmsg effect-fire" data-fx="fire"><span class="ff fl"><svg viewBox="0 0 46 100" preserveAspectRatio="none" width="100%" height="100%" aria-hidden="true"><path class="t1" fill="#ff7a00" d="M44 100C42 82 34 74 32 62C30 50 36 44 30 30C27 22 30 14 24 4C23 14 14 22 12 36C11 46 16 50 12 60C9 70 2 80 4 100Z"/><path class="t2" fill="#ffa400" d="M44 100C44 86 38 80 36 70C34 60 38 54 34 44C28 50 22 58 22 70C22 82 16 90 18 100Z"/><path class="t3" fill="#ffd24a" d="M44 100C44 92 40 88 38 82C34 86 30 90 31 100Z"/><ellipse cx="34" cy="99" rx="14" ry="5" fill="#fff4c2"/></svg></span><span class="ff fr"><svg viewBox="0 0 46 100" preserveAspectRatio="none" width="100%" height="100%" aria-hidden="true"><path class="t1" fill="#ff7a00" d="M44 100C42 82 34 74 32 62C30 50 36 44 30 30C27 22 30 14 24 4C23 14 14 22 12 36C11 46 16 50 12 60C9 70 2 80 4 100Z"/><path class="t2" fill="#ffa400" d="M44 100C44 86 38 80 36 70C34 60 38 54 34 44C28 50 22 58 22 70C22 82 16 90 18 100Z"/><path class="t3" fill="#ffd24a" d="M44 100C44 92 40 88 38 82C34 86 30 90 31 100Z"/><ellipse cx="34" cy="99" rx="14" ry="5" fill="#fff4c2"/></svg></span><b class="fxt"></b></button>
+    <button type="button" class="fxp fxg" data-fx="gift" aria-label="هدية"><b class="fxt"></b></button>
+  </div>
+
+  <div id="attMenu" role="menu">
+    <button type="button" data-att="media"><span class="am-ic"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2.8" y="6.4" width="13.6" height="12.8" rx="3" stroke="currentColor" stroke-width="1.7"/><circle cx="7.9" cy="11" r="1.7" fill="currentColor"/><path d="m4.1 17.4 4.5-4.4 2.9 2.8 2.7-2.4 3.9 3.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="m17.4 11.2 3.5-2.2c.5-.3 1.1.04 1.1.6v6.2c0 .56-.6.9-1.1.6l-3.5-2.2z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span><b>صور وفيديو</b></button>
+    <button type="button" data-att="music"><span class="am-ic"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9.4 17.6V6.3l9.2-1.8v11.3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.9" cy="17.6" r="2.5" stroke="currentColor" stroke-width="1.7"/><circle cx="16.1" cy="15.8" r="2.5" stroke="currentColor" stroke-width="1.7"/></svg></span><b>ميوزيك</b></button>
+  </div>
+
+  <div id="musModal" role="dialog" aria-label="ميوزيك">
+    <div class="gm-card mus-card">
+      <button class="gm-x" type="button" data-act="closeMusic" aria-label="إغلاق"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.4 6.4 17.6 17.6M17.6 6.4 6.4 17.6" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg></button>
+      <h3>ميوزيك</h3>
+      <p class="gm-sub">ابحثوا عن أغنية وشغّلوها للطرفين معاً</p>
+      <div class="mus-search">
+        <input type="search" id="musQ" placeholder="اسم أغنية أو مغنّي…" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+        <button type="button" id="musGo">ابحث</button>
+      </div>
+      <div id="musList" class="mus-list"></div>
+    </div>
+  </div>
+
+  <div id="musPlayer" role="dialog" aria-label="مشغّل الميوزيك">
+    <div class="mp-sheet">
+      <button class="mp-x" type="button" data-act="closePlayer" aria-label="إغلاق المشغّل"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.4 6.4 17.6 17.6M17.6 6.4 6.4 17.6" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg></button>
+      <div class="mp-artwrap">
+        <div class="mp-art" id="plArt"></div>
+        <span class="mp-vinyl"><i></i></span>
+      </div>
+      <div class="mp-meta"><b id="plT">—</b><small id="plA"></small></div>
+      <div class="mp-prog" id="plProg"><span class="mp-track"><i id="plBar"></i><b id="plKnob"></b></span></div>
+      <div class="mp-times"><span id="plCur">0:00</span><span id="plDur">--:--</span></div>
+      <div class="mp-wavewrap" id="plWave" hidden>
+        <div class="mp-wave" id="plWaveBars"></div>
+        <div class="mp-wavesel" id="plWaveSel"><i class="mp-ws-fill" id="plWsFill"></i><b class="mp-ws-h" data-edge="l"></b><b class="mp-ws-h r" data-edge="r"></b></div>
+        <div class="mp-wavetimes"><span id="plWsStart">0:00</span><span id="plWsLen"></span><span id="plWsEnd">0:00</span></div>
+      </div>
+      <div class="mp-ctrl">
+        <button type="button" id="plPrev" class="mp-side" aria-label="السابق"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 6a1 1 0 0 1 2 0v4.3l8.4-5A1 1 0 0 1 19 6.2v11.6a1 1 0 0 1-1.6.9L9 13.7V18a1 1 0 0 1-2 0z"/></svg></button>
+        <button type="button" id="plPlay" class="mp-main" aria-label="تشغيل أو إيقاف"><svg class="mpPlay" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6c0 .9 1 1.5 1.8 1L20 13c.7-.5.7-1.5 0-2L9.8 4.2C9 3.7 8 4.3 8 5.2z"/></svg><svg class="mpPause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1.6"/><rect x="13.5" y="5" width="4" height="14" rx="1.6"/></svg></button>
+        <button type="button" id="plNext" class="mp-side" aria-label="التالي"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17 6a1 1 0 0 0-2 0v4.3L6.6 5.3A1 1 0 0 0 5 6.2v11.6a1 1 0 0 0 1.6.9L15 13.7V18a1 1 0 0 0 2 0z"/></svg></button>
+      </div>
+      <div class="mp-note" id="plNote"></div>
+      <button type="button" id="plSend" class="mp-send" hidden>إرسال الأغنية للطرفين</button>
+      <div id="plYt" class="mp-ytmine" aria-hidden="true"></div>
+    </div>
+  </div>
+  <button id="musGate" type="button" data-act="musGateTap"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6c0 .9 1 1.5 1.8 1L20 13c.7-.5.7-1.5 0-2L9.8 4.2C9 3.7 8 4.3 8 5.2z"/></svg><span>شغّل الصوت</span></button>
+  <div id="musNote" aria-live="polite"></div>
+  <div id="cinemaModal" role="dialog" aria-label="السينما">
+    <div class="gm-card">
+      <button class="gm-x" type="button" data-act="closeCinemaModal" aria-label="إغلاق"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.4 6.4 17.6 17.6M17.6 6.4 6.4 17.6" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg></button>
+      <h3>السينما</h3>
+      <p class="gm-sub">شاهدوا معاً في اللحظة نفسها</p>
+      <div class="gm-grid">
+        <button class="gm-tile" id="cmVideo" type="button">
+          <span class="gm-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="10" width="40" height="28" rx="7" fill="none" stroke="#8b7bd8" stroke-width="2.2"/><path d="M20 18.5v11l9.5-5.5z" fill="#ffd166"/><rect x="4" y="10" width="40" height="28" rx="7" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="5"/></svg></span>
+          <span><b>تشغيل فيديو</b><small>يوتيوب · إنستغرام · شورتس</small></span>
+        </button>
+        <div id="cmUrlBox" class="cm-urlbox" hidden>
+          <input type="text" id="cmUrl" placeholder="الصق الرابط هنا" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" inputmode="none" readonly />
+          <button id="cmPaste" type="button" aria-label="لصق الرابط">لصق</button>
+          <button id="cmGo" type="button">تشغيل للاثنين</button>
+        </div>
+        <button class="gm-tile" id="cmScreen" type="button">
+          <span class="gm-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="8" width="36" height="24" rx="4.5" fill="none" stroke="#8b7bd8" stroke-width="2.2"/><path d="M16 38h16M24 32v6" stroke="#8b7bd8" stroke-width="2.2" stroke-linecap="round"/><path d="M24 14v12M19.5 18.5 24 14l4.5 4.5" stroke="#ffd166" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span><b>بث الشاشة المباشر</b><small>شارك تبويباً أو شاشتك (من لابتوب)</small></span>
+        </button>
+        <button class="gm-tile" id="cmMatch" type="button">
+          <span class="gm-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="18" fill="none" stroke="#8b7bd8" stroke-width="1.6" opacity=".5"/><circle cx="24" cy="24" r="11" fill="none" stroke="#8b7bd8" stroke-width="2.2"/><path d="M24 13v5M24 30v5M13 24h5M30 24h5" stroke="#ffd166" stroke-width="2.4" stroke-linecap="round"/><path d="M24 20.5 27.5 24 24 27.5 20.5 24z" fill="#ffd166"/></svg></span>
+          <span><b>وضع المباراة</b><small>مشاركة شاشة بطريقة ثانية للمشاهدة الجماعية</small></span>
+        </button>
+        <button class="gm-tile" id="cmMovie" type="button">
+          <span class="gm-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="9" width="38" height="30" rx="6" fill="none" stroke="#8b7bd8" stroke-width="2.2"/><path d="M5 17.5h38" stroke="#8b7bd8" stroke-width="2.2"/><path d="M12.5 9.5l-2.6 7.6M21 9.5l-2.6 7.6M29.5 9.5l-2.6 7.6M38 9.5l-2.6 7.6" stroke="#8b7bd8" stroke-width="2" stroke-linecap="round"/><path d="M19.5 24v11l9.5-5.5z" fill="#ffd166"/><circle cx="13" cy="31.5" r="2.6" fill="none" stroke="#ff8fb3" stroke-width="1.8"/></svg></span>
+          <span><b>وضع الفلم</b><small>غبش ذكي للبنات + تخطي المشاهد (من لابتوب)</small></span>
+        </button>
+        <button class="gm-tile" id="cmEnd" type="button" hidden>
+          <span class="gm-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="13" y="13" width="22" height="22" rx="5" fill="none" stroke="#ff8fb3" stroke-width="2.4"/><rect x="19.5" y="19.5" width="9" height="9" rx="2.2" fill="#ff8fb3"/></svg></span>
+          <span><b>إنهاء السينما</b><small>إيقاف المشاهدة للطرفين</small></span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="mmPanel" aria-live="polite">
+    <div class="mmp-head"><i class="mmp-dot wait" id="mmDot"></i><b>وضع الفلم</b><span id="mmLoad">بالانتظار…</span><button type="button" id="mmMin" aria-label="تصغير">−</button></div>
+    <div class="mmp-body">
+      <canvas id="mmPrev" width="180" height="101"></canvas>
+      <div class="mmp-swrow">
+        <label class="mmp-sw"><input type="checkbox" id="mmSwFaces" checked><span class="mmp-tgl"></span>تغطية البنات</label>
+        <label class="mmp-sw"><input type="checkbox" id="mmSwScene" checked><span class="mmp-tgl"></span>منع المشاهد</label>
+      </div>
+      <div class="mmp-sl"><span>الحساسية</span><input type="range" id="mmSens" min="70" max="170" step="5" value="115"></div>
+      <div class="mmp-sl"><span>التأخير</span><input type="range" id="mmDelay" min="6" max="40" step="1" value="14"></div>
+      <div class="mmp-btns"><button type="button" id="mmWatch" class="mmp-btn watch">👁 شاشة مفلترة</button><button type="button" id="mmSrc" class="mmp-btn">🔄 بدّل المصدر</button></div>
+      <div class="mmp-btns"><button type="button" id="mmCover" class="mmp-btn">تغطية فورية</button><button type="button" id="mmStop" class="mmp-btn stop">إيقاف الفلم</button></div>
+      <div class="mmp-stats" id="mmStats">…</div>
+    </div>
+  </div>
+
+  <div id="mmView">
+    <canvas id="mmViewC"></canvas>
+    <div class="mmv-bar">
+      <span class="mmv-t">🎬 وضع الفلم — شاشة مفلترة</span>
+      <span class="mmv-n" id="mmViewNote" hidden>تنبيه: أنت تشارك الشاشة كاملة — لا تفتح هذه النافذة على نفس الشاشة المشاركة حتى لا يتكرر المشهد</span>
+      <span class="mmv-gap"></span>
+      <button type="button" id="mmViewFs" aria-label="ملء الشاشة">⛶</button>
+      <button type="button" id="mmViewX" aria-label="إغلاق">✕</button>
+    </div>
+  </div>
+
+  <div id="gamesModal" role="dialog" aria-label="الألعاب">
+    <div class="gm-card">
+      <button class="gm-x" type="button" data-act="closeGamesModal" aria-label="إغلاق"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.4 6.4 17.6 17.6M17.6 6.4 6.4 17.6" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg></button>
+      <h3>الألعاب</h3>
+      <p class="gm-sub">اختر لعبة وشاركها مع الطرف الآخر</p>
+      <div class="gm-grid">
+        <button class="gm-tile" type="button" data-game="uno">
+          <span class="gm-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="12" width="20" height="28" rx="4" fill="#2a2140" stroke="#8b7bd8" stroke-width="1.6" transform="rotate(-9 17 26)"/><rect x="17" y="7" width="23" height="32" rx="4.4" fill="#fff" stroke="#e7dcc8" stroke-width="1.6" transform="rotate(6 28 23)"/><rect x="21" y="11" width="15" height="24" rx="3" fill="#1b2338" transform="rotate(6 28 23)"/><circle cx="28.5" cy="22" r="7" fill="none" stroke="#fdd835" stroke-width="3" transform="rotate(6 28 23)"/><path d="M28.5 15a7 7 0 0 1 7 7h-7z" fill="#e53935" transform="rotate(6 28 23)"/><path d="M28.5 29a7 7 0 0 1-7-7h7z" fill="#43a047" transform="rotate(6 28 23)"/><path d="M35.5 22a7 7 0 0 1-7 7v-7z" fill="#1e88e5" transform="rotate(6 28 23)"/></svg></span>
+          <span><b>أونو</b><small>لعبة الورق الملونة — لاعبين فقط</small></span>
+        </button>
+        <button class="gm-tile" type="button" data-game="pool">
+          <span class="gm-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="12" width="38" height="24" rx="9" fill="#14603c" stroke="#7a4a24" stroke-width="2.6"/><circle cx="12" cy="18" r="2.8" fill="#08130d"/><circle cx="36" cy="18" r="2.8" fill="#08130d"/><circle cx="12" cy="30" r="2.8" fill="#08130d"/><circle cx="36" cy="30" r="2.8" fill="#08130d"/><circle cx="23" cy="24" r="4.3" fill="#fff"/><circle cx="30" cy="20.5" r="3.3" fill="#e23b3b"/><circle cx="16.5" cy="27.5" r="3.3" fill="#3c7be0"/></svg></span>
+          <span><b>بلياردو</b><small>اختر الوضع (7/8/9/10-ball)</small></span>
+        </button>
+        <button class="gm-tile" type="button" data-game="tennis">
+          <span class="gm-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 35 25 22" stroke="#d9a15b" stroke-width="4.2" stroke-linecap="round"/><ellipse cx="30" cy="16" rx="10.5" ry="11.5" fill="#c62828" stroke="#8a1c1c" stroke-width="1.8"/><ellipse cx="30" cy="16" rx="7" ry="8" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="1"/><circle cx="39.5" cy="34" r="4" fill="#fff"/><path d="M35 39c-2.2 1-4.6 1-6.6 0" stroke="rgba(255,255,255,.35)" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></span>
+          <span><b>تنس طاولة</b><small>مباراة سريعة بين الطرفين</small></span>
+        </button>
+        <button class="gm-tile" type="button" data-game="puzzle">
+          <span class="gm-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="7" width="16" height="16" rx="3.4" fill="#7fb8ff" stroke="#3d7fd6" stroke-width="1.8"/><rect x="25" y="7" width="16" height="16" rx="3.4" fill="#ffd166" stroke="#d69e2e" stroke-width="1.8"/><rect x="7" y="25" width="16" height="16" rx="3.4" fill="#ff8fb3" stroke="#d64b7c" stroke-width="1.8"/><path d="M28 33c2.6-4.6 8.4-3.2 8.4 1.2 0 3.4-4.2 6.4-8.4 8.4-4.2-2-8.4-5-8.4-8.4 0-4.4 5.8-5.8 8.4-1.2z" fill="#fff" stroke="#d64b7c" stroke-width="1.6" stroke-linejoin="round"/></svg></span>
+          <span><b>بازل الصورة</b><small>تعاونوا على تركيب قطع اللعبة</small></span>
+        </button>
+        <button class="gm-tile" type="button" data-game="draw">
+          <span class="gm-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 34c6-9 12 3 18-6s10-6 10-6" fill="none" stroke="#8b7bd8" stroke-width="2.6" stroke-linecap="round"/><path d="M30 10.5 37.5 18l-13 13-8.5-1 1-8.5z" fill="none" stroke="#ffd166" stroke-width="2.4" stroke-linejoin="round"/><path d="M24 22.5l8.5 8.5" stroke="#ffd166" stroke-width="2.4" stroke-linecap="round"/><circle cx="17.5" cy="30.5" r="1.6" fill="#ff8fb3"/></svg></span>
+          <span><b>لعبة الرسم</b><small>واحد يرسم والثاني يخمّن</small></span>
+        </button>
+        <button class="gm-tile" type="button" data-game="rps">
+          <span class="gm-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="19" fill="none" stroke="#8b7bd8" stroke-width="1.6" opacity=".45"/><path d="M14 34 34 14" stroke="#ffd166" stroke-width="3.4" stroke-linecap="round"/><path d="M14 14 34 34" stroke="#ff8fb3" stroke-width="3.4" stroke-linecap="round"/><circle cx="14.4" cy="34.4" r="4.5" fill="none" stroke="#ffd166" stroke-width="2.8"/><circle cx="14.4" cy="13.6" r="4.5" fill="none" stroke="#ff8fb3" stroke-width="2.8"/></svg></span>
+          <span><b>حجر ورقة مقص</b><small>يلعبها الاثنان مباشرة في المحادثة</small></span>
+        </button>
+        <div class="gm-sep">ألعاب تُبنى مع الوقت</div>
+        <button class="gm-tile" type="button" data-long="capsule">
+          <span class="gm-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 8h20M14 40h20" stroke="#c8b6ea" stroke-width="2.6" stroke-linecap="round"/><path d="M16 8c0 10 6 12 8 16s-8 6-8 16h16c0-10-6-12-8-16s8-6 8-16z" fill="none" stroke="#ffd166" stroke-width="2.2" stroke-linejoin="round"/><path d="M18 34h12" stroke="#ffd166" stroke-width="2" stroke-linecap="round" opacity=".7"/></svg></span>
+          <span><b>كبسولة الزمن</b><small>رسائل تُفتح في وقتها</small></span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="poolModesModal" role="dialog" aria-label=" onHide" style="display:none;position:fixed;inset:0;z-index:2147483000;background:rgba(10,10,14,.55);backdrop-filter:blur(12px);align-items:center;justify-content:center;padding:20px">
+    <div class="gm-card">
+      <button class="gm-x" type="button" data-act="closePoolModes" aria-label="إغلاق"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.4 6.4 17.6 17.6M17.6 6.4 6.4 17.6" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg></button>
+      <h3>اختر وضع البلياردو</h3>
+      <p class="gm-sub">شارك الوضع مع الطرف الآخر</p>
+      <div class="gm-grid">
+        <button class="gm-tile" type="button" data-poolmode="7">
+          <span class="gm-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="12" width="38" height="24" rx="9" fill="#14603c" stroke="#7a4a24" stroke-width="2.6"/><circle cx="24" cy="24" r="4.3" fill="#fff" stroke="#d69e2e" stroke-width="1.6"/></svg></span>
+          <span><b>7-ball</b><small>أدخل الكرة 7 (الأدنى أولاً)</small></span>
+        </button>
+        <button class="gm-tile" type="button" data-poolmode="8">
+          <span class="gm-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="12" width="38" height="24" rx="9" fill="#14603c" stroke="#7a4a24" stroke-width="2.6"/><circle cx="23" cy="24" r="4.3" fill="#08130d" stroke="#fff" stroke-width="1.6"/></svg></span>
+          <span><b>8-ball</b><small>أدخل جميع كراتك ثم 8</small></span>
+        </button>
+        <button class="gm-tile" type="button" data-poolmode="9">
+          <span class="gm-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="12" width="38" height="24" rx="9" fill="#14603c" stroke="#7a4a24" stroke-width="2.6"/><circle cx="24" cy="24" r="4.3" fill="#ffd166" stroke="#d69e2e" stroke-width="1.6"/></svg></span>
+          <span><b>9-ball</b><small>أدخل الكرة 9 (الأدنى أولاً)</small></span>
+        </button>
+        <button class="gm-tile" type="button" data-poolmode="10">
+          <span class="gm-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="12" width="38" height="24" rx="9" fill="#14603c" stroke="#7a4a24" stroke-width="2.6"/><circle cx="24" cy="24" r="4.3" fill="#ff8fb3" stroke="#d64b7c" stroke-width="1.6"/></svg></span>
+          <span><b>10-ball</b><small>أدخل الكرة 10 (الأدنى أولاً)</small></span>
+        </button>
+        <button class="gm-tile" type="button" data-poolmode="3">
+          <span class="gm-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="12" width="38" height="24" rx="9" fill="#14603c" stroke="#7a4a24" stroke-width="2.6"/><circle cx="18" cy="24" r="3.6" fill="#fff"/><circle cx="24" cy="18" r="3.6" fill="#fff"/><circle cx="30" cy="24" r="3.6" fill="#fff"/></svg></span>
+          <span><b>3-ball</b><small>أدخل 3 كرات (آخر poker يفوز)</small></span>
+        </button>
+        <button class="gm-tile" type="button" data-poolmode="14">
+          <span class="gm-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="12" width="38" height="24" rx="9" fill="#14603c" stroke="#7a4a24" stroke-width="2.6"/><circle cx="24" cy="24" r="4.3" fill="#7ee08c" stroke="#3d9e5a" stroke-width="1.6"/></svg></span>
+          <span><b>مستقيم 14.1</b><small>نقاط (الهدف 20)</small></span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="unoModesModal" role="dialog" aria-label="اختر وضع الأونو" style="display:none;position:fixed;inset:0;z-index:2147483000;background:rgba(10,10,14,.55);align-items:center;justify-content:center;padding:20px">
+    <div class="gm-card">
+      <button class="gm-x" type="button" data-act="closeUnoModes" aria-label="إغلاق"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.4 6.4 17.6 17.6M17.6 6.4 6.4 17.6" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg></button>
+      <h3>اختر وضع الأونو</h3>
+      <p class="gm-sub">شارك الوضع مع الطرف الآخر</p>
+      <div class="gm-grid">
+        <button class="gm-tile" type="button" data-unomode="classic">
+          <span class="gm-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="17" y="7" width="23" height="32" rx="4" fill="#fff" stroke="#f2e9d8" stroke-width="1.5" transform="rotate(6 28 23)"/><ellipse cx="28.5" cy="23" rx="8" ry="11" fill="#e53935" transform="rotate(-24 28.5 23)"/></svg></span>
+          <span><b>كلاسيك</b><small>٧ ورقات — الأول لـ٥٠٠ نقطة</small></span>
+        </button>
+        <button class="gm-tile" type="button" data-unomode="blitz">
+          <span class="gm-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="17" y="7" width="23" height="32" rx="4" fill="#fff" stroke="#f2e9d8" stroke-width="1.5" transform="rotate(6 28 23)"/><path d="M30 10 20 26h7l-3 10 11-17h-7z" fill="#fdd835"/></svg></span>
+          <span><b>سريع</b><small>٥ ورقات — الأول لـ١٥٠ نقطة</small></span>
+        </button>
+        <button class="gm-tile" type="button" data-unomode="stack">
+          <span class="gm-ic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="10" width="21" height="30" rx="4" fill="#fff" stroke="#f2e9d8" transform="rotate(-8 20 25)"/><rect x="19" y="7" width="21" height="30" rx="4" fill="#fff" stroke="#f2e9d8" transform="rotate(7 29 22)"/><text x="29" y="30" text-anchor="middle" font-size="15" font-weight="900" fill="#e53935">+2</text></svg></span>
+          <span><b>تراكم</b><small>+٢/+٤ تتراكم على الخصم — الأول لـ٣٠٠</small></span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="lgScreen" aria-hidden="true">
+    <div class="lg-top">
+      <button class="lg-back" type="button" data-act="closeLongGame" aria-label="رجوع"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.5 6.5 9 12l5.5 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="lg-title" id="lgTitle">لعبة</div>
+      <span class="lg-pill" id="lgPill">—</span>
+    </div>
+    <div class="lg-body" id="lgBody"></div>
+    <div class="lg-toast" id="lgToast"></div>
+  </div>
+
+  <div id="gameScreen" aria-hidden="true">
+    <div class="gs-top">
+      <button class="gs-btn" id="gsLeave" type="button">خروج</button>
+      <div id="gsTitle">الألعاب</div>
+      <div class="gs-topr">
+        <button class="gs-btn gs-pics" id="gsPics" type="button" style="display:none">الصور</button>
+        <div id="gsScore"></div>
+      </div>
+    </div>
+    <div id="poolAimTop" class="pool-aimtop"></div>
+    <div class="gs-stage">
+      <canvas id="gameCanvas"></canvas>
+      <div class="gs-overlay" id="gsOverlay"></div>
+    </div>
+    <div id="gsHint"></div>
+    <div class="pool-ctl" id="poolCtl">
+      <div class="pc-row" id="pcAimRow">
+        <div class="pc-sl" id="pcAimBlock">
+          <div class="pc-lab"><span>تصويب لا نهائي</span><b id="pcAimVal">0°</b></div>
+          <input class="pc-range" id="pcAim" type="range" min="-100" max="100" step="1" value="0" aria-label="تصويب دقيق لا نهائي">
+        </div>
+        <div class="pc-turn" id="pcTurn">—</div>
+      </div>
+      <div class="pc-row" id="pcPowRow">
+        <div class="pc-sl">
+          <div class="pc-lab"><span>القوة — اسحب للأحمر</span><i>ارفع إصبعك عند الطرف ليضرب</i><b id="pcPowVal">50%</b></div>
+          <input class="pc-range" id="pcPow" type="range" min="4" max="100" step="1" value="50" aria-label="قوة الضربة">
+        </div>
+        <button id="pcShoot" type="button">اضرب</button>
+      </div>
+    </div>
+    <div class="pz-picker" id="pzPicker">
+      <div class="pz-picker-box">
+        <div class="pz-picker-head"><b>قائمة الصورة</b><button type="button" id="pzPickerClose">×</button></div>
+        <div class="pz-diff" id="pzDiffRow">
+          <button type="button" data-diff="easy">سهل<i>٤٨ قطعة</i></button>
+          <button type="button" data-diff="normal">متوسط<i>١٠٨ قطع</i></button>
+          <button type="button" data-diff="hard">صعب<i>١٩٢ قطعة</i></button>
+        </div>
+        <div class="pz-picker-grid" id="pzPickerGrid"></div>
+        <div class="pz-picker-note" id="pzPickerNote">صورة <b>٤:٣</b> — نفس نسبة ألغاز <b>٥٠٠/١٠٠٠</b> القياسية (٤٩×٣٦ سم تقريباً).</div>
+        <div class="pz-picker-note">كل القطع مشتركة: أي قطعة تتركب تظهر فوراً عند الطرفين.</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="drawScreen" aria-hidden="true">
+    <div class="gs-top">
+      <button class="gs-btn" id="dwLeave" type="button">خروج</button>
+      <div id="dwTitle">الرسم</div>
+      <div id="dwScore"></div>
+    </div>
+    <div class="dw-word" id="dwWord"></div>
+    <div class="dw-stage" id="dwStage">
+      <canvas id="drawCanvas"></canvas>
+      <div class="dw-lock" id="dwLock"></div>
+      <div class="dw-over" id="dwOver"></div>
+    </div>
+    <div class="dw-tools" id="dwTools"></div>
+    <div id="dwChat"></div>
+    <div class="dw-guess" id="dwGuess">
+      <input type="text" id="dwInput" placeholder="اكتب تخمينك..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
+      <button id="dwSend" type="button">إرسال</button>
+    </div>
+    <div id="dwLog"></div>
+  </div>
+
+<div id="unoScreen" aria-hidden="true">
+    <div class="uno-top">
+      <button class="gs-btn" id="unoLeave" type="button">خروج</button>
+      <div class="uno-brand"><i></i><div>أونو<small>لعبة الورق الملونة</small></div></div>
+      <div class="uno-score" id="unoScore">٠ : ٠</div>
+    </div>
+    <div class="uno-opp">
+      <div class="uno-oppline"><span>يد <b id="unoOppName">الطرف الآخر</b></span><span id="unoOppCount">٧ ورقات</span></div>
+      <div class="uno-backs" id="unoOppHand"></div>
+    </div>
+    <div class="uno-table">
+      <div class="uno-pile uno-draw" id="unoDrawPile" role="button" aria-label="اسحب ورقة">
+        <span class="uno-back"></span>
+        <span class="uno-cnt" id="unoDeckCnt">٠</span>
+      </div>
+      <div class="uno-mid">
+        <div class="uno-colorchip c-r" id="unoColorChip"></div>
+        <small>اللون</small>
+      </div>
+      <div class="uno-pile uno-disc" id="unoDiscPile"></div>
+    </div>
+    <div class="uno-me">
+      <div class="uno-mehead"><span>يدك <b id="unoMeName">أنت</b></span><span id="unoMeCount"></span><span class="uno-turn" id="unoTurnBadge">—</span></div>
+      <div class="uno-hand" id="unoHand"></div>
+      <div class="uno-actions">
+        <button class="uno-btn primary" id="unoDrawBtn" type="button">اسحب ورقة</button>
+        <button class="uno-btn gold" id="unoCallBtn" type="button" hidden>أونو!</button>
+        <button class="uno-btn danger" id="unoCatchBtn" type="button" hidden>اعتراض!</button>
+      </div>
+      <div class="uno-hint" id="unoHint"></div>
+    </div>
+    <div class="uno-toast" id="unoToast"></div>
+    <div class="uno-colorpick" id="unoColorPick">
+      <div class="uno-cpbox">
+        <b>اختر اللون الجديد</b>
+        <div class="uno-cpgrid">
+          <button type="button" class="c-r" data-uno-color="r">أحمر</button>
+          <button type="button" class="c-y" data-uno-color="y">أصفر</button>
+          <button type="button" class="c-g" data-uno-color="g">أخضر</button>
+          <button type="button" class="c-b" data-uno-color="b">أزرق</button>
+        </div>
+        <button class="uno-btn ghost" id="unoCpCancel" type="button">رجوع</button>
+      </div>
+    </div>
+    <div class="uno-over" id="unoOver">
+      <div class="uno-overbox">
+        <div class="uno-overic" id="unoOverIc">🎉</div>
+        <h3 id="unoOverTitle">فزت!</h3>
+        <p id="unoOverSub"></p>
+        <div class="uno-scores" id="unoOverScores"></div>
+        <button class="uno-btn primary" id="unoNextBtn" type="button">الجولة التالية</button>
+        <button class="uno-btn ghost" id="unoOverLeave" type="button">خروج من اللعبة</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div id="imgViewer" data-act="closeImgViewer"><button aria-label="إغلاق"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.4 6.4 17.6 17.6M17.6 6.4 6.4 17.6" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg></button><img id="imgViewerImg" alt=""></div>
+
+<div id="avaViewer" data-act="closeAvaViewer"><div class="av-glass"></div><div class="av-stage"><span class="av-ring"></span><img id="avaViewerImg" alt="" draggable="false"></div></div>
+
+<div id="chatMenuBackdrop" data-act="closeMenu"></div>
+<div id="chatMenu">
+  <div class="emojis">
+    <button data-emoji="❤️" aria-label="قلب">❤️</button>
+    <button data-emoji="💋" aria-label="بوسة">💋</button>
+    <button data-emoji="🫠" aria-label="ذوبان">🫠</button>
+    <button data-emoji="😐" aria-label="عادي">😐</button>
+  </div>
+  <button class="reply-btn" data-act="startReply"><svg class="mi" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 7 4 12l5 5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 12h9.5a6.5 6.5 0 0 1 6.5 6.5V19" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>رد</button>
+  <button class="reply-btn" id="menuUnread" data-act="markUnread" style="display:none"><svg class="mi" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3.2 12S6.4 6.4 12 6.4 20.8 12 20.8 12 17.6 17.6 12 17.6 3.2 12 3.2 12z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12" cy="12" r="2.6" fill="currentColor"/><path d="M4.6 20 19.4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>إخفاء إني شفتها</button>
+  <button class="reply-btn pin-btn" id="menuPin" data-act="togglePin"><svg class="mi" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.6 3.6 20.4 9.4l-3.1 1.2-3.5 3.5-1 4.2-2.1-2.1-4.1 4.1-1.4-1.4 4.1-4.1-2.1-2.1 4.2-1 3.5-3.5 1.2-3.1Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><span id="menuPinTxt">تثبيت الرسالة</span></button>
+  <button type="button" class="hw-btn" data-act="deleteMsg"><svg class="mi hw-arrow" viewBox="0 0 16 19" fill="none" aria-hidden="true"><path d="M7 18C7 18.5523 7.44772 19 8 19C8.55228 19 9 18.5523 9 18H7ZM8.70711 0.292893C8.31658 -0.0976311 7.68342 -0.0976311 7.29289 0.292893L0.928932 6.65685C0.538408 7.04738 0.538408 7.68054 0.928932 8.07107C1.31946 8.46159 1.95262 8.46159 2.34315 8.07107L8 2.41421L13.6569 8.07107C14.0474 8.46159 14.6805 8.46159 15.0711 8.07107C15.4616 7.68054 15.4616 7.04738 15.0711 6.65685L8.70711 0.292893ZM9 18L9 1H7L7 18H9Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="hw-txt">حذف الرسالة</span><span class="hw-fill" aria-hidden="true"></span></button>
+</div>
+
+<div id="devPanel" role="dialog" aria-label="إعدادات المطور">
+  <div class="dv-head">
+    <strong>إعدادات المطوّر</strong>
+    <button data-act="closeDevPanel" aria-label="إغلاق"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.4 6.4 17.6 17.6M17.6 6.4 6.4 17.6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></button>
+  </div>
+  <div class="cs-body">
+    <div class="cs-note">تظهر على هذا الجهاز فقط — الطرف الآخر ما بيعرف بوجودها.</div>
+
+    <div class="cs-card">
+      <div class="cs-row">
+        <div>
+          <b>ما يبيّن إني قرأت الرسائل</b>
+          <small>ما بتوصل علامة القراءة المزدوجة للطرف الآخر أبداً، بتضل علامة واحدة</small>
+        </div>
+        <label class="cs-switch" data-lx-press data-lx-hover><input type="checkbox" id="dvNoRead" onchange="devSet('noRead', this.checked)"><span><i class="cs-tick"></i></span></label>
+      </div>
+    </div>
+
+    <div class="cs-card">
+      <div class="cs-row">
+        <div>
+          <b>حالتي الظاهرة</b>
+          <small id="dvStateHint">متصل الآن</small>
+        </div>
+        <button class="dv-btn" data-act="openDevSheet">تغيير</button>
+      </div>
+    </div>
+
+    <div class="cs-card">
+      <div class="cs-row">
+        <div>
+          <b>إخفاء قراءة رسالة معيّنة</b>
+          <small>اضغط مطوّلاً على أي رسالة جاية واختار «إخفاء إني شفتها»</small>
+        </div>
+      </div>
+    </div>
+
+    <button class="cs-reset" data-act="devOff">إيقاف وضع المطور وإزالة كل الميزات</button>
+  </div>
+</div>
+
+<div id="devSheet">
+  <div class="ds-card" id="devSheetCard"></div>
+</div>
+
+<div id="apologyOv" class="muted">
+  <div class="ap-bg"></div>
+  <canvas class="ap-petals" id="apPetals"></canvas>
+  <div class="ap-fx" id="apFx"></div>
+  <video class="ap-vid" id="apVid" src="videos/apology.mp4" playsinline webkit-playsinline muted loop preload="auto" onerror="this.style.display='none'"></video>
+  <div class="ap-top">
+    <div class="ap-pill"><svg viewBox="0 0 100 100"><path d="M50 88C20 66 6 50 6 34 6 20 17 10 30 10c9 0 16 5 20 12 4-7 11-12 20-12 13 0 24 10 24 24 0 16-14 32-44 54z" fill="#ff5d8f"/></svg><span id="apRose">٠ وردة</span></div>
+    <div class="ap-topbtns">
+      <button class="ap-ic" id="apSnd" aria-label="الصوت"><svg class="ap-son" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19.5 5.5a9 9 0 0 1 0 13"/></svg><svg class="ap-soff" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="m17 9 5 6"/><path d="m22 9-5 6"/></svg></button>
+      <button class="ap-ic" id="apExit" aria-label="إغلاق"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.4 6.4 17.6 17.6M17.6 6.4 6.4 17.6" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+  <div class="ap-deck" id="apDeck">
+    <section class="ap-scr on">
+      <div class="ap-eyebrow">بعتذرلك</div>
+      <h1>مرومتي</h1>
+      <div class="ap-names"><span>دنيتي</span><i>·</i><span>حياتي</span><i>·</i><span>بنوتي</span><i>·</i><span>أميرتي</span></div>
+      <div class="ap-line">في شي بقلبي بدي قلك ياه… بدك تسمعيني؟</div>
+      <button class="ap-btn" data-apgo="1">افتحي الرسالة</button>
+    </section>
+    <section class="ap-scr">
+      <h2>عندي تزعل الدنيا كلها</h2>
+      <div class="ap-line">وانتي… <b>ما بتتزعلي</b>. لأنك أنتي الدنيا، وما بتحمّل زعلك.</div>
+      <div class="ap-names"><span>دنيتي</span><i>·</i><span>حياتي</span><i>·</i><span>بنوتي</span><i>·</i><span>أميرتي</span></div>
+      <div class="ap-row"><button class="ap-btn" data-apgo="2">كمّلي</button><button class="ap-btn ghost" data-apgo="0">رجوع</button></div>
+      <div class="ap-dots"><i></i><i class="on"></i><i></i><i></i><i></i><i></i></div>
+    </section>
+    <section class="ap-scr">
+      <h2>بعرف حالي غلطت</h2>
+      <div class="ap-line">وبعمري ما كان عندي شي طبيعي إنّي أزعلك… ولا إني أشوفك زعلانة مني.</div>
+      <div class="ap-row"><button class="ap-btn" data-apgo="3">كمّلي</button><button class="ap-btn ghost" data-apgo="1">رجوع</button></div>
+      <div class="ap-dots"><i></i><i></i><i class="on"></i><i></i><i></i><i></i></div>
+    </section>
+    <section class="ap-scr">
+      <h2>وبعمري ما هنتي عليّ</h2>
+      <div class="ap-line">ولا هان عليّ تنزلك دمعة. دموعك وقلبك… وانتي <b>أغلى شي عندي</b>.</div>
+      <div class="ap-row"><button class="ap-btn" data-apgo="4">كمّلي</button><button class="ap-btn ghost" data-apgo="2">رجوع</button></div>
+      <div class="ap-dots"><i></i><i></i><i></i><i class="on"></i><i></i><i></i></div>
+    </section>
+    <section class="ap-scr">
+      <h2>شو بدك مني هلق؟</h2>
+      <div class="ap-line">اختاري… وكل طلبة عندي.</div>
+      <div class="ap-choices">
+        <button class="ap-ch" data-k="rose"><svg viewBox="0 0 100 130"><path d="M50 84V128" stroke="#2e7d32" stroke-width="5" stroke-linecap="round"/><circle cx="50" cy="46" r="40" fill="#c2185b"/><circle cx="50" cy="46" r="30" fill="#e01e5a"/><circle cx="50" cy="46" r="20" fill="#ff4d7d"/><circle cx="50" cy="46" r="10" fill="#ff7aa6"/><circle cx="50" cy="46" r="4" fill="#8e0f3c"/></svg>ورود</button>
+        <button class="ap-ch" data-k="gift"><svg viewBox="0 0 100 100"><rect x="18" y="44" width="64" height="46" rx="7" fill="#e01e5a"/><rect x="12" y="31" width="76" height="17" rx="6" fill="#ff4d7d"/><rect x="44" y="31" width="12" height="59" fill="#ffd166"/><path d="M50 31c-10-17-25-14-23-2 2 11 15 5 23 2z" fill="#ffd166"/><path d="M50 31c10-17 25-14 23-2-2 11-15 5-23 2z" fill="#ffd166"/></svg>هدية</button>
+        <button class="ap-ch" data-k="letter"><svg viewBox="0 0 100 100"><rect x="10" y="26" width="80" height="52" rx="9" fill="#fff0f4" stroke="#e01e5a" stroke-width="3"/><path d="M13 31l37 27 37-27" fill="none" stroke="#e01e5a" stroke-width="3" stroke-linejoin="round"/></svg>رسالة</button>
+        <button class="ap-ch" data-k="sorry"><svg viewBox="0 0 100 100"><path d="M50 88C20 66 6 50 6 34 6 20 17 10 30 10c9 0 16 5 20 12 4-7 11-12 20-12 13 0 24 10 24 24 0 16-14 32-44 54z" fill="#c2185b"/><path d="M28 34l44 30M72 34L28 64" stroke="#ffe9f0" stroke-width="5" stroke-linecap="round" opacity=".85"/></svg>اعتذار</button>
+      </div>
+      <div class="ap-reply" id="apReply"></div>
+      <button class="ap-btn ghost" data-apgo="5" style="margin-top:18px">فتحيلي قلبي… كمّلي</button>
+      <div class="ap-dots"><i></i><i></i><i></i><i></i><i class="on"></i><i></i></div>
+    </section>
+    <section class="ap-scr">
+      <h2>افتحي الظرف</h2>
+      <div class="ap-line">جوّاته كل شي بحسّو ناحيتك…</div>
+      <div class="ap-envWrap" id="apEnv">
+        <div class="ap-env">
+          <div class="ap-env-glow"></div>
+          <div class="ap-env-back"></div>
+          <div class="ap-env-flap"></div>
+          <div class="ap-env-front"></div>
+          <div class="ap-env-seal"><svg viewBox="0 0 100 100"><path d="M50 88C20 66 6 50 6 34 6 20 17 10 30 10c9 0 16 5 20 12 4-7 11-12 20-12 13 0 24 10 24 24 0 16-14 32-44 54z" fill="#fff0f5"/></svg></div>
+        </div>
+      </div>
+      <div class="ap-row"><button class="ap-btn ghost" data-apgo="4">رجوع</button><button class="ap-btn ghost" id="apRestart">من الأول</button></div>
+      <div class="ap-dots"><i></i><i></i><i></i><i></i><i></i><i class="on"></i></div>
+    </section>
+  </div>
+  <div class="ap-hint">المسي الشاشة لتشغيل الصوت</div>
+  <div class="ap-letter-full" id="apLetterFull">
+    <div class="ap-letter">
+      <h3>مرومتي…</h3>
+      <div class="ap-sub">دنيتي · حياتي · بنوتي · أميرتي</div>
+      <p>بعرف حالي غلطت، وبعمري ما كان عندي شي طبيعي إنّي أزعلك.</p>
+      <p>وبعمري ما هنتي عليّ، ولا هان عليّ تنزلك دمعة.</p>
+      <p>دموعك وقلبك… وانتي أغلى شي عندي.</p>
+      <p>دلولتي، ما بتتزعلي… وأنا غلطت، وأنا آسف يا أغلى من روحي.</p>
+      <div class="ap-rose-line">
+        <svg viewBox="0 0 100 130"><path d="M50 84V128" stroke="#2e7d32" stroke-width="5" stroke-linecap="round"/><circle cx="50" cy="46" r="40" fill="#c2185b"/><circle cx="50" cy="46" r="28" fill="#e01e5a"/><circle cx="50" cy="46" r="17" fill="#ff4d7d"/><circle cx="50" cy="46" r="7" fill="#8e0f3c"/></svg>
+        <svg viewBox="0 0 100 130"><path d="M50 84V128" stroke="#2e7d32" stroke-width="5" stroke-linecap="round"/><circle cx="50" cy="46" r="40" fill="#c2185b"/><circle cx="50" cy="46" r="28" fill="#e01e5a"/><circle cx="50" cy="46" r="17" fill="#ff4d7d"/><circle cx="50" cy="46" r="7" fill="#8e0f3c"/></svg>
+        <svg viewBox="0 0 100 130"><path d="M50 84V128" stroke="#2e7d32" stroke-width="5" stroke-linecap="round"/><circle cx="50" cy="46" r="40" fill="#c2185b"/><circle cx="50" cy="46" r="28" fill="#e01e5a"/><circle cx="50" cy="46" r="17" fill="#ff4d7d"/><circle cx="50" cy="46" r="7" fill="#8e0f3c"/></svg>
+      </div>
+      <div class="ap-sig">اللي بيحبك أكتر من نفسه</div>
+      <button class="ap-btn" id="apLetterClose">سكّري الظرف</button>
+    </div>
+  </div>
+</div>
+
+<div id="allMediaModal" role="dialog" aria-label="كل الوسائط">
+  <div class="gm-card">
+    <button class="gm-x" type="button" data-act="closeAllMedia" aria-label="إغلاق"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.4 6.4 17.6 17.6M17.6 6.4 6.4 17.6" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg></button>
+    <h3>كل الوسائط</h3>
+    <div id="allMediaGrid" class="media-grid"></div>
+    <div id="allMediaStatus" hidden></div>
+    <button id="allMediaMore" type="button" data-act="loadMoreMedia">تحميل وسائط أقدم</button>
+  </div>
+</div>
+
+<div id="chatSettings" role="dialog" aria-label="إعدادات الدردشة">
+  <div class="cs-head">
+    <strong>الإعدادات</strong>
+    <button data-act="closeSettings" aria-label="إغلاق"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.4 6.4 17.6 17.6M17.6 6.4 6.4 17.6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></button>
+  </div>
+  <div class="cs-body">
+    <div class="cs-note">إعدادات هذا الجهاز فقط — لا تؤثر على الطرف الآخر.</div>
+
+    <section class="cs-group">
+      <h3 class="cs-sect">الوسائط والملف</h3>
+
+      <div class="cs-card" id="csMedia">
+        <div class="cs-cardhead"><b>آخر الوسائط</b><small>أحدث ٣ صور وفيديوهات من الدردشة</small></div>
+        <div id="mediaPrev" class="media-prev"></div>
+        <div class="cs-rowbtn-wrap" style="display:flex;align-items:stretch;gap:8px;margin-top:13px">
+          <button class="cs-rowbtn" type="button" data-act="openAllMedia" style="margin-top:0;flex:1">
+            <span>كل الوسائط المبعوثة</span>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.5 6.5 9 12l5.5 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button type="button" class="cs-rowx" data-act="closeAllMedia" aria-label="إغلاق" title="إغلاق">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.4 6.4 17.6 17.6M17.6 6.4 6.4 17.6" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="cs-card" id="csProfile">
+        <div class="cs-cardhead"><b>ملفك الشخصي</b><small id="pfHint">صورتك واسمك يظهران عند الطرف الآخر. اضغط «تغيير الصورة» أو اضغط على صورتك لاختيار صورة، والضغط المطوّل يعرضها بالحجم الكامل.</small></div>
+        <div class="pf-row">
+          <button type="button" class="pf-ava" id="pfAva" data-press="pfAva" data-act="avaPressCancel" aria-label="تغيير الصورة"></button>
+          <button type="button" class="pf-view pf-change" id="pfChange" data-act="pickAvatar" aria-label="تغيير الصورة">تغيير الصورة</button>
+          <button type="button" class="pf-view" id="pfView" data-act="openMyAva" aria-label="عرض الصورة">عرض</button>
+          <input type="text" id="pfNick" maxlength="24" placeholder="اكتب اسمك المعروض" autocomplete="off" oninput="onNickInput(this.value)">
+        </div>
+        <small id="pfStat" class="pf-stat"></small>
+        <div class="ver-row"><small id="verTag" class="ver-tag"></small><button type="button" class="ver-btn" data-act="forceAppUpdate">تحديث</button></div>
+      </div>
+      <input type="file" id="avaPick" accept="image/*" class="offscreen-file">
+    </section>
+
+    <section class="cs-group">
+      <h3 class="cs-sect">الإشعارات والأصوات</h3>
+
+      <div class="cs-card">
+        <div class="cs-row">
+          <div>
+            <b>صوت تنبيه الرسائل</b>
+            <small>نغمة قصيرة وناعمة عند وصول رسالة جديدة وأنت داخل الدردشة</small>
+          </div>
+          <label class="cs-switch" data-lx-press data-lx-hover><input type="checkbox" id="csSound" onchange="setSetting('sound', this.checked)"><span><i class="cs-tick"></i></span></label>
+        </div>
+      </div>
+
+      <div class="cs-card">
+        <div class="cs-row">
+          <div>
+            <b>إشعارات الهاتف</b>
+            <small id="csNotifHint">إشعار على جهازك عند وصول رسالة جديدة وأنت خارج الدردشة</small>
+          </div>
+          <label class="cs-switch" data-lx-press data-lx-hover><input type="checkbox" id="csNotify" onchange="toggleNotify(this.checked)"><span><i class="cs-tick"></i></span></label>
+        </div>
+        <div class="cs-row">
+          <div>
+            <b>تشخيص الإشعارات</b>
+            <small>اضغط للتحقق من دعم جهازك وتسجيله</small>
+          </div>
+          <button class="cs-chip" id="pushTest" type="button">فحص</button>
+        </div>
+        <div id="pushDbg"></div>
+        <div class="cs-row">
+          <div>
+            <b>إخفاء محتوى الإشعار</b>
+            <small>يظهر «رسالة جديدة» فقط، بدون اسم المرسل أو نص الرسالة</small>
+          </div>
+          <label class="cs-switch" data-lx-press data-lx-hover><input type="checkbox" id="csHideNotif" onchange="setSetting('hideNotif', this.checked)"><span><i class="cs-tick"></i></span></label>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-group">
+      <h3 class="cs-sect">الأمان والفتح</h3>
+
+      <div class="cs-card">
+        <div class="cs-row">
+          <div>
+            <b>عدد الضغطات لفتح الدردشة</b>
+            <small>ضغطات متتالية وسريعة على عنوان الصفحة — ومع البصمة تظهر قبل الضغطة الأخيرة</small>
+          </div>
+          <div class="cs-stepper">
+            <button type="button" data-act="changeTaps" data-arg1="-1" aria-label="أقل">−</button>
+            <output id="csTaps">10</output>
+            <button type="button" data-act="changeTaps" data-arg1="1" aria-label="أكثر">+</button>
+          </div>
+        </div>
+        <div class="cs-hintline">يمكن اختيار ضغطتين فقط، أو حتى ضغطة واحدة مع البصمة.</div>
+      </div>
+
+      <div class="cs-card" id="csBioCard">
+        <div class="cs-row">
+          <div>
+            <b>البصمة أو Face ID</b>
+            <small id="csBioHint">عند التفعيل، تظهر بصمة الجهاز قبل الضغطة الأخيرة من عدد الضغطات (10 ← 9، 5 ← 4، 3 ← 2). تظهر نافذة النظام فقط بدون أي عناصر إضافية.</small>
+          </div>
+          <label class="cs-switch" data-lx-press data-lx-hover><input type="checkbox" id="csBio" onchange="toggleBio(this.checked)"><span><i class="cs-tick"></i></span></label>
+        </div>
+        <div class="cs-row" id="csBioRelinkRow" style="display:none;">
+          <div>
+            <b>إعادة ربط البصمة</b>
+            <small>إذا غيّرت بصمة الجهاز أو تعذّر التحقق، اربطها من جديد</small>
+          </div>
+          <button type="button" class="cs-chip" id="csBioRelink" data-act="bioRelink">إعادة الربط</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-group">
+      <h3 class="cs-sect">المظهر</h3>
+
+      <div class="cs-card">
+        <b>اللون الأساسي للدردشة</b>
+        <div class="cs-colors" id="csColors"></div>
+        <div class="cs-preview">
+          <div class="chat-row other"><div class="chat-msg">أهلاً</div></div>
+          <div class="chat-row me"><div class="chat-msg">كيفك؟<div class="chat-time">٠٩:٤١<span class="chat-ticks read"><svg viewBox="0 0 19 12" fill="none" aria-hidden="true"><path d="M1.4 6.6 4.3 9.5 9.4 3.1" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.6 6.6 10.5 9.5 15.6 3.1" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></div></div>
+        </div>
+      </div>
+
+      <div class="cs-card">
+        <b>الوضع الداكن والفاتح</b>
+        <small>«تلقائي» يتبع إعداد جهازك تلقائياً</small>
+        <div class="cs-seg" id="csTheme">
+          <button data-v="auto">تلقائي</button>
+          <button data-v="light">فاتح</button>
+          <button data-v="dark">داكن</button>
+        </div>
+      </div>
+
+      <div class="cs-card">
+        <b>حجم الخط</b>
+        <div class="cs-seg" id="csFont">
+          <button data-v="14">صغير</button>
+          <button data-v="15">متوسط</button>
+          <button data-v="17">كبير</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-group">
+      <h3 class="cs-sect">التطبيق والبيانات</h3>
+
+      <div class="cs-card" id="csInstallCard">
+        <div class="cs-cardhead"><b>تثبيت التطبيق</b><small id="csInstallHint">ثبّت الموقع كتطبيق على شاشتك الرئيسية ليفتح ملء الشاشة وتوصلك الإشعارات.</small></div>
+        <button type="button" class="cs-install" id="csInstallBtn" data-act="doInstall">تثبيت كتطبيق</button>
+      </div>
+
+      <div class="cs-card" id="csPlanCard">
+        <div class="plan-head">
+          <div><b>مساحة خطة Firebase</b><small>الأرقام من بيانات «عدلو» على السيرفر مباشرة — مش تقدير من الجهاز</small></div>
+          <button type="button" class="plan-refresh" id="planRefresh" data-act="refreshPlanStorage" data-arg1="true" title="تحديث الأرقام">↻</button>
+        </div>
+        <div class="plan-main">
+          <div class="plan-ring">
+            <svg viewBox="0 0 120 120" aria-hidden="true">
+              <circle class="ring-bg" cx="60" cy="60" r="52"></circle>
+              <circle class="ring-fg" id="planRingFg" cx="60" cy="60" r="52"></circle>
+            </svg>
+            <div class="plan-ring-label"><strong id="planPct">…</strong><span>من الخطة</span></div>
+          </div>
+        </div>
+        <div class="plan-breakdown" id="planBreakdown"></div>
+        <small class="plan-note" id="planNote">عم نحسب المساحة من Firebase…</small>
+      </div>
+
+      <div class="cs-card" id="csStats">
+        <b>التواجد المشترك</b>
+        <div class="st-top"><div><small>المتوسط اليومي</small><strong id="stAvg">…</strong></div><div><small>إجمالي الأسبوع</small><strong id="stTot">…</strong></div></div>
+        <div class="st-counts"><span>الرسائل <b id="stMsgs">…</b></span><span>الكلمات <b id="stWords">…</b></span></div>
+        <div class="st-chart" id="stChart"></div>
+        <div class="st-detail" id="stDetail">اضغط على أي يوم لعرض التفاصيل</div>
+      </div>
+    </section>
+
+    <div class="cs-card clean-card" id="csCleanCard">
+      <b>تنظيف الخطة المجانية</b>
+      <small>احذف القديم لتفرّغ المساحة. اللي أحدث من المدة المكتوبة ما يتأثر أبداً.</small>
+      <button class="cs-clean" id="csCleanBtn" type="button" data-act="cleanupOldMessages">مسح الرسائل والصوت القديم (أكثر من ٢٤ ساعة)</button>
+      <button class="cs-clean" id="csCleanMediaBtn" type="button" data-act="cleanupOldMedia">مسح الصور والفيديو القديم (أكثر من أسبوع)</button>
+    </div>
+    <button class="cs-reset cs-reset-main" type="button" data-act="resetSettings">إعادة الإعدادات الافتراضية</button>
+  </div>
+</div>
+
+<audio id="musAudio" preload="auto" playsinline></audio>
+
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+
+<script src="scripts/02-app.js?v=r136"></script>
+<script src="scripts/03-ios-height.js?v=r136"></script>
+<script defer src="scripts/04-kbd-probe.js?v=r136"></script>
+<script defer src="scripts/05-motion.js?v=r136"></script>
+<script defer src="scripts/06-procore.js?v=r136"></script>
+</body>
+</html>

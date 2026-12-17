@@ -1,0 +1,2846 @@
+/* Maram overrides / watch / motion styles — extracted verbatim from index.html (r102 split, order preserved). */
+
+  #gamesBtn { background: rgba(120,120,132,.12); border: none; color: #1c1c1e; cursor: pointer; width: 36px; height: 36px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; padding: 0; transition: transform .2s cubic-bezier(.2,.9,.3,1), background .2s; }
+  #gamesBtn svg { width: 22px; height: 22px; display: block; }
+  #gamesBtn:active { background: rgba(120,120,132,.24); transform: scale(.92); }
+
+  #gamesModal { display: none; position: absolute; inset: 0; z-index: 650; background: rgba(10,10,14,0.42); backdrop-filter: blur(10px) saturate(120%); -webkit-backdrop-filter: blur(10px) saturate(120%); align-items: center; justify-content: center; padding: 18px; }
+  #gamesModal.open { display: flex; }
+  .gm-card { position: relative; width: 100%; max-width: 380px; border-radius: 26px; padding: 22px 16px 16px; background: linear-gradient(160deg,#2a1f3f,#181125 55%,#0e0917); color: #fff; border: 1px solid rgba(255,255,255,0.12); box-shadow: 0 22px 60px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.08); }
+  #gamesModal .gm-card::before { content: ''; position: absolute; inset: -1px; border-radius: 27px; padding: 1px; background: linear-gradient(150deg, rgba(255,209,102,0.55), rgba(233,30,99,0.35) 40%, rgba(139,123,216,0.5) 75%, rgba(255,209,102,0.4)); -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none; }
+  /* Closing mirrors opening so overlays never blink out of existence. */
+  @keyframes gmOut { from { opacity: 1; transform: none; } to { opacity: 0; transform: scale(.97); } }
+  #cinemaModal.modal-closing:not(.open),
+  #musModal.modal-closing:not(.open),
+  #musPlayer.modal-closing:not(.open),
+  #allMediaModal.modal-closing:not(.open),
+  #gamesModal.modal-closing:not(.open) {
+    display: flex;
+    animation: gmOut .16s ease-out forwards;
+    pointer-events: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #cinemaModal.modal-closing:not(.open),
+    #musModal.modal-closing:not(.open),
+    #musPlayer.modal-closing:not(.open),
+    #allMediaModal.modal-closing:not(.open),
+    #gamesModal.modal-closing:not(.open) { animation: none !important; }
+  }
+  .gm-card h3 { margin: 2px 0 3px; font-size: 21px; text-align: center; }
+  .gm-sub { text-align: center; color: #b6a6d4; font-size: 12.5px; margin: 0 0 15px; }
+  .gm-x { position: absolute; top: 12px; left: 12px; width: 34px; height: 34px; border: none; border-radius: 50%; background: rgba(255,255,255,0.1); color: #fff; font-size: 16px; cursor: pointer; }
+  .gm-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .gm-tile { position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: flex-start; gap: 9px; text-align: right; padding: 13px 12px 12px; border-radius: 18px; border: 1px solid rgba(255,255,255,0.1); background: linear-gradient(160deg, rgba(255,255,255,0.07), rgba(255,255,255,0.015)); color: #fff; font-family: inherit; cursor: pointer; will-change: transform; }
+  .gm-tile:active { transform: scale(.96); }
+  .gm-tile:hover { border-color: rgba(233,30,99,0.55); background: linear-gradient(160deg, rgba(233,30,99,0.14), rgba(255,255,255,0.02)); }
+  .gm-ic { width: 56px; height: 56px; flex-shrink: 0; border-radius: 16px; display: grid; place-items: center; background: radial-gradient(circle at 30% 25%, rgba(255,255,255,0.16), rgba(255,255,255,0.03) 72%); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.12); }
+  .gm-ic svg { width: 40px; height: 40px; }
+  .gm-tile b { display: block; font-size: 14.5px; font-weight: 700; }
+  .gm-tile small { display: block; color: #b6a6d4; font-size: 11.5px; margin-top: 2px; line-height: 1.4; }
+
+  .chat-row.game-row { max-width: 94%; width: 94%; }
+  .chat-msg.gmsg { width: 100%; box-sizing: border-box; padding: 14px; border-radius: 20px; background: linear-gradient(160deg,#251a37,#141020); color: #fff; border: 1px solid rgba(255,255,255,0.09); box-shadow: 0 10px 28px rgba(0,0,0,0.25); }
+  .chat-row.other .chat-msg.gmsg { background: linear-gradient(160deg,#182030,#0e131d); }
+  .chat-msg.gmsg .chat-time { color: rgba(255,255,255,0.65); }
+  .ghead { display: flex; align-items: center; gap: 11px; }
+  .ghead .gic { width: 44px; height: 44px; flex-shrink: 0; border-radius: 13px; display: grid; place-items: center; background: rgba(255,255,255,0.07); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.08); }
+  .ghead .gic svg { width: 30px; height: 30px; }
+  .ghead .gt { font-weight: 700; font-size: 15.5px; }
+  .ghead .gsub { font-size: 12.5px; color: #b6a6d4; margin-top: 3px; }
+  .gacts { display: flex; gap: 9px; margin-top: 13px; flex-wrap: wrap; }
+  .gbtn { flex: 1 1 auto; min-width: 118px; border: none; border-radius: 20px; padding: 12px 16px; font-family: inherit; font-weight: 700; font-size: 14px; cursor: pointer; background: linear-gradient(120deg,#e91e63,#a3267a); color: #fff; box-shadow: 0 6px 18px rgba(233,30,99,0.35); transition: transform .14s; }
+  .gbtn:active { transform: scale(.96); }
+  .gbtn.ghost { background: rgba(255,255,255,0.1); box-shadow: none; color: #e8def7; }
+  .gwait { display: flex; align-items: center; gap: 8px; margin-top: 12px; color: #cbbde4; font-size: 13px; }
+  .gwait i { width: 8px; height: 8px; border-radius: 50%; background: #e91e63; animation: gwait 1s infinite ease-in-out; }
+  .gwait i:nth-child(2) { animation-delay: .15s; }
+  .gwait i:nth-child(3) { animation-delay: .3s; }
+  @keyframes gwait { 0%,100% { opacity: .3; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-3px); } }
+
+  .rps-opts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin-top: 13px; }
+  .rps-opt { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 11px 4px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.05); color: #fff; font-family: inherit; font-size: 12.5px; cursor: pointer; transition: transform .13s, background .13s, border-color .13s; }
+  .rps-opt svg { width: 40px; height: 40px; }
+  .rps-opt:active { transform: scale(.94); }
+  .rps-opt.mine { border-color: #e91e63; background: rgba(233,30,99,0.2); box-shadow: 0 0 0 1px rgba(233,30,99,0.5); }
+  .rps-reveal { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 14px; }
+  .rps-side { display: flex; flex-direction: column; align-items: center; gap: 5px; font-size: 12.5px; color: #cbbde4; }
+  .rps-side svg { width: 54px; height: 54px; }
+  .rps-side b { color: #fff; font-size: 12.5px; }
+  .rps-vs { font-weight: 800; font-size: 13px; color: #e91e63; }
+  .rps-res { text-align: center; margin-top: 12px; font-weight: 800; font-size: 17px; }
+  .rps-res.win { color: #7ee081; }
+  .rps-res.lose { color: #ff7a94; }
+  .rps-res.tie { color: #ffd166; }
+  @keyframes rpsPop { from { transform: scale(.5); opacity: 0; } 60% { transform: scale(1.12); } to { transform: none; opacity: 1; } }
+  .rps-reveal > * { animation: rpsPop .4s cubic-bezier(.2,.9,.3,1.5) both; }
+
+  #gameScreen { display: none; position: absolute; inset: 0; z-index: 500; flex-direction: column; background: radial-gradient(120% 90% at 50% 0%, #241a3d 0%, #110b1e 55%, #08050f 100%); color: #fff; }
+  #gameScreen.open { display: flex; }
+  .gs-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 14px; padding-top: max(11px, env(safe-area-inset-top)); }
+  .gs-btn { background: rgba(255,255,255,0.1); color: #fff; border: none; border-radius: 20px; padding: 9px 15px; font-family: inherit; font-size: 14px; cursor: pointer; }
+  .gs-btn:active { background: rgba(255,255,255,0.22); }
+  .gs-topr { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  .gs-pics { padding: 8px 12px; font-size: 13px; }
+  .pz-picker { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; padding: 16px; background: rgba(6,3,12,0.62); z-index: 8; }
+  .pz-picker.open { display: flex; }
+  .pz-picker-box { width: 100%; max-width: 420px; max-height: 88%; display: flex; flex-direction: column; gap: 10px; padding: 14px; border-radius: 22px; background: linear-gradient(160deg,#241a37,#120d1f); border: 1px solid rgba(255,255,255,0.1); box-shadow: 0 20px 60px rgba(0,0,0,0.55); }
+  .pz-picker-head { display: flex; align-items: center; justify-content: space-between; }
+  .pz-picker-head b { font-size: 15px; }
+  .pz-picker-head button { width: 30px; height: 30px; border-radius: 50%; border: none; background: rgba(255,255,255,0.1); color: #fff; font-size: 19px; line-height: 1; cursor: pointer; }
+  .pz-picker-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 2px; }
+  .pz-picker-grid button { position: relative; aspect-ratio: 1; border-radius: 12px; overflow: hidden; border: 2px solid transparent; padding: 0; background: #1a1328; cursor: pointer; }
+  .pz-picker-grid button.on { border-color: #e91e63; }
+  .pz-picker-grid img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .pz-picker-grid span { position: absolute; left: 0; right: 0; bottom: 0; display: block; padding: 12px 5px 4px; font-size: 10.5px; color: #fff; background: linear-gradient(transparent, rgba(0,0,0,0.78)); text-align: center; font-family: inherit; }
+  .pz-picker-note { text-align: center; font-size: 11.5px; color: #b6a6d4; }
+  #gsTitle { font-weight: 700; font-size: 16px; }
+  #gsScore { font-weight: 800; font-size: 15px; letter-spacing: .5px; font-variant-numeric: tabular-nums; direction: ltr; }
+  .gs-stage { position: relative; flex: 1; min-height: 0; }
+  #gameCanvas { display: block; width: 100%; height: 100%; touch-action: none; }
+  .gs-overlay { position: absolute; inset: 0; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 13px; text-align: center; padding: 22px; background: rgba(8,5,14,0.5); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); }
+  .gs-overlay.show { display: flex; }
+  .gs-overlay h4 { margin: 0; font-size: 25px; }
+  .gs-overlay p { margin: 0; color: #c7bade; font-size: 14px; }
+  .gs-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+  .gs-actions button { border: none; border-radius: 22px; padding: 12px 20px; font-family: inherit; font-weight: 700; font-size: 14px; cursor: pointer; background: linear-gradient(120deg,#e91e63,#a3267a); color: #fff; }
+  .gs-actions button.ghost { background: rgba(255,255,255,0.12); color: #fff; }
+  #gsHint { text-align: center; padding: 6px 16px 12px; font-size: 12.5px; color: #b6a6d4; min-height: 16px; }
+
+  /* ── «ألوان» — لعبة ورق ملونة لاثنين، على نفس طاولة الألعاب ───────── */
+  #unoScreen { display: none; position: absolute; inset: 0; z-index: 520; flex-direction: column; background: radial-gradient(120% 90% at 50% 0%, #1d2947 0%, #101425 52%, #060810 100%); color: #fff; overflow: hidden; }
+  #unoScreen.open { display: flex; }
+
+  .uno-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 14px; padding-top: max(10px, env(safe-area-inset-top)); }
+  .uno-brand { display: flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 800; line-height: 1.05; }
+  .uno-brand > i { width: 22px; height: 22px; border-radius: 50%; flex: 0 0 auto; background: conic-gradient(#e53935 0 25%, #fdd835 0 50%, #43a047 0 75%, #1e88e5 0); }
+  .uno-brand small { display: block; font-size: 9.5px; font-weight: 600; color: #9fb0d0; margin-top: 2px; }
+  .uno-score { font-size: 12px; color: #d5e0f5; background: rgba(255,255,255,.08); border-radius: 12px; padding: 6px 10px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .uno-opp { padding: 0 14px; }
+  .uno-oppline { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 11.5px; color: #b9c8e4; }
+  .uno-oppline b { color: #fff; font-size: 12.5px; }
+  .uno-backs { display: flex; align-items: center; justify-content: center; height: 42px; margin-top: 4px; }
+  .uno-back { position: relative; display: block; width: 28px; height: 42px; flex: 0 0 auto; margin-inline-start: -15px; border: 2px solid #fff; border-radius: 6px; background: linear-gradient(150deg,#2b3a61,#131a2d); box-sizing: border-box; }
+  .uno-back:first-child { margin-inline-start: 0; }
+  .uno-back::before { content: ''; position: absolute; inset: 5px; border-radius: 3px; background: conic-gradient(from 45deg,#e53935 0 25%,#fdd835 0 50%,#43a047 0 75%,#1e88e5 0); }
+  .uno-back::after { content: ''; position: absolute; inset: 9px; border-radius: 50%; background: #141b30; border: 1.5px solid rgba(255,255,255,.8); }
+  .uno-back.more { width: auto; min-width: 30px; padding: 0 6px; display: grid; place-items: center; font-size: 10.5px; font-weight: 800; color: #d5e0f5; }
+  .uno-back.more::before, .uno-back.more::after { display: none; }
+  .uno-empty { color: #8f9fbf; font-size: 11.5px; }
+  .uno-table { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; gap: 15px; padding: 2px 12px; }
+  .uno-pile { position: relative; flex: 0 0 auto; width: 84px; height: 120px; box-sizing: border-box; }
+  .uno-draw { cursor: pointer; }
+  .uno-draw:active { transform: scale(.97); }
+  .uno-draw .uno-back { width: 100%; height: 100%; margin: 0; border-radius: 10px; }
+  .uno-draw .uno-back::before { inset: 7px; border-radius: 6px; }
+  .uno-draw .uno-back::after { inset: 20px; }
+  .uno-cnt { position: absolute; bottom: 5px; right: 5px; z-index: 2; font-size: 10px; font-weight: 800; color: #fff; background: rgba(6,10,20,.78); border: 1px solid rgba(255,255,255,.25); border-radius: 9px; padding: 2px 6px; }
+  .uno-disc::before, .uno-disc::after { content: ''; position: absolute; inset: 0; border-radius: 10px; background: #fff; border: 1px solid rgba(0,0,0,.16); z-index: 0; }
+  .uno-disc::before { transform: rotate(-7deg); }
+  .uno-disc::after { transform: rotate(5deg); }
+  .uno-disc .uno-card { position: absolute; inset: 0; z-index: 2; }
+  .uno-disc.dc-r { box-shadow: 0 0 0 3px #e53935, 0 8px 20px rgba(0,0,0,.35); border-radius: 10px; } .uno-disc.dc-y { box-shadow: 0 0 0 3px #fdd835, 0 8px 20px rgba(0,0,0,.35); border-radius: 10px; } .uno-disc.dc-g { box-shadow: 0 0 0 3px #2e9e4f, 0 8px 20px rgba(0,0,0,.35); border-radius: 10px; } .uno-disc.dc-b { box-shadow: 0 0 0 3px #1e88e5, 0 8px 20px rgba(0,0,0,.35); border-radius: 10px; }
+  .uno-discname { position: absolute; left: 50%; bottom: -24px; transform: translateX(-50%); white-space: nowrap; font-size: 12.5px; font-weight: 800; color: #fff; text-shadow: 0 1px 6px rgba(0,0,0,.75); pointer-events: none; }
+  .uno-discname.c-r { color: #ff7a70; } .uno-discname.c-y { color: #ffe97a; } .uno-discname.c-g { color: #7ee08c; } .uno-discname.c-b { color: #6db9ff; }
+  .uno-mid { display: flex; flex-direction: column; align-items: center; gap: 8px; flex: 0 0 auto; }
+  .uno-colorchip { width: 34px; height: 34px; border-radius: 50%; border: 3px solid rgba(255,255,255,.85); background: #e53935; }
+  .uno-colorchip.c-y { background: #fdd835; }
+  .uno-colorchip.c-g { background: #2e9e4f; }
+  .uno-colorchip.c-b { background: #1e88e5; }
+  .uno-colorchip.c-r { background: #e53935; }
+  .uno-mid small { font-size: 9px; color: #9fb0d0; margin-top: -3px; }
+  .uno-card { position: relative; width: 84px; height: 120px; flex: 0 0 auto; border-radius: 10px; background: #fff; border: 1px solid rgba(0,0,0,.2); box-sizing: border-box; padding: 4px; user-select: none; -webkit-user-select: none; }
+  /* r120 face closer to the original: white ground, big colour oval
+     diagonal, bold white glyph on it, coloured corner indices. */
+  .uno-card .uf { position: absolute; inset: 4px; border-radius: 7px; background: #fff; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+  .uno-card .uf::before { content: ''; position: absolute; width: 88%; height: 56%; background: #e53935; border-radius: 50%; transform: rotate(-24deg); }
+  .uno-card .uv { position: relative; z-index: 1; font-size: 34px; font-weight: 900; line-height: 1; color: #fff; text-shadow: 0 2px 0 rgba(0,0,0,.18); font-family: inherit; }
+  .uno-card .uc { position: absolute; z-index: 2; font-size: 13px; font-weight: 900; line-height: 1; }
+  .uno-card .uc.tl { top: 9px; inset-inline-start: 10px; }
+  .uno-card .uc.br { bottom: 9px; inset-inline-end: 10px; transform: rotate(180deg); }
+  .uno-card.c-r .uf::before { background: #e53935; } .uno-card.c-r .uc { color: #e53935; }
+  .uno-card.c-y .uf::before { background: #fdd835; } .uno-card.c-y .uc { color: #c9a100; } .uno-card.c-y .uv { text-shadow: 0 2px 0 rgba(120,90,0,.35); }
+  .uno-card.c-g .uf::before { background: #2e9e4f; } .uno-card.c-g .uc { color: #2e9e4f; }
+  .uno-card.c-b .uf::before { background: #1e88e5; } .uno-card.c-b .uc { color: #1e88e5; }
+  .uno-card.c-w .uf { background: #171226; }
+  .uno-card.c-w .uf::before { width: 80%; height: 58%; border-radius: 50%; background: conic-gradient(from 45deg,#e53935 0 25%,#fdd835 0 50%,#43a047 0 75%,#1e88e5 0); transform: rotate(-24deg); }
+  .uno-card.c-w .uv { color: #fff; font-size: 25px; }
+  .uno-card.c-w .uc { color: #fff; }
+  .uno-me { padding: 0 0 max(6px, env(safe-area-inset-bottom)); }
+  .uno-mehead { display: flex; align-items: center; gap: 8px; padding: 0 14px; font-size: 11.5px; color: #b9c8e4; }
+  .uno-mehead b { color: #fff; font-size: 12.5px; }
+  .uno-mehead span { white-space: nowrap; }
+  .uno-turn { margin-inline-start: auto; font-weight: 800; font-size: 11px; color: #ffcf7a; background: rgba(255,255,255,.07); border-radius: 9px; padding: 4px 8px; }
+  .uno-turn.mine { color: #9dffa2; }
+  /* r120 fan hand: cards arc around a bottom pivot, overlapping — held
+     like a real hand instead of a straight row. Positions/rotations are
+     set inline per card by unoRender. */
+  .uno-hand { position: relative; height: 126px; min-height: 108px; padding: 0; overflow: visible; }
+  .uno-hand .uno-card { position: absolute; bottom: 4px; left: 50%; width: 66px; height: 96px; border-radius: 9px; cursor: pointer; transform-origin: 50% 130%; }
+  .uno-hand .uno-card .uv { font-size: 25px; }
+  .uno-hand .uno-card .uc { font-size: 11px; }
+  .uno-hand .uno-card .uc.tl { top: 7px; inset-inline-start: 8px; }
+  .uno-hand .uno-card .uc.br { bottom: 7px; inset-inline-end: 8px; }
+  .uno-hand .uno-card.can { outline: 3px solid #7ee081; outline-offset: 1px; }
+  .uno-hand .uno-card.no { opacity: .55; }
+  .uno-actions { display: flex; gap: 8px; padding: 0 12px 4px; }
+  .uno-btn { flex: 1; min-height: 42px; border: none; border-radius: 13px; padding: 8px 12px; font-family: inherit; font-size: 13px; font-weight: 800; color: #fff; background: rgba(255,255,255,.11); cursor: pointer; }
+  .uno-btn:active { transform: scale(.97); }
+  .uno-btn.primary { background: linear-gradient(120deg,#e91e63,#a3267a); }
+  .uno-btn.gold { background: linear-gradient(120deg,#f2b705,#e07b00); color: #241500; }
+  .uno-btn.danger { background: linear-gradient(120deg,#ff4d4d,#b71c1c); }
+  .uno-btn.ghost { background: rgba(255,255,255,.1); }
+  .uno-btn[disabled] { opacity: .4; }
+  .uno-btn[hidden] { display: none; }
+  .uno-hint { min-height: 15px; padding: 2px 14px 4px; text-align: center; font-size: 11px; color: #a9b8d6; line-height: 1.4; }
+  .uno-toast { position: absolute; left: 50%; bottom: 30%; transform: translateX(-50%); z-index: 5; display: none; max-width: 86%; text-align: center; background: rgba(8,12,22,.92); border: 1px solid rgba(255,255,255,.18); border-radius: 13px; padding: 9px 13px; font-size: 12px; color: #fff; }
+  .uno-toast.show { display: block; }
+  .uno-colorpick { position: absolute; inset: 0; z-index: 6; display: none; align-items: center; justify-content: center; padding: 20px; background: rgba(5,8,15,.78); }
+  .uno-colorpick.open { display: flex; }
+  .uno-cpbox { width: 100%; max-width: 320px; border-radius: 22px; padding: 18px 16px 14px; background: linear-gradient(160deg,#241d3a,#120d1f); border: 1px solid rgba(255,255,255,.14); text-align: center; }
+  .uno-cpbox b { display: block; font-size: 17px; margin-bottom: 13px; }
+  .uno-cpgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 11px; }
+  .uno-cpgrid button { min-height: 62px; border: 3px solid rgba(255,255,255,.85); border-radius: 15px; font-family: inherit; font-size: 15px; font-weight: 900; color: #fff; cursor: pointer; }
+  .uno-cpgrid button.c-r { background: #e53935; }
+  .uno-cpgrid button.c-y { background: #fdd835; color: #4a3a00; }
+  .uno-cpgrid button.c-g { background: #2e9e4f; }
+  .uno-cpgrid button.c-b { background: #1e88e5; }
+  .uno-cpgrid button:active { transform: scale(.96); }
+  .uno-over { position: absolute; inset: 0; z-index: 7; display: none; align-items: center; justify-content: center; padding: 22px; background: rgba(5,8,15,.8); }
+  .uno-over.show { display: flex; }
+  .uno-overbox { width: 100%; max-width: 330px; text-align: center; border-radius: 24px; padding: 24px 18px 18px; background: linear-gradient(160deg,#2a2145,#140e23); border: 1px solid rgba(255,255,255,.13); }
+  .uno-overic { font-size: 36px; line-height: 1; margin-bottom: 8px; }
+  .uno-overbox h3 { margin: 0 0 5px; font-size: 24px; }
+  .uno-overbox p { margin: 0 0 13px; color: #c7bade; font-size: 13px; line-height: 1.5; }
+  .uno-scores { display: flex; gap: 8px; justify-content: center; margin-bottom: 15px; }
+  .uno-scores div { flex: 1; border-radius: 13px; padding: 9px 6px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.08); }
+  .uno-scores small { display: block; font-size: 10px; color: #aebcda; margin-bottom: 2px; }
+  .uno-scores b { font-size: 19px; font-variant-numeric: tabular-nums; }
+  .uno-overbox .uno-btn { width: 100%; margin-top: 8px; }
+  @media (max-width: 380px) {
+    .uno-pile { width: 74px; height: 106px; }
+    .uno-card { width: 74px; height: 106px; }
+    .uno-card .uv { font-size: 27px; }
+    .uno-hand .uno-card { width: 60px; height: 88px; }
+    .uno-hand { min-height: 100px; }
+    .uno-table { gap: 10px; }
+    .uno-colorchip { width: 28px; height: 28px; }
+  }
+  @media (orientation: landscape) and (max-height: 540px) {
+    .uno-top { padding-top: max(5px, env(safe-area-inset-top)); padding-bottom: 4px; }
+    .uno-brand { font-size: 14px; }
+    .uno-brand > i { width: 17px; height: 17px; }
+    .uno-brand small { display: none; }
+    .uno-opp { display: flex; align-items: center; justify-content: space-between; padding: 0 14px; }
+    .uno-oppline { flex: 1; }
+    .uno-backs { height: 32px; margin-top: 0; }
+    .uno-back { width: 22px; height: 32px; margin-inline-start: -12px; }
+    .uno-back::after { inset: 8px; }
+    .uno-table { padding: 0 10px; }
+    .uno-pile, .uno-card { width: 60px; height: 86px; }
+    .uno-hand { min-height: 76px; padding: 4px 10px 5px; }
+    .uno-hand .uno-card { width: 50px; height: 72px; }
+    .uno-hand .uno-card .uv { font-size: 19px; }
+    .uno-hand .uno-card .uc { font-size: 9px; }
+    .uno-mehead { font-size: 10.5px; }
+    .uno-mehead .uno-turn { padding: 2px 7px; }
+    .uno-actions { padding-bottom: 2px; }
+    .uno-btn { min-height: 36px; font-size: 12px; }
+    .uno-hint { padding-bottom: 2px; }
+  }
+  /* Biliardo controls: a fine aim bar (moves the cue precisely), a power
+     slider, a shoot button and the turn badge, docked under the table.
+     Everything is plain (no blur/shadow/transition) so the global
+     performance sweep leaves it untouched on Xiaomi. */
+  .pool-ctl { display: none; flex-direction: column; gap: 5px; padding: 2px 12px max(9px, env(safe-area-inset-bottom)); }
+  .pool-ctl.on { display: flex; }
+  .pc-row { display: flex; align-items: center; gap: 10px; }
+  .pc-sl { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 0; }
+  .pc-lab { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 11px; color: #b9a9d8; line-height: 1.1; }
+  .pc-lab b { color: #ffd166; font-variant-numeric: tabular-nums; }
+  .pc-lab i { font-style: normal; color: #8f83ab; }
+  .pc-turn { flex: 0 0 auto; font-size: 12px; font-weight: 800; color: #9dffa2; white-space: nowrap; padding: 5px 10px; border-radius: 10px; background: rgba(255,255,255,.07); }
+  .pc-turn.wait { color: #ffb3c7; }
+  .pc-range { -webkit-appearance: none; appearance: none; width: 100%; height: 24px; background: transparent; margin: 0; direction: ltr; }
+  .pc-range::-webkit-slider-runnable-track { height: 8px; border-radius: 4px; border: 1px solid rgba(255,255,255,.14); }
+  .pc-range::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; margin-top: -8px; border-radius: 50%; background: #fff; border: 2px solid #7c5cff; }
+  .pc-range::-moz-range-track { height: 8px; border-radius: 4px; }
+  .pc-range::-moz-range-thumb { width: 20px; height: 20px; border: 2px solid #7c5cff; border-radius: 50%; background: #fff; }
+  #pcAim::-webkit-slider-runnable-track { background: linear-gradient(90deg,#3a3350 0%,#3a3350 47%,#7c5cff 47%,#7c5cff 53%,#3a3350 53%,#3a3350 100%); }
+  #pcAim::-moz-range-track { background: linear-gradient(90deg,#3a3350 0%,#3a3350 47%,#7c5cff 47%,#7c5cff 53%,#3a3350 53%,#3a3350 100%); }
+  #pcPow::-webkit-slider-runnable-track { background: linear-gradient(90deg,#42d392 0%,#ffd166 55%,#ff4d6d 100%); }
+  #pcPow::-moz-range-track { background: linear-gradient(90deg,#42d392,#ffd166 55%,#ff4d6d); }
+  #pcShoot { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; min-width: 96px; height: 44px; border: 0; border-radius: 14px; background: #e91e63; color: #fff; font-family: inherit; font-size: 14px; font-weight: 800; cursor: pointer; -webkit-user-select: none; user-select: none; touch-action: manipulation; }
+  #pcShoot:active { background: #c2185b; transform: scale(.97); }
+  #pcShoot[disabled] { opacity: .42; transform: none; }
+  @media (max-width: 380px) {
+    .pc-lab i { display: none; }
+    #pcShoot { min-width: 82px; font-size: 13px; }
+  }
+  /* Landscape billiards: the fine-aim strip sits above the cloth and the
+     power strip below it, so both thumbs can work without covering the
+     table. The aim slider is driven by pointer deltas (infinite spin) —
+     touch-action:none keeps the browser from stealing the gesture. */
+  #poolAimTop { display: none; padding: 3px 12px 1px; }
+  #poolAimTop.has { display: none; }
+  #gameScreen.pool-mode #poolAimTop.has { display: flex; }
+  #poolAimTop .pc-sl { width: 100%; }
+  #pcAim { touch-action: none; }
+  @media (orientation: landscape) {
+    #gameScreen.pool-mode .gs-top { padding: 3px 12px; padding-top: max(3px, env(safe-area-inset-top)); }
+    #gameScreen.pool-mode #gsTitle { font-size: 13px; }
+    #gameScreen.pool-mode .gs-btn { padding: 6px 12px; font-size: 12.5px; }
+    #gameScreen.pool-mode #gsHint { display: none; }
+    #gameScreen.pool-mode .pool-ctl { padding: 0 12px max(4px, env(safe-area-inset-bottom)); gap: 2px; }
+    #gameScreen.pool-mode .pc-range { height: 20px; }
+    #gameScreen.pool-mode .pc-range::-webkit-slider-thumb { width: 20px; height: 20px; margin-top: -7px; }
+    #gameScreen.pool-mode #pcShoot { height: 36px; min-width: 88px; }
+    #gameScreen.pool-mode .pc-lab { font-size: 10.5px; }
+    #gameScreen.pool-mode #poolAimTop .pc-lab { margin-bottom: 1px; }
+  }
+  /* Puzzle menu: three standard difficulties, 4:3 board (the same ratio as
+     common 500/1000-piece puzzles, ≈49×36 cm). */
+  .pz-diff { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .pz-diff button { border: 1px solid rgba(255,255,255,.12); border-radius: 12px; background: rgba(255,255,255,.06); color: #e9e2f7; font-family: inherit; padding: 8px 4px; font-size: 12px; font-weight: 700; cursor: pointer; display: flex; flex-direction: column; gap: 2px; align-items: center; }
+  .pz-diff button i { font-style: normal; font-weight: 600; font-size: 10.5px; color: #a99bc4; }
+  .pz-diff button.on { border-color: #ffd166; background: rgba(255,209,102,.16); color: #fff; }
+  .pz-diff button.on i { color: #ffd166; }
+  .pz-picker-note b { color: #ffd166; }
+  #drawScreen { display: none; position: absolute; inset: 0; z-index: 500; flex-direction: column; background: radial-gradient(120% 90% at 50% 0%, #241a3d 0%, #110b1e 55%, #08050f 100%); color: #fff; }
+  #drawScreen.open { display: flex; }
+  .dw-co { display: flex; gap: 8px; margin-top: 10px; }
+  .dw-co .dw-big { flex: 1; }
+  .dw-big.alt { background: linear-gradient(120deg,#5b21b6,#1f5fd0); }
+  .dw-word { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 2px 14px 8px; padding: 9px 12px; border-radius: 16px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.09); font-size: 13.5px; color: #e9e2f7; min-height: 20px; text-align: center; }
+  .dw-word b { color: #ffd166; font-size: 16px; letter-spacing: .5px; }
+  .dw-stage { position: relative; flex: 0 1 auto; min-height: 0; width: calc(100% - 24px); margin: auto; border-radius: 20px; overflow: hidden; background: #fbfbfd; box-shadow: 0 10px 30px rgba(0,0,0,0.4), inset 0 0 0 1px rgba(0,0,0,0.06); }
+  #drawCanvas { display: block; width: 100%; height: 100%; touch-action: none; }
+  .dw-stage .dw-lock { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; text-align: center; padding: 20px; font-size: 15px; color: #4a4257; font-weight: 600; background: rgba(251,251,253,0.86); }
+  .dw-stage.locked .dw-lock { display: flex; }
+  .dw-tools { display: flex; align-items: center; gap: 7px; padding: 9px 12px 3px; flex-wrap: wrap; justify-content: center; }
+  .dw-sw { width: 27px; height: 27px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.55); cursor: pointer; padding: 0; box-shadow: 0 2px 6px rgba(0,0,0,0.35); }
+  .dw-sw.on { border-color: #ffd166; transform: scale(1.16); }
+  .dw-tool { border: none; border-radius: 13px; padding: 7px 11px; font-family: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer; background: rgba(255,255,255,0.1); color: #fff; }
+  .dw-tool.on { background: linear-gradient(120deg,#e91e63,#a3267a); }
+  .dw-tool:active { transform: scale(.95); }
+  .dw-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: center; }
+  .dw-sz { width: 30px; height: 27px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.14); background: rgba(255,255,255,0.06); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; padding: 0; }
+  .dw-sz.on { border-color: #ffd166; background: rgba(255,209,102,0.2); }
+  .dw-sz i { display: block; border-radius: 50%; background: #fff; }
+  .dw-guess { display: flex; gap: 8px; padding: 8px 12px 4px; }
+  .dw-guess input { flex: 1; min-width: 0; border-radius: 14px; border: 1px solid rgba(255,255,255,0.14); background: rgba(255,255,255,0.06); color: #fff; font-family: inherit; font-size: 14px; padding: 11px 14px; outline: none; }
+  .dw-guess input::placeholder { color: #9d8fb8; }
+  .dw-guess button { border: none; border-radius: 14px; padding: 0 18px; font-family: inherit; font-weight: 700; font-size: 14px; cursor: pointer; background: linear-gradient(120deg,#e91e63,#a3267a); color: #fff; }
+  .dw-guess button:active { transform: scale(.97); }
+  .dw-guess[hidden] { display: none; }
+  #dwChat { display: none; flex-direction: column; gap: 4px; max-height: 15vh; overflow-y: auto; padding: 2px 12px 0; }
+  #dwChat.show { display: flex; }
+  #dwChat .dw-msg { align-self: flex-start; max-width: 80%; background: rgba(255,255,255,0.1); border-radius: 14px 14px 14px 4px; padding: 5px 11px; font-size: 12.5px; color: #efe9fb; line-height: 1.5; word-break: break-word; }
+  #dwChat .dw-msg.mine { align-self: flex-end; background: linear-gradient(120deg,#e91e63,#a3267a); border-radius: 14px 14px 4px 14px; color: #fff; }
+  #dwChat .dw-msg b { display: block; font-size: 10.5px; font-weight: 700; color: #ffd166; margin-bottom: 1px; }
+  #dwChat .dw-empty { text-align: center; font-size: 11.5px; color: #9d8fb8; padding: 2px 0 3px; }
+  #dwLog { text-align: center; padding: 5px 16px 12px; font-size: 13px; color: #c7bade; min-height: 18px; }
+  #dwLog b { color: #7ee0a0; }
+  #dwLog .near { color: #ffd166; }
+  .dw-over { position: absolute; inset: 0; z-index: 2; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 13px; text-align: center; padding: 22px; background: rgba(8,5,14,0.62); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); }
+  .dw-over.show { display: flex; }
+  .dw-over.grow { justify-content: flex-start; padding: 14px 10px 18px; overflow-y: auto; }
+  .dw-over.grow h4 { margin: 4px 0 10px; font-size: 18px; }
+  .dw-over.grow p { margin: 0 0 12px; color: #c7bade; font-size: 12.5px; }
+  .dw-art { width: 100%; max-width: 540px; }
+  .dw-art-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; }
+  .dw-art-i { border: 1px solid rgba(255,255,255,0.16); background: #fff; border-radius: 14px; padding: 5px 4px 3px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px; box-shadow: 0 4px 12px rgba(0,0,0,0.35); }
+  .dw-art-i:active { transform: scale(.95); }
+  .dw-art-i.on { outline: 3px solid #ffd166; outline-offset: -1px; }
+  .dw-art-i canvas { width: 100%; height: auto; display: block; border-radius: 9px; }
+  .dw-art-i span { font-size: 10.5px; font-weight: 700; color: #3a3350; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+  #dwArtBar { display: none; align-items: center; justify-content: center; gap: 8px; padding: 6px 12px 0; }
+  #dwArtBar.show { display: flex; }
+  #dwArtBar .dw-tool { background: rgba(255,255,255,0.14); }
+  #devStatus { display: none; margin-top: 2px; font-size: 11px; font-weight: 600; color: var(--chat-accent,#e91e63); opacity: .92; cursor: pointer; }
+  #devStatus.show { display: block; }
+  #devPanel { display: none; position: fixed; inset: 0; z-index: 10070; background: #f2f2f7; flex-direction: column; direction: rtl; font-family: system-ui, -apple-system, sans-serif; color: #0c0c10; }
+  #devPanel.open { display: flex; }
+  #devPanel .dv-head { flex-shrink: 0; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: calc(12px + env(safe-area-inset-top)) 16px 12px; background: #f6f5f2; border-bottom: 0.5px solid rgba(0,0,0,.08); }
+  .cs-head button, .dv-head button, #imgViewer button, .watch-x, .gm-x, #replyPreview button { display: inline-flex; align-items: center; justify-content: center; padding: 0; }
+  .cs-head button svg, .dv-head button svg, #imgViewer button svg, .watch-x svg, .gm-x svg, #replyPreview button svg { width: 16px; height: 16px; display: block; }
+  #avaViewer { display: none; position: fixed; inset: 0; z-index: 10065; align-items: center; justify-content: center; overflow: hidden; touch-action: none; -webkit-user-select: none; user-select: none; }
+  #avaViewer.open { display: flex; }
+  #avaViewer .av-glass { position: absolute; inset: 0; background: rgba(10,10,14,.9); }
+  @keyframes avFade { from { opacity: 0; } to { opacity: 1; } }
+  #avaViewer .av-stage { position: relative; z-index: 1; width: 82vmin; height: 82vmin; max-width: 90vw; max-height: 84vh; min-width: 230px; min-height: 230px; display: flex; align-items: center; justify-content: center; }
+  #avaViewer .av-ring { position: absolute; inset: 0; border-radius: 50%; pointer-events: none; border: 2px solid rgba(255,255,255,.22); box-shadow: 0 0 0 1px rgba(255,255,255,.07), 0 0 34px rgba(255,255,255,.10); z-index: 2; }
+  #avaViewer img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; background: #1a1c22; box-shadow: 0 26px 80px rgba(0,0,0,.6); transform-origin: center center; transition: transform .13s ease-out; animation: avPop .26s ease-out; opacity: 1; -webkit-user-drag: none; }
+  #avaViewer.zooming img { transition: none; }
+  @keyframes avPop { from { transform: scale(.8); } to { transform: scale(1); } }
+  #avaViewer.zoomed .av-ring { opacity: 0; transition: opacity .18s ease; }
+  .ch-ava, .pf-ava { cursor: zoom-in; }
+  body.zoom-lock { overflow: hidden !important; touch-action: none; }
+  body.zoom-lock #chatBox { touch-action: none; }
+  .gm-x { transition: transform .2s cubic-bezier(.2,.9,.3,1), background .2s; }
+  .gm-x:active { transform: scale(.9); background: rgba(255,255,255,.22); }
+  #devPanel .dv-head strong { font-size: 17px; }
+  #devPanel .dv-head button { border: none; background: #f0f2f5; width: 34px; height: 34px; border-radius: 50%; font-size: 15px; cursor: pointer; }
+  .dv-btn { border: none; background: var(--chat-accent-soft,#fce4ec); color: var(--chat-accent,#e91e63); font-weight: 600; font-size: 13.5px; padding: 9px 15px; border-radius: 12px; cursor: pointer; flex-shrink: 0; font-family: inherit; transition: transform .2s cubic-bezier(.2,.9,.3,1); }
+  .dv-btn:active { transform: scale(.95); }
+  .dv-opt { display: flex; align-items: center; gap: 10px; width: 100%; text-align: right; padding: 13px 14px; margin-top: 8px; border-radius: 14px; border: 0.5px solid rgba(0,0,0,.1); background: #fff; font-size: 14.5px; cursor: pointer; font-family: inherit; transition: background .2s, border-color .2s; }
+  .dv-opt.on { border-color: var(--chat-accent,#e91e63); background: var(--chat-accent-soft,#fce4ec); font-weight: 700; }
+  .dv-opt .ic { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; background: #cfd4da; }
+  .dv-opt .ic-on { background: #34c759; }
+  .dv-opt .ic-off { background: #9aa0a6; }
+  .dv-opt .ic-clock { width: 13px; height: 13px; background: none; border: 2px solid #b6bac2; position: relative; }
+  .dv-opt .ic-clock::after { content: ''; position: absolute; left: 50%; top: 50%; width: 1.6px; height: 4px; background: #b6bac2; transform: translate(-50%,-100%); border-radius: 2px; }
+  .dv-sub { font-size: 12.5px; color: #6b7280; margin: 15px 2px 2px; font-weight: 600; }
+  .dv-dt { width: 100%; margin-top: 8px; padding: 11px 12px; border-radius: 13px; border: 0.5px solid rgba(0,0,0,.1); font-size: 16px; font-family: inherit; background: #fff; color: #1a1a1a; }
+  #devSheet { display: none; position: fixed; inset: 0; z-index: 10080; background: rgba(10,8,16,.5); align-items: flex-end; }
+  #devSheet.open { display: flex; }
+  #devSheet .ds-card { width: 100%; max-height: 84vh; overflow-y: auto; background: #fff; border-radius: 22px 22px 0 0; padding: 18px 16px calc(24px + env(safe-area-inset-bottom)); direction: rtl; font-family: system-ui, -apple-system, sans-serif; color: #1a1a1a; }
+  #devSheet h3 { margin: 0 0 2px; font-size: 17px; }
+  #devSheet .ds-close { margin-top: 16px; width: 100%; padding: 13px; border-radius: 15px; border: none; background: #f0f2f5; font-size: 15px; font-weight: 700; cursor: pointer; font-family: inherit; }
+  #apologyOv { display: none; position: fixed; inset: 0; z-index: 10090; overflow: hidden; direction: rtl; background: #1a030c; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; color: #ffe9f0; user-select: none; -webkit-user-select: none; }
+  #apologyOv.on { display: block; }
+  #apologyOv .ap-bg { position: absolute; inset: 0; z-index: 0; background: radial-gradient(120% 80% at 50% 0%, #5a0f2a 0%, rgba(90,15,42,0) 62%), radial-gradient(90% 60% at 15% 100%, #7a1030 0%, rgba(122,16,48,0) 60%), radial-gradient(90% 60% at 88% 88%, #4a0a22 0%, rgba(74,10,34,0) 58%), linear-gradient(180deg, #2a0512 0%, #170209 100%); }
+  #apologyOv .ap-bg::after { content: ""; position: absolute; inset: -20%; background: radial-gradient(circle at 50% 40%, rgba(255,80,130,.16), rgba(0,0,0,0) 55%); animation: apBreathe 7s ease-in-out infinite; }
+  @keyframes apBreathe { 0%,100% { opacity: .55; transform: scale(1) } 50% { opacity: 1; transform: scale(1.08) } }
+  #apologyOv .ap-petals { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+  #apologyOv .ap-fx { position: absolute; inset: 0; z-index: 40; pointer-events: none; }
+  #apologyOv .ap-vid { position: absolute; left: 0; bottom: 0; width: 1px; height: 1px; opacity: 0; pointer-events: none; z-index: -1; }
+  #apologyOv .ap-top { position: absolute; top: 0; left: 0; right: 0; z-index: 30; display: flex; align-items: center; justify-content: space-between; padding: calc(10px + env(safe-area-inset-top)) 14px 0; }
+  #apologyOv .ap-pill { display: inline-flex; align-items: center; gap: 7px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,140,175,.28); border-radius: 999px; padding: 7px 13px; font-size: 13px; font-weight: 700; color: #ffd7e3; }
+  #apologyOv .ap-pill svg { width: 17px; height: 17px; }
+  #apologyOv .ap-topbtns { display: flex; gap: 8px; }
+  #apologyOv .ap-ic { width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(255,140,175,.28); background: rgba(255,255,255,.08); color: #ffd7e3; cursor: pointer; display: grid; place-items: center; padding: 0; font-size: 17px; font-family: inherit; }
+  #apologyOv .ap-ic svg { width: 21px; height: 21px; }
+  #apologyOv .ap-soff { display: none; }
+  #apologyOv.muted .ap-son { display: none; }
+  #apologyOv.muted .ap-soff { display: block; }
+  #apologyOv .ap-deck { position: absolute; inset: 0; z-index: 20; }
+  #apologyOv .ap-scr { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 70px 22px calc(26px + env(safe-area-inset-bottom)); opacity: 0; visibility: hidden; transform: translateY(22px) scale(.97); transition: opacity .55s ease, transform .55s cubic-bezier(.22,.61,.36,1), visibility .55s; }
+  #apologyOv .ap-scr.on { opacity: 1; visibility: visible; transform: none; }
+  #apologyOv .ap-eyebrow { font-size: 13px; letter-spacing: 3px; color: #ff9dbb; font-weight: 700; margin-bottom: 10px; }
+  #apologyOv h1 { margin: 0; font-size: clamp(38px, 13vw, 74px); font-weight: 800; line-height: 1.05; background: linear-gradient(180deg, #fff 0%, #ffb3ca 60%, #ff5d8f 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  #apologyOv h2 { margin: 0; font-size: clamp(24px, 7.6vw, 40px); font-weight: 800; line-height: 1.35; color: #fff2f6; }
+  #apologyOv .ap-names { margin-top: 16px; font-size: clamp(14px, 4.4vw, 19px); font-weight: 700; color: #ffb9ce; }
+  #apologyOv .ap-names i { color: #ff7aa6; font-style: normal; padding: 0 5px; }
+  #apologyOv .ap-line { margin-top: 14px; font-size: clamp(15px, 4.7vw, 20px); line-height: 1.85; color: #ffd7e3; max-width: 620px; }
+  #apologyOv .ap-line b { color: #fff; }
+  #apologyOv .ap-btn { margin-top: 26px; border: none; cursor: pointer; font-family: inherit; font-size: 17px; font-weight: 800; color: #4a0417; padding: 15px 34px; border-radius: 999px; background: linear-gradient(180deg, #ffd0dd 0%, #ff8ab0 55%, #ff4d7d 100%); box-shadow: 0 14px 34px rgba(255,50,105,.42); transition: transform .16s ease; }
+  #apologyOv .ap-btn:active { transform: scale(.955); }
+  #apologyOv .ap-btn.ghost { background: rgba(255,255,255,.08); color: #ffd7e3; border: 1px solid rgba(255,140,175,.3); box-shadow: none; font-size: 15px; padding: 12px 24px; margin-top: 0; }
+  #apologyOv .ap-row { display: flex; gap: 10px; align-items: center; justify-content: center; flex-wrap: wrap; margin-top: 26px; }
+  #apologyOv .ap-rose-deco { position: absolute; pointer-events: none; }
+  #apologyOv .ap-rose-deco svg { width: 100%; height: 100%; display: block; }
+  @keyframes apFloaty { 0%,100% { transform: translateY(0) rotate(var(--r,0deg)) } 50% { transform: translateY(-14px) rotate(calc(var(--r,0deg) + 6deg)) } }
+  #apologyOv .ap-floaty { animation: apFloaty var(--d,4.5s) ease-in-out infinite; }
+  #apologyOv .ap-choices { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; width: 100%; max-width: 460px; margin-top: 22px; }
+  #apologyOv .ap-ch { border: 1px solid rgba(255,140,175,.28); background: linear-gradient(180deg, rgba(255,255,255,.1), rgba(255,255,255,.04)); border-radius: 20px; padding: 16px 10px 13px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 9px; color: #ffe9f0; font-family: inherit; font-size: 14.5px; font-weight: 800; transition: transform .15s ease, border-color .15s ease; }
+  #apologyOv .ap-ch:active { transform: scale(.96); }
+  #apologyOv .ap-ch svg { width: 40px; height: 40px; }
+  #apologyOv .ap-ch.hit { border-color: rgba(255,140,175,.85); }
+  #apologyOv .ap-reply { margin-top: 20px; min-height: 30px; font-size: clamp(15px, 4.6vw, 19px); font-weight: 700; color: #fff0f5; opacity: 0; transform: translateY(8px); transition: opacity .35s ease, transform .35s ease; max-width: 560px; line-height: 1.7; }
+  #apologyOv .ap-reply.on { opacity: 1; transform: none; }
+  #apologyOv .ap-envWrap { cursor: pointer; margin-top: 6px; perspective: 1100px; }
+  #apologyOv .ap-env { position: relative; width: min(78vw, 330px); height: min(52vw, 220px); transition: transform .5s ease; }
+  #apologyOv .ap-envWrap:active .ap-env { transform: scale(.97); }
+  #apologyOv .ap-env-back, #apologyOv .ap-env-front { position: absolute; inset: 0; border-radius: 14px; }
+  #apologyOv .ap-env-back { background: linear-gradient(180deg, #ffdfe9, #ffc2d5); box-shadow: 0 22px 50px rgba(0,0,0,.45); }
+  #apologyOv .ap-env-front { background: linear-gradient(180deg, #fff2f6, #ffd3e0); clip-path: polygon(0 0, 50% 46%, 100% 0, 100% 100%, 0 100%); z-index: 4; border-radius: 0 0 14px 14px; }
+  #apologyOv .ap-env-flap { position: absolute; left: 0; right: 0; top: 0; height: 56%; background: linear-gradient(180deg, #ffe3ec, #ffb6cc); clip-path: polygon(0 0, 100% 0, 50% 100%); transform-origin: top center; z-index: 5; transition: transform .65s cubic-bezier(.34,1.3,.44,1); backface-visibility: hidden; border-radius: 14px 14px 0 0; }
+  #apologyOv .ap-envWrap.open .ap-env-flap { transform: rotateX(-176deg); z-index: 1; }
+  #apologyOv .ap-env-seal { position: absolute; left: 50%; top: 47%; transform: translate(-50%,-50%); width: 52px; height: 52px; z-index: 6; background: radial-gradient(circle at 35% 30%, #ff6b95, #c2185b 70%); border-radius: 50%; display: grid; place-items: center; box-shadow: 0 6px 18px rgba(160,10,60,.5); transition: opacity .35s ease, transform .35s ease; }
+  #apologyOv .ap-env-seal svg { width: 26px; height: 26px; }
+  #apologyOv .ap-envWrap.open .ap-env-seal { opacity: 0; transform: translate(-50%,-50%) scale(.5); }
+  #apologyOv .ap-env-glow { position: absolute; inset: -30px; border-radius: 50%; z-index: 0; background: radial-gradient(circle, rgba(255,90,140,.45), rgba(255,90,140,0) 62%); opacity: 0; transition: opacity .5s ease; }
+  #apologyOv .ap-envWrap.open .ap-env-glow { opacity: 1; }
+  #apologyOv .ap-letter-full { position: absolute; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center; padding: 20px 16px calc(20px + env(safe-area-inset-bottom)); background: rgba(12,2,7,.72); opacity: 0; visibility: hidden; transition: opacity .45s ease, visibility .45s; }
+  #apologyOv .ap-letter-full.on { opacity: 1; visibility: visible; }
+  #apologyOv .ap-letter { width: min(96vw, 560px); max-height: 84vh; overflow-y: auto; background: linear-gradient(180deg, #fffafc, #ffeaf1); color: #4a0a1e; border-radius: 22px; padding: 26px 22px 22px; box-shadow: 0 30px 80px rgba(0,0,0,.55); transform: translateY(26px) scale(.94); transition: transform .5s cubic-bezier(.22,.61,.36,1); }
+  #apologyOv .ap-letter-full.on .ap-letter { transform: none; }
+  #apologyOv .ap-letter h3 { margin: 0 0 4px; font-size: 22px; color: #c2185b; }
+  #apologyOv .ap-letter .ap-sub { font-size: 12.5px; color: #a8637c; font-weight: 700; margin-bottom: 14px; }
+  #apologyOv .ap-letter p { margin: 0 0 12px; font-size: 16.5px; line-height: 2.05; color: #55102a; }
+  #apologyOv .ap-letter .ap-sig { text-align: left; font-size: 14px; color: #a8637c; font-weight: 700; margin-top: 16px; }
+  #apologyOv .ap-letter .ap-btn { width: 100%; margin-top: 18px; }
+  #apologyOv .ap-rose-line { display: flex; justify-content: center; gap: 8px; margin-top: 6px; }
+  #apologyOv .ap-rose-line svg { width: 26px; height: 34px; }
+  #apologyOv .ap-dots { display: flex; gap: 7px; justify-content: center; margin-top: 22px; }
+  #apologyOv .ap-dots i { width: 7px; height: 7px; border-radius: 50%; background: rgba(255,150,180,.32); transition: all .3s; }
+  #apologyOv .ap-dots i.on { background: #ff5d8f; width: 20px; border-radius: 6px; }
+  #apologyOv .ap-hint { position: absolute; left: 0; right: 0; bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 35; text-align: center; font-size: 12.5px; color: #ffb9ce; opacity: 0; transition: opacity .4s ease; pointer-events: none; }
+  #apologyOv.muted .ap-hint { opacity: 1; }
+  #apologyOv .ap-fxp { position: absolute; width: 34px; height: 34px; margin: -17px 0 0 -17px; z-index: 41; pointer-events: none; animation: apFxFly 1.5s cubic-bezier(.22,.61,.36,1) forwards; }
+  #apologyOv .ap-fxp svg { width: 100%; height: 100%; display: block; }
+  @keyframes apFxFly { 0% { transform: translate(0,0) scale(.15) rotate(0deg); opacity: 0 } 14% { opacity: 1 } 100% { transform: translate(var(--dx), var(--dy)) scale(var(--s)) rotate(var(--rot)); opacity: 0 } }
+
+  #ambLight { display: none; }
+  #chatBox.match { background: #e9ebf0; }
+  #chatBox.match #watchSection { background: transparent; border-bottom: 0; padding: 12px 14px 2px; overflow: visible; }
+  #chatBox.match #watchSection::before { content: ''; position: absolute; z-index: 0; left: -3%; right: -3%; top: -8%; bottom: -26%; pointer-events: none; background: radial-gradient(58% 62% at 50% 44%, rgba(var(--amb-rgb,139,123,216),.44), rgba(var(--amb-rgb,139,123,216),.14) 58%, rgba(var(--amb-rgb,139,123,216),0) 79%); filter: blur(12px); transition: background .7s linear; }
+  #chatBox.match #screenWrap { position: relative; z-index: 1; width: 100%; height: min(38vh, 400px); min-height: 168px; border-radius: 22px; overflow: visible; background-color: #000; background-image: radial-gradient(62% 62% at 50% 46%, rgba(var(--amb-rgb,139,123,216),.5), rgba(var(--amb-rgb,139,123,216),.16) 62%, rgba(var(--amb-rgb,139,123,216),0) 82%); align-items: center; justify-content: center; box-shadow: 0 18px 44px rgba(0,0,0,.3), 0 2px 10px rgba(0,0,0,.18); }
+  #chatBox.match #screenVideo { position: relative; z-index: 1; width: 100%; height: 100%; aspect-ratio: auto; object-fit: contain; background: transparent; border-radius: 22px; }
+  #chatBox.match #ambLight { display: none; }
+  #chatBox.match #screenMsg { z-index: 2; }
+
+  #chatBox.match { display: grid; grid-template-columns: clamp(214px, 24vw, 300px) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; grid-template-areas: "chat stage" "comp stage"; height: 100vh; height: 100dvh; max-height: var(--stage-h, 100dvh); overflow: hidden; overscroll-behavior: none; background: #07080b; contain: layout paint; position: fixed; inset: 0; top: 0; left: 0; right: 0; bottom: auto; }
+  #chatBox.match.kb { display: grid; }
+  #chatBox.match.kb { grid-template-rows: minmax(0, 1fr) auto; }
+  #chatBox.match #chatHeader { display: none; }
+  #chatBox.match #messagesList { grid-area: chat; background: #0d0f14; border: 0; border-radius: 0; padding: 9px 9px 8px; margin: 0; font-size: 13px; }
+  #chatBox.match #messagesList .chat-msg { font-size: 13px; }
+  #chatBox.match #messagesList .chat-row { gap: 5px; }
+  #chatBox.match #replyPreview { grid-area: chat; align-self: end; background: #14171e; border-top: 1px solid rgba(255,255,255,.10); }
+  #chatBox.match #chatComposer { grid-area: comp; background: #0a0b0f; border-top: 1px solid rgba(255,255,255,.08); padding: 6px 7px; padding-bottom: max(6px, env(safe-area-inset-bottom)); gap: 5px; position: relative; }
+  #chatBox:not(.match) { background: var(--ch-bg,#07080b); }
+  #chatBox:not(.match) #messagesList {
+    background: var(--ch-list, #0d0f14);
+    padding-top: calc(58px + env(safe-area-inset-top));
+    padding-bottom: var(--msg-clear, 96px);
+  }
+  #chatBox:not(.match) #chatComposer { position: absolute; z-index: 8; left: max(10px, env(safe-area-inset-left)); right: max(10px, env(safe-area-inset-right)); bottom: max(12px, env(safe-area-inset-bottom)); color: #fff; background: rgba(16,16,20,.46); -webkit-backdrop-filter: blur(18px) saturate(160%); backdrop-filter: blur(18px) saturate(160%); border: .5px solid rgba(255,255,255,.18); border-radius: 999px; box-shadow: 0 10px 26px rgba(0,0,0,.32), inset 0 1px 0 rgba(255,255,255,.07); padding: 7px 9px; gap: 8px; align-items: center; }
+  #chatBox:not(.match) #replyPreview { position: absolute; z-index: 8; left: max(10px, env(safe-area-inset-left)); right: max(10px, env(safe-area-inset-right)); bottom: calc(var(--comp-bottom, max(10px, env(safe-area-inset-bottom))) + var(--comp-h, 56px) + 8px); border: .5px solid rgba(255,255,255,.18); border-radius: 18px; background: rgba(16,16,20,.46); -webkit-backdrop-filter: blur(18px) saturate(160%); backdrop-filter: blur(18px) saturate(160%); box-shadow: 0 12px 30px rgba(0,0,0,.36); }
+  #chatBox:not(.match) #replyPreview.open { display: flex; }
+  #chatBox:not(.match) #replyPreview .rp-body b { color: #ff9ec4; }
+  #chatBox:not(.match) #replyPreview .rp-body span { color: rgba(255,255,255,.62); }
+  #chatBox:not(.match) #replyPreview button { background: rgba(255,255,255,.12); color: #fff; }
+  #chatBox:not(.match).replying #messagesList { padding-bottom: var(--msg-clear, 150px); }
+  #chatBox:not(.match) #chatInput { background: rgba(255,255,255,.10); border: .5px solid rgba(255,255,255,.16); color: #fff; padding: 9px 16px; border-radius: 999px; }
+  #chatBox:not(.match) #chatInput::placeholder { color: rgba(255,255,255,.52); }
+  #chatBox:not(.match) #chatInput:focus { border-color: rgba(255,255,255,.35); box-shadow: 0 0 0 3px rgba(255,255,255,.08); }
+  #chatBox:not(.match) #floatBar { display: flex; position: absolute; z-index: 8; top: calc(env(safe-area-inset-top) + 10px); left: max(12px, env(safe-area-inset-left)); right: auto; gap: 8px; align-items: center; }
+  #chatBox:not(.match) #attachBtn, #chatBox:not(.match) #micBtn { width: 38px; height: 38px; border-radius: 50%; background: rgba(255,255,255,.12); color: #fff; flex-shrink: 0; }
+  #chatBox:not(.match) #attachBtn { flex-shrink: 0; }
+  #chatBox:not(.match) #chatSend { background: var(--chat-accent,#e91e63); color: var(--chat-accent-ink,#fff); width: 38px; height: 38px; }
+  #chatBox:not(.match) #attachBtn .a-plus { color: #fff; }
+  #chatBox:not(.match) #micBtn svg, #chatBox:not(.match) #attachBtn svg, #chatBox:not(.match) #chatSend svg { color: #fff; }
+  #chatBox:not(.match) #recBar { background: rgba(255,255,255,.10); border-color: rgba(255,255,255,.16); color: #fff; }
+  #chatBox:not(.match) #recBar .rec-hint { color: rgba(255,255,255,.7); }
+  #floatBar button { width: 40px; height: 40px; border-radius: 50%; border: .5px solid rgba(255,255,255,.18); background: rgba(16,16,20,.46); -webkit-backdrop-filter: blur(18px) saturate(160%); backdrop-filter: blur(18px) saturate(160%); color: #fff; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; padding: 0; box-shadow: 0 10px 26px rgba(0,0,0,.32), inset 0 1px 0 rgba(255,255,255,.07); transition: transform .18s ease, background .18s ease; }
+  #floatBar button:active { transform: scale(.9); }
+  #floatBar button svg { width: 18px; height: 18px; display: block; }
+  #floatBar button.active { background: rgba(60,74,52,.72); border-color: rgba(255,255,255,.3); }
+  #chatBox.match #watchSection { grid-area: stage; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0; background: #000; overflow: hidden; box-sizing: border-box; }
+  #chatBox.match.kb #watchSection { display: flex !important; }
+  #chatBox.match #watchSection::before { display: none; }
+  #chatBox.match #screenWrap { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; max-height: none; max-width: none; border-radius: 0; overflow: hidden; box-shadow: none; }
+  #chatBox.match #screenVideo { border-radius: 0; width: 100%; height: 100%; object-fit: contain; }
+  #chatBox.match #ambLight { display: none; }
+  #chatBox.match #screenMsg { z-index: 2; }
+  #chatBox.match #watchClose { display: none; }
+  #chatBox.match #screenBar { display: none !important; }
+
+  #stageId { display: none; }
+  #chatBox.match #stageId { display: flex; position: absolute; z-index: 6; top: calc(env(safe-area-inset-top) + 10px); right: max(12px, env(safe-area-inset-right)); left: auto; align-items: center; gap: 9px; height: 46px; box-sizing: border-box; padding: 0 8px 0 12px; border-radius: 999px; max-width: min(52%, 280px); color: #fff; background: linear-gradient(90deg, rgba(16,16,20,.52) 0%, rgba(16,16,20,.46) 100%); -webkit-backdrop-filter: blur(18px) saturate(170%); backdrop-filter: blur(18px) saturate(170%); border: .5px solid rgba(255,255,255,.2); box-shadow: 0 12px 30px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.08); }
+  #chatBox.match #stageId .si-ava { width: 36px; height: 36px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; color: #fff; background-color: #5a5f6b; background-size: cover; background-position: center; box-shadow: inset 0 0 0 .5px rgba(255,255,255,.22); }
+  #chatBox.match #stageId .si-meta { min-width: 0; display: flex; flex-direction: column; line-height: 1.2; }
+  #chatBox.match #stageId strong { color: #fff; font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #chatBox.match #stageId small { display: flex; align-items: center; gap: 5px; font-size: 10.5px; color: rgba(255,255,255,.78); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #chatBox.match #stageId small span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #chatBox.match #stageId .st-dot { width: 6px; height: 6px; border-radius: 50%; background: #c2c6ce; flex-shrink: 0; }
+  #chatBox.match #stageId .si-meta.on .st-dot { background: #34c759; box-shadow: 0 0 0 3px rgba(52,199,89,.2); }
+  #chatBox.match #stageId .si-meta.away .st-dot { background: #f5a623; }
+  #chatBox.match #stageId .si-ava { position: relative; }
+  #chatBox.match #stageId .si-ava::before { content: ''; position: absolute; inset: -4px; border-radius: 50%; pointer-events: none; box-sizing: border-box; border: 2.5px solid transparent; }
+  #chatBox.match #stageId.on .si-ava::before { border-color: #34c759; }
+  #chatBox.match #stageId.off .si-ava::before, #chatBox.match #stageId.away .si-ava::before { border-color: #f97316; }
+  @supports ((mask-composite: exclude) or (-webkit-mask-composite: xor)) {
+    #chatBox.match #stageId.off .si-ava::before, #chatBox.match #stageId.away .si-ava::before { border-color: transparent; background: conic-gradient(from 210deg, #ef4444, #f97316, #fb923c, #f59e0b, #ef4444) border-box; -webkit-mask: linear-gradient(#000 0 0) padding-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) padding-box, linear-gradient(#000 0 0); mask-composite: exclude; }
+  }
+  #chatBox.match #stageId .stage-chatx { width: 24px; height: 24px; border-radius: 50%; border: 0; background: rgba(255,255,255,.10); color: rgba(255,255,255,.82); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; padding: 0; flex-shrink: 0; transition: transform .18s ease, background .18s ease; }
+  #chatBox.match #stageId .stage-chatx:active { transform: scale(.88); }
+  #chatBox.match #stageId .stage-chatx svg { width: 12px; height: 12px; display: block; }
+  .stage-chatx { display: none; }
+
+  .stage-x { display: none; }
+  .stage-mute { display: none; }
+  #chatBox.match .stage-mute, #chatBox.cinema .stage-mute { display: inline-flex; position: absolute; z-index: 7; bottom: max(12px, env(safe-area-inset-bottom)); right: max(12px, env(safe-area-inset-right)); left: auto; top: auto; width: 40px; height: 40px; border-radius: 50%; border: .5px solid rgba(255,255,255,.16); background: rgba(16,16,20,.44); -webkit-backdrop-filter: blur(18px) saturate(160%); backdrop-filter: blur(18px) saturate(160%); color: #fff; cursor: pointer; align-items: center; justify-content: center; padding: 0; box-shadow: 0 8px 22px rgba(0,0,0,.28); transition: transform .18s ease, background .18s ease; }
+  #chatBox.match .stage-mute:active, #chatBox.cinema .stage-mute:active { transform: scale(.9); }
+  #chatBox.match .stage-mute svg, #chatBox.cinema .stage-mute svg { width: 17px; height: 17px; display: block; }
+  .stage-mute .sm-cross { display: none; }
+  .stage-mute .sm-wave { display: block; }
+  .stage-mute.muted .sm-cross { display: block; }
+  .stage-mute.muted .sm-wave { display: none; }
+  .stage-mute.muted { background: rgba(160,42,52,.62); border-color: rgba(255,140,140,.4); }
+  #chatBox.match .stage-x { display: inline-flex; position: absolute; z-index: 7; top: calc(env(safe-area-inset-top) + 11px); left: max(12px, env(safe-area-inset-left)); right: auto; width: 40px; height: 40px; border-radius: 50%; border: .5px solid rgba(255,255,255,.16); background: rgba(16,16,20,.44); -webkit-backdrop-filter: blur(18px) saturate(160%); backdrop-filter: blur(18px) saturate(160%); color: #fff; cursor: pointer; align-items: center; justify-content: center; padding: 0; box-shadow: 0 8px 22px rgba(0,0,0,.28); transition: transform .18s ease, background .18s ease; }
+  #chatBox.match .stage-x:active { transform: scale(.9); }
+  #chatBox.match .stage-x svg { width: 15px; height: 15px; display: block; }
+
+  #chatBox.match #attachBtn { display: none !important; }
+  #chatBox.match #micBtn { display: none !important; }
+  #chatBox.match #chatInput { background: rgba(255,255,255,.09); border: .5px solid rgba(255,255,255,.13); color: #f2f3f7; padding: 8px 38px 8px 13px; border-radius: 19px; font-size: 16px; }
+  #chatBox.match #chatInput::placeholder { color: rgba(255,255,255,.5); }
+  #chatBox.match #chatComposer::before { content: '+'; position: absolute; z-index: 2; left: 16px; bottom: 50%; transform: translateY(50%); margin-bottom: max(3px, calc(env(safe-area-inset-bottom) / 2)); width: 25px; height: 25px; border-radius: 50%; background: rgba(255,255,255,.12); color: #fff; font-size: 18px; font-weight: 600; line-height: 24px; text-align: center; pointer-events: auto; cursor: pointer; }
+  #chatBox.match #chatComposer.has-text::before { display: none; }
+  #chatBox.match #chatSend { width: 36px; height: 36px; background: rgba(255,255,255,.12); color: #fff; }
+  #chatBox.match #chatSend svg { width: 17px; height: 17px; }
+  #chatBox.match #messagesList { scrollbar-width: thin; }
+  #chatBox.match { transition: grid-template-columns .24s cubic-bezier(.2,.9,.3,1); }
+  #chatBox.match.chat-hidden { grid-template-columns: 0px minmax(0, 1fr); }
+  #chatBox.match #messagesList, #chatBox.match #chatComposer { touch-action: pan-y; }
+  #chatBox.match.swipe-ready { cursor: grab; }
+  #chatBox.match.sliding { will-change: transform; }
+  #chatBox.match.chat-hidden #messagesList, #chatBox.match.chat-hidden #chatComposer, #chatBox.match.chat-hidden #replyPreview { opacity: 0; pointer-events: none; overflow: hidden; min-width: 0; width: 0; padding: 0; margin: 0; border: 0; }
+  #chatBox.match #messagesList, #chatBox.match #chatComposer, #chatBox.match #replyPreview { transition: opacity .2s linear; }
+  .chatCallout { display: none; }
+  #chatBox.match.chat-hidden .chatCallout { display: inline-flex; position: absolute; z-index: 7; top: max(58px, calc(env(safe-area-inset-top) + 48px)); right: max(12px, env(safe-area-inset-right)); left: auto; width: 40px; height: 40px; border-radius: 50%; border: .5px solid rgba(255,255,255,.18); background: rgba(16,16,20,.5); -webkit-backdrop-filter: blur(18px) saturate(160%); backdrop-filter: blur(18px) saturate(160%); color: #fff; cursor: pointer; align-items: center; justify-content: center; padding: 0; box-shadow: 0 8px 22px rgba(0,0,0,.3); transition: transform .18s ease, opacity .2s ease; }
+  #chatBox.match #stageId { transition: opacity .22s ease, transform .22s ease; }
+  #chatBox.match.chat-hidden #stageId .stage-chatx { display: none; }
+  #chatBox.match.chat-hidden .chatCallout:active { transform: scale(.9); }
+  #chatBox.match.chat-hidden .chatCallout svg { width: 17px; height: 17px; display: block; }
+  #chatBox.match.sliding { transition: transform .2s cubic-bezier(.2,.9,.3,1); }
+  #chatBox.match.sliding #chatComposer { transition: opacity .16s linear; }
+
+  #chatBox.cinema #chatHeader, #chatBox:not(.match) #chatHeader { display: flex; position: absolute; z-index: 6; top: calc(env(safe-area-inset-top) + 10px); right: max(12px, env(safe-area-inset-right)); left: auto; height: 46px; box-sizing: border-box; padding: 0 8px 0 12px; border-radius: 999px; border: .5px solid rgba(255,255,255,.18); background: rgba(16,16,20,.46); -webkit-backdrop-filter: blur(18px) saturate(160%); backdrop-filter: blur(18px) saturate(160%); box-shadow: 0 10px 26px rgba(0,0,0,.32); max-width: min(56%, 320px); justify-content: flex-start; gap: 9px; border-bottom: .5px solid rgba(255,255,255,.18); }
+  #chatBox.cinema #chatHeader .ch-ava, #chatBox:not(.match) #chatHeader .ch-ava { width: 36px; height: 36px; z-index: 1; }
+  #chatBox.cinema #chatHeader .ch-meta strong, #chatBox:not(.match) #chatHeader .ch-meta strong { color: #fff; font-size: 13px; }
+  #chatBox.cinema #chatHeader .ch-meta small, #chatBox:not(.match) #chatHeader .ch-meta small { color: rgba(255,255,255,.72); font-size: 10.5px; }
+  #chatBox.cinema #chatHeader, #chatBox:not(.match) #chatHeader { color: #fff; }
+  #chatBox.cinema .header-actions, #chatBox:not(.match) .header-actions { display: none; }
+  #chatBox.cinema #chatHeader strong, #chatBox:not(.match) #chatHeader strong { color: #fff; font-size: 13px; }
+  #chatBox.cinema #statusText, #chatBox:not(.match) #statusText { color: rgba(255,255,255,.72); font-size: 10.5px; }
+  #chatBox.cinema #devStatus, #chatBox:not(.match) #devStatus { display: none; }
+  #chatBox.cinema #chId, #chatBox:not(.match) #chId { flex: 0 1 auto; }
+  #chatBox.cinema #chatHeader strong, #chatBox.cinema #statusText { text-shadow: none; }
+  #chatBox.cinema #watchClose { display: inline-flex; position: absolute; z-index: 9; top: calc(env(safe-area-inset-top) + 9px); left: max(12px, env(safe-area-inset-left)); right: auto; width: 40px; height: 40px; border-radius: 50%; border: .5px solid rgba(255,255,255,.17); background: rgba(255,255,255,.11); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); color: #fff; align-items: center; justify-content: center; padding: 0; box-shadow: none; transition: transform .18s ease, background .18s ease; }
+  #chatBox.cinema #watchClose:active { transform: scale(.9); background: rgba(255,255,255,.2); }
+  #chatBox.cinema #watchClose svg { width: 15px; height: 15px; display: block; }
+
+  #chatBox.match #watchClose { top: 20px; left: 20px; background: rgba(0,0,0,.38); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+  #chatBox.match #screenBar { position: absolute; left: 50%; transform: translateX(-50%); bottom: 22px; z-index: 3; margin: 0; padding: 8px 12px 8px 15px; border-radius: 999px; background: rgba(16,16,20,.55); -webkit-backdrop-filter: blur(16px) saturate(160%); backdrop-filter: blur(16px) saturate(160%); color: #fff; font-size: 12.5px; gap: 10px; white-space: nowrap; box-shadow: 0 10px 26px rgba(0,0,0,.35); border: .5px solid rgba(255,255,255,.18); }
+
+  #musGate { position: absolute; left: 50%; bottom: 152px; transform: translate(-50%, 12px); z-index: 880; display: flex; align-items: center; gap: 8px; padding: 11px 18px; border: 0; border-radius: 999px; color: #fff; font-family: inherit; font-size: 13.5px; font-weight: 700; cursor: pointer; background: linear-gradient(160deg,#f0376f,#8e1b52); box-shadow: 0 14px 34px rgba(233,30,99,.42); opacity: 0; pointer-events: none; transition: opacity .24s, transform .24s; }
+  #musGate svg { width: 16px; height: 16px; }
+  #musGate.on { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+  .rp-btns button b.rp-ava { width: 46px; height: 46px; margin: 0 auto; border-radius: 50%; font-size: 0; color: transparent; background-size: cover; background-position: center; box-shadow: 0 8px 20px rgba(0,0,0,.4); }
+
+  #screenMsg .sm-bad { display: flex; flex-direction: column; align-items: center; gap: 9px; padding: 18px 20px; border-radius: 20px; background: rgba(18,18,24,.74); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); text-align: center; pointer-events: auto; border: .5px solid rgba(255,255,255,.14); box-shadow: 0 18px 44px rgba(0,0,0,.45); }
+  #screenMsg .sm-bad b { font-size: 14px; font-weight: 700; color: #fff; }
+  #screenMsg .sm-bad span { font-size: 12.5px; color: #cbcbdd; line-height: 1.65; max-width: 240px; }
+  #screenMsg .sm-bad button { border: 0; border-radius: 999px; padding: 8px 18px; font-family: inherit; font-size: 12.5px; font-weight: 700; color: #fff; cursor: pointer; background: linear-gradient(160deg,#f0376f,#8e1b52); box-shadow: 0 10px 24px rgba(233,30,99,.35); }
+
+  #screenMsg .sm-tap { display: flex; align-items: center; gap: 9px; padding: 12px 20px; border: 0; border-radius: 999px; font-family: inherit; font-size: 14px; font-weight: 700; color: #fff; cursor: pointer; pointer-events: auto; background: linear-gradient(160deg,#f0376f,#8e1b52); box-shadow: 0 14px 34px rgba(233,30,99,.45); }
+  #screenMsg .sm-tap svg { width: 18px; height: 18px; }
+  #screenMsg .sm-bad span.dg { font-size: 11.5px; color: #9a9ab0; direction: ltr; }
+
+  #screenCanvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; border-radius: 22px; background: transparent; }
+  .cs-install { display: block; width: 100%; margin-top: 10px; padding: 11px 14px; border: 0; border-radius: 14px; background: var(--green, #3C4A34); color: #F6EFDF; font-family: inherit; font-size: 14.5px; font-weight: 700; cursor: pointer; transition: transform .15s ease, opacity .15s ease; }
+  .cs-install:active { transform: scale(.98); }
+  .cs-install:disabled { opacity: .55; cursor: default; }
+  .iosh { display: none; position: fixed; inset: 0; z-index: 10095; align-items: flex-end; justify-content: center; background: rgba(12,12,16,.55); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+  .iosh.open { display: flex; }
+  .iosh-card { width: min(94vw, 440px); margin: 0 0 max(14px, env(safe-area-inset-bottom)); padding: 20px 18px 16px; border-radius: 22px; background: var(--cream, #F6EFDF); color: var(--ink, #2A2620); box-shadow: 0 24px 60px rgba(0,0,0,.4); animation: ioshIn .28s cubic-bezier(.2,.9,.3,1); }
+  @keyframes ioshIn { from { transform: translateY(24px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+  .iosh-card b { display: block; font-size: 16px; margin-bottom: 14px; }
+  .iosh-step { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 12px; font-size: 14px; line-height: 1.6; }
+  .iosh-step svg { width: 17px; height: 17px; vertical-align: -3px; }
+  .iosh-n { flex-shrink: 0; width: 24px; height: 24px; border-radius: 50%; background: var(--mustard, #D4972A); color: #fff; font-weight: 700; font-size: 13px; display: inline-flex; align-items: center; justify-content: center; }
+  .iosh-x { display: block; width: 100%; margin-top: 8px; padding: 11px; border: 0; border-radius: 14px; background: var(--green, #3C4A34); color: #F6EFDF; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
+  .inst-bar { position: fixed; z-index: 10040; left: max(12px, env(safe-area-inset-left)); right: max(12px, env(safe-area-inset-right)); bottom: max(14px, env(safe-area-inset-bottom)); display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 18px; background: rgba(252,250,245,.94); -webkit-backdrop-filter: blur(20px) saturate(160%); backdrop-filter: blur(20px) saturate(160%); border: .5px solid rgba(0,0,0,.08); box-shadow: 0 16px 40px rgba(0,0,0,.22); transform: translateY(140%); transition: transform .32s cubic-bezier(.2,.9,.3,1); }
+  body.chat-open .inst-bar { display: none; }
+  .inst-bar.show { transform: translateY(0); }
+  .inst-ic img { display: block; border-radius: 9px; }
+  .inst-tx { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.3; }
+  .inst-tx b { font-size: 13.5px; color: var(--ink, #2A2620); }
+  .inst-tx small { font-size: 11.5px; color: #7a746a; }
+  .inst-go { flex-shrink: 0; border: 0; border-radius: 12px; padding: 9px 16px; background: var(--green, #3C4A34); color: #F6EFDF; font-family: inherit; font-size: 13.5px; font-weight: 700; cursor: pointer; }
+  .inst-go:active { transform: scale(.97); }
+  .inst-no { flex-shrink: 0; width: 30px; height: 30px; border: 0; border-radius: 50%; background: rgba(0,0,0,.06); color: #6b6560; font-size: 17px; line-height: 1; cursor: pointer; }
+  html[data-theme="dark"] .inst-bar { background: rgba(24,26,32,.94); border-color: rgba(255,255,255,.1); }
+  html[data-theme="dark"] .inst-tx b { color: #f2f3f7; }
+  html[data-theme="dark"] .inst-tx small { color: #9aa0ab; }
+  html[data-theme="dark"] .inst-no { background: rgba(255,255,255,.1); color: #c9ced6; }
+  #screenMsg { z-index: 2; }
+  .ver-tag { display: block; margin-top: 9px; font-size: 11px; color: #98a0a8; letter-spacing: .2px; direction: ltr; text-align: center; }
+.ver-row { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 9px; }
+.ver-row .ver-tag { margin-top: 0; }
+.ver-btn { border: 1px solid rgba(60,74,52,.28); background: rgba(60,74,52,.08); color: #3C4A34; font: inherit; font-size: 11.5px; padding: 5px 12px; border-radius: 999px; cursor: pointer; }
+.ver-btn:active { transform: scale(.97); }
+
+html[data-theme="dark"]{
+  color-scheme: dark;
+  background-color:#0e0f12;
+  --dm-bg:#0e0f12;
+  --dm-bg2:#15171c;
+  --dm-card:#1c1f26;
+  --dm-card2:#22262f;
+  --dm-line:rgba(255,255,255,.10);
+  --dm-ink:#f2f3f7;
+  --dm-ink2:#a8adba;
+  --dm-glass:rgba(28,31,38,.72);
+  --ch-bg:#07080b;
+  --ch-list:#0d0f14;
+  --ch-glass:rgba(16,16,20,.46);
+  --ch-glass2:rgba(16,16,20,.5);
+  --ch-glass-line:rgba(255,255,255,.18);
+  --ch-field:rgba(255,255,255,.08);
+  --ch-field-line:rgba(255,255,255,.14);
+  --ch-field-focus:rgba(255,255,255,.35);
+  --ch-focus-ring:rgba(255,255,255,.08);
+  --ch-btn:rgba(255,255,255,.10);
+  --ch-ink:#ffffff;
+  --ch-ink2:rgba(255,255,255,.45);
+}
+html:not([data-theme="dark"]){
+  --ch-bg:#ffffff;
+  --ch-list:#ffffff;
+  --ch-glass:rgba(255,255,255,.66);
+  --ch-glass2:rgba(255,255,255,.72);
+  --ch-glass-line:rgba(42,38,32,.14);
+  --ch-field:rgba(255,255,255,.86);
+  --ch-field-line:rgba(42,38,32,.12);
+  --ch-field-focus:rgba(60,74,52,.5);
+  --ch-focus-ring:rgba(60,74,52,.12);
+  --ch-btn:rgba(42,38,32,.06);
+  --ch-ink:#2A2620;
+  --ch-ink2:rgba(42,38,32,.45);
+}
+html:not([data-theme="dark"]) #floatBar button { box-shadow: 0 10px 26px rgba(0,0,0,.32), inset 0 1px 0 rgba(255,255,255,.07); }
+html:not([data-theme="dark"]) #chatBox:not(.match) #chatComposer { box-shadow: 0 4px 12px rgba(0,0,0,.16), 0 1px 3px rgba(0,0,0,.10), inset 0 1px 0 rgba(255,255,255,.07); }
+html:not([data-theme="dark"]) .chat-row.other .chat-msg { background: #f2f2f7; color: #0c0c10; box-shadow: 0 1px 1px rgba(0,0,0,.04), inset 0 0 0 .5px rgba(0,0,0,.06); }
+html:not([data-theme="dark"]) .typing-bubble { background: #f2f2f7; }
+#chatBox, #chatBox * { font-family: 'Almarai', system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Color Emoji', 'Apple Color Emoji', 'Segoe UI Emoji', sans-serif; }
+#chNick, #statusTxt, #pfNick, #pfHint, #chatInput, .chat-msg, .chat-time, .gift-name, .gift-msg, #giftWrap, #fxMenu, #attMenu, .rp-btns, .rps-opt span, .gm-title, .gm-sub, #giftSheet, .gs-title { font-family: 'Almarai', system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Color Emoji', 'Apple Color Emoji', 'Segoe UI Emoji', sans-serif; }
+@supports (font-variation-settings: normal) {
+  #chatBox, #chatBox * { font-family: 'Almarai', system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Color Emoji', 'Apple Color Emoji', 'Segoe UI Emoji', sans-serif; }
+}
+.chat-msg, #chNick, #giftWrap, .gm-title { line-height: 1.5; }
+html[data-theme="dark"] body{ background:#0e0f12; color:#f2f3f7; }
+html[data-theme="dark"].chat-open{ background:var(--ch-list,#0e0f12); }
+html[data-theme="dark"] body.chat-open{ background:var(--ch-list,#0e0f12); }
+html[data-theme="dark"] #chatBox{ background:#0e0f12; color:var(--dm-ink); }
+html[data-theme="dark"] #chatHeader{ background:rgba(20,22,27,.82); color:var(--dm-ink); border-bottom:.5px solid var(--dm-line); }
+html[data-theme="dark"] #chatHeader strong{ color:var(--dm-ink); }
+html[data-theme="dark"] #statusText{ color:var(--dm-ink2); }
+html[data-theme="dark"] #chatClose,
+html[data-theme="dark"] #cinemaBtn,
+html[data-theme="dark"] #gamesBtn{ background:rgba(255,255,255,.10); color:var(--dm-ink); }
+html[data-theme="dark"] #messagesList{ background:var(--ch-list,#0e0f12); }
+html[data-theme="dark"] .chat-row.other .chat-msg{ background:var(--dm-card2); color:var(--dm-ink); box-shadow:0 1px 1px rgba(0,0,0,.35), inset 0 0 0 .5px var(--dm-line); }
+html[data-theme="dark"] .chat-row.me .chat-msg{ color:var(--chat-accent-ink,#fff); }
+html[data-theme="dark"] .chat-time{ color:rgba(255,255,255,.6); }
+html[data-theme="dark"] .chat-row.other .chat-time{ color:var(--dm-ink2); }
+html[data-theme="dark"] #chatComposer{ background:rgba(20,22,27,.82); border-top:.5px solid var(--dm-line); }
+html[data-theme="dark"] #chatBox:not(.match) #chatComposer{ background:var(--ch-glass); border:.5px solid var(--ch-glass-line); border-top:.5px solid var(--ch-glass-line); }
+html[data-theme="dark"] #chatInput{ background:var(--dm-card2); border-color:var(--dm-line); color:var(--dm-ink); }
+html[data-theme="dark"] #chatBox:not(.match) #chatInput{ background:var(--ch-field); border-color:var(--ch-field-line); color:var(--ch-ink); }
+html[data-theme="dark"] #chatInput::placeholder{ color:var(--dm-ink2); }
+html[data-theme="dark"] #micBtn{ background:rgba(255,255,255,.10); }
+html[data-theme="dark"] #replyPreview{ background:var(--dm-glass); border-top:1px solid var(--dm-line); color:var(--dm-ink); }
+html[data-theme="dark"] #chatSettings{ background:#0e0f12; color:var(--dm-ink); }
+html[data-theme="dark"] .cs-head{ background:#14161b; color:var(--dm-ink); border-bottom:.5px solid var(--dm-line); }
+html[data-theme="dark"] .cs-head button,
+html[data-theme="dark"] .dv-head button{ background:rgba(255,255,255,.10); color:var(--dm-ink); }
+html[data-theme="dark"] .cs-card{ background:var(--dm-card); box-shadow:0 1px 1px rgba(0,0,0,.3), inset 0 0 0 .5px var(--dm-line); color:var(--dm-ink); }
+html[data-theme="dark"] .cs-note{ color:var(--dm-ink2); }
+html[data-theme="dark"] .cs-card small{ color:var(--dm-ink2); }
+html[data-theme="dark"] .cs-seg button{ background:var(--dm-card2); border-color:var(--dm-line); color:var(--dm-ink); }
+html[data-theme="dark"] .cs-seg button.on{ background:color-mix(in srgb, var(--chat-accent,#e91e63) 26%, #000); border-color:var(--chat-accent,#e91e63); color:#fff; }
+html[data-theme="dark"] .pf-ava{ box-shadow:inset 0 0 0 .5px var(--dm-line); }
+html[data-theme="dark"] .pf-view{ border-color:var(--dm-line); color:var(--dm-ink); }
+html[data-theme="dark"] #pfNick{ background:var(--dm-card2); border-color:var(--dm-line); color:var(--dm-ink); }
+html[data-theme="dark"] .chat-quote{ background:var(--dm-card2); color:var(--dm-ink); }
+html[data-theme="dark"] .chat-voice{ background:var(--dm-card2); }
+html[data-theme="dark"] .link-card{ background:var(--dm-card); box-shadow:inset 0 0 0 .5px var(--dm-line); }
+html[data-theme="dark"] .link-card.playing{ background:none; box-shadow:none; }
+html[data-theme="dark"] .cs-sect{ color:#8f94a1; }
+html[data-theme="dark"] .cs-rowbtn{ background:rgba(255,255,255,.07); color:var(--chat-accent,#e91e63); }
+html[data-theme="dark"] .cs-chip{ background:rgba(255,255,255,.09); color:var(--dm-ink); }
+html[data-theme="dark"] .cs-hintline{ color:var(--dm-ink2); }
+html[data-theme="dark"] .cs-row + .cs-row{ border-top-color:var(--dm-line); }
+html[data-theme="dark"] .cs-reset-main{ background:rgba(255,255,255,.07); }
+html[data-theme="dark"] .cs-clean{ color:#ffb3c1; background:rgba(255,120,150,.09); border-color:rgba(255,120,150,.28); }
+html[data-theme="dark"] .plan-head small, html[data-theme="dark"] .plan-note { color:#8f94a1; }
+html[data-theme="dark"] .plan-refresh { background:rgba(255,255,255,.07); border-color:rgba(255,255,255,.08); }
+html[data-theme="dark"] .plan-ring .ring-bg { stroke:rgba(255,255,255,.1); }
+html[data-theme="dark"] .plan-br .track { background:rgba(255,255,255,.1); }
+html[data-theme="dark"] .clean-card small { color:var(--dm-ink2); }
+html[data-theme="dark"] #devPanel{ background:#0e0f12; color:var(--dm-ink); }
+html[data-theme="dark"] .dv-head{ background:#14161b; color:var(--dm-ink); border-bottom:.5px solid var(--dm-line); }
+html[data-theme="dark"] .cs-reset{ background:var(--dm-card2); color:var(--dm-ink); }
+html[data-theme="dark"] .typing-bubble{ background:var(--dm-card2); }
+html[data-theme="dark"] .typing-bubble i{ background:var(--dm-ink2); }
+html[data-theme="dark"] #gsHint{ color:var(--dm-ink2); }
+html[data-theme="dark"] .rp-body b{ color:var(--dm-ink); }
+
+  #mmBadge { position: absolute; top: 10px; right: 50%; transform: translateX(50%); z-index: 6; background: rgba(20,18,30,.72); color: #fff; font-size: 12px; font-weight: 600; padding: 5px 12px; border-radius: 14px; border: .5px solid rgba(255,255,255,.25); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); pointer-events: none; }
+  #mmPanel { display: none; position: fixed; left: 10px; bottom: 88px; width: 236px; z-index: 640; background: rgba(16,15,22,.9); color: #fff; border-radius: 16px; border: .5px solid rgba(255,255,255,.14); box-shadow: 0 12px 34px rgba(0,0,0,.45); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); overflow: hidden; direction: rtl; }
+  #mmPanel.open { display: block; }
+  #mmPanel.min .mmp-body { display: none; }
+  .mmp-head { display: flex; align-items: center; gap: 7px; padding: 9px 11px; font-size: 12.5px; }
+  .mmp-head b { font-size: 13px; }
+  .mmp-head #mmLoad { color: rgba(255,255,255,.55); font-size: 10.5px; margin-right: auto; }
+  .mmp-head #mmMin { width: 24px; height: 24px; border-radius: 8px; border: none; background: rgba(255,255,255,.1); color: #fff; font-size: 15px; line-height: 1; cursor: pointer; }
+  .mmp-dot { width: 8px; height: 8px; border-radius: 50%; background: #f6c343; flex: 0 0 auto; }
+  .mmp-dot.ok { background: #4cd07d; }
+  .mmp-dot.hot { background: #ff5f6d; }
+  .mmp-dot.wait { background: #f6c343; }
+  .mmp-body { padding: 0 11px 11px; }
+  #mmPrev { display: block; width: 100%; height: auto; border-radius: 10px; background: #000; margin: 2px 0 8px; }
+  .mmp-swrow { display: flex; gap: 14px; font-size: 12px; margin-bottom: 7px; }
+  .mmp-sw { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+  .mmp-sw input { display: none; }
+  .mmp-tgl { width: 30px; height: 17px; border-radius: 10px; background: rgba(255,255,255,.18); position: relative; transition: background .18s; flex: 0 0 auto; }
+  .mmp-tgl::after { content: ""; position: absolute; top: 2px; right: 2px; width: 13px; height: 13px; border-radius: 50%; background: #fff; transition: transform .18s; }
+  .mmp-sw input:checked + .mmp-tgl { background: var(--chat-accent,#e91e63); }
+  .mmp-sw input:checked + .mmp-tgl::after { transform: translateX(-13px); }
+  .mmp-sl { display: flex; align-items: center; gap: 8px; font-size: 11.5px; color: rgba(255,255,255,.8); margin-bottom: 6px; }
+  .mmp-sl span { width: 50px; flex: 0 0 auto; }
+  .mmp-sl input { flex: 1; accent-color: var(--chat-accent,#e91e63); }
+  .mmp-btns { display: flex; gap: 8px; margin-top: 7px; }
+  .mmp-btn { flex: 1; border: none; border-radius: 10px; padding: 8px 0; font-size: 12px; font-weight: 700; background: rgba(255,255,255,.12); color: #fff; cursor: pointer; }
+  .mmp-btn.on { background: #ff5f6d; }
+  .mmp-btn.stop { background: rgba(233,30,99,.85); }
+  .mmp-btn.watch { background: rgba(76,208,125,.24); }
+  .mmp-btn.watch.on { background: #4cd07d; color: #08240f; }
+  .mmp-stats { margin-top: 7px; font-size: 10.5px; color: rgba(255,255,255,.5); line-height: 1.6; }
+  #mmView { display: none; position: fixed; inset: 0; z-index: 10098; background: #000; direction: rtl; }
+  #mmView.open { display: block; }
+  #mmViewC { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .mmv-bar { position: absolute; top: 12px; left: 12px; right: 12px; display: flex; align-items: center; gap: 8px; z-index: 2; }
+  .mmv-t { color: rgba(255,255,255,.82); font-size: 12.5px; font-weight: 700; background: rgba(20,18,30,.62); padding: 6px 12px; border-radius: 12px; border: .5px solid rgba(255,255,255,.18); }
+  .mmv-n { color: #ffd166; font-size: 11px; background: rgba(20,18,30,.62); padding: 6px 10px; border-radius: 12px; border: .5px solid rgba(255,209,102,.35); }
+  .mmv-gap { flex: 1; }
+  .mmv-bar button { width: 36px; height: 36px; border-radius: 11px; border: none; background: rgba(255,255,255,.14); color: #fff; font-size: 16px; line-height: 1; cursor: pointer; }
+
+  /* ---- pinned message banner ---- */
+  #pinBar { display: none; position: absolute; z-index: 60; align-items: center; gap: 9px; box-sizing: border-box; padding: 8px 10px 8px 12px; border-radius: 16px; color: #fff; background: rgba(20,20,26,.72); -webkit-backdrop-filter: blur(18px) saturate(160%); backdrop-filter: blur(18px) saturate(160%); border: .5px solid rgba(255,255,255,.16); box-shadow: 0 10px 26px rgba(0,0,0,.3); cursor: pointer; text-align: right; }
+  #pinBar.on { display: flex; }
+  #chatBox:not(.match) #pinBar { top: calc(env(safe-area-inset-top) + 68px); right: max(12px, env(safe-area-inset-right)); left: max(12px, env(safe-area-inset-left)); }
+  #chatBox.match #pinBar { top: calc(env(safe-area-inset-top) + 10px); right: max(10px, env(safe-area-inset-right)); left: auto; max-width: min(54%, 320px); }
+  #chatBox.match.chat-hidden #pinBar { display: none !important; }
+  #pinBar .pin-ic { width: 26px; height: 26px; flex-shrink: 0; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: rgba(255,255,255,.12); }
+  #pinBar .pin-ic svg { width: 14px; height: 14px; display: block; }
+  #pinBar .pin-tx { min-width: 0; flex: 1; display: flex; flex-direction: column; line-height: 1.25; }
+  #pinBar .pin-tx b { font-size: 11px; font-weight: 700; color: #ffb7d1; }
+  #pinBar .pin-tx span { font-size: 12.5px; color: rgba(255,255,255,.9); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #pinBar .pin-x { width: 24px; height: 24px; flex-shrink: 0; border: 0; border-radius: 50%; background: rgba(255,255,255,.1); color: rgba(255,255,255,.8); display: inline-flex; align-items: center; justify-content: center; padding: 0; cursor: pointer; }
+  #pinBar .pin-x svg { width: 11px; height: 11px; display: block; }
+  #chatMenu .reply-btn.pin-btn.on { color: #c2185b; }
+
+  /* ---- scroll to bottom ---- */
+  #scrollDownBtn { display: none; position: absolute; z-index: 61; right: max(14px, env(safe-area-inset-right)); bottom: calc(env(safe-area-inset-bottom) + 86px); width: 42px; height: 42px; border-radius: 50%; border: .5px solid rgba(255,255,255,.18); background: rgba(22,22,28,.62); -webkit-backdrop-filter: blur(18px) saturate(160%); backdrop-filter: blur(18px) saturate(160%); color: #fff; box-shadow: 0 10px 26px rgba(0,0,0,.3); align-items: center; justify-content: center; padding: 0; cursor: pointer; transition: opacity .18s ease, transform .18s ease; }
+  #scrollDownBtn.on { display: inline-flex; }
+  #scrollDownBtn:active { transform: scale(.9); }
+  #scrollDownBtn svg { width: 18px; height: 18px; display: block; }
+  #scrollDownBtn .sd-badge { position: absolute; top: -5px; right: -4px; min-width: 15px; height: 15px; padding: 0 4px; border-radius: 9px; background: #e91e63; color: #fff; font-size: 9.5px; font-weight: 700; display: none; align-items: center; justify-content: center; }
+  #scrollDownBtn.has-new .sd-badge { display: inline-flex; }
+  #chatBox.match #scrollDownBtn { right: max(12px, env(safe-area-inset-right)); bottom: calc(env(safe-area-inset-bottom) + 72px); }
+  #chatBox.match.chat-hidden #scrollDownBtn { display: none !important; }
+  #messagesList { overflow-anchor: none; }
+
+  /* ---- viewing-mode top bar + swipe edge ---- */
+  #chatBox.cinema #watchSection { z-index: 1; background: #000; border-bottom: 0; padding: 0; }
+  #chatBox.cinema #chatHeader { display: none; }
+  #chatBox.cinema #stageId { display: flex; position: absolute; z-index: 8; top: 0; left: 0; right: 0; bottom: auto; width: 100%; max-width: none; height: auto; box-sizing: border-box; align-items: center; gap: 7px; padding: calc(env(safe-area-inset-top) + 2px) 12px 4px max(52px, calc(env(safe-area-inset-left) + 48px)); border-radius: 0; color: #fff; background: linear-gradient(180deg, rgba(var(--amb-rgb,18,18,24),.66) 0%, rgba(var(--amb-rgb,18,18,24),.34) 56%, rgba(var(--amb-rgb,18,18,24),0) 100%); -webkit-backdrop-filter: blur(9px) saturate(155%); backdrop-filter: blur(9px) saturate(155%); border: 0; box-shadow: none; pointer-events: none; transition: background .35s linear; }
+  #chatBox.cinema #stageId .si-ava { width: 23px; height: 23px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 10px; color: #fff; background-color: #5a5f6b; background-size: cover; background-position: center; box-shadow: inset 0 0 0 .5px rgba(255,255,255,.22); }
+  #chatBox.cinema #stageId .si-meta strong .ae { width: 1em; height: 1em; vertical-align: -.18em; }
+  #chatBox.cinema #stageId .si-meta { min-width: 0; display: flex; flex-direction: column; line-height: 1.08; text-shadow: 0 1px 3px rgba(0,0,0,.55); }
+  #chatBox.cinema #stageId strong { display: block; color: #fff; font-size: 11.5px; font-weight: 700; line-height: 1.1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #chatBox.cinema #stageId small { display: flex; align-items: center; gap: 4px; font-size: 9px; line-height: 1.1; color: rgba(255,255,255,.8); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #chatBox.cinema #stageId .st-dot { width: 5px; height: 5px; border-radius: 50%; background: #c2c6ce; flex-shrink: 0; }
+  #chatBox.cinema #stageId.on .st-dot { background: #34c759; box-shadow: 0 0 0 3px rgba(52,199,89,.2); }
+  #chatBox.cinema #stageId.away .st-dot { background: #f5a623; }
+  #chatBox.cinema #stageId.off .st-dot { background: #ef4444; }
+  #chatBox.cinema #stageId .stage-chatx,
+  #chatBox.match #stageId .stage-chatx { display: none; }
+  #chatBox.cinema .stage-mute, #chatBox.cinema #stageClose, #chatBox.cinema .chatCallout { display: none !important; }
+  #viewEdge { display: none; position: absolute; z-index: 9; top: calc(env(safe-area-inset-top) + 60px); left: 0; bottom: 0; width: 22px; touch-action: none; }
+  #chatBox.cinema #viewEdge, #chatBox.match #viewEdge { display: block; }
+  .media-prev .mp-empty, .media-grid .mp-empty { grid-column: 1 / -1; font-size: 12.5px; color: #8a8490; padding: 10px 2px; }
+  .media-prev .mp-skel, .media-grid .mp-skel { position: absolute; inset: 0; border-radius: 12px; background: linear-gradient(90deg, rgba(0,0,0,.06), rgba(0,0,0,.12), rgba(0,0,0,.06)); background-size: 200% 100%; animation: mpSkel 1.2s linear infinite; }
+  @keyframes mpSkel { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+  .mp-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .mp-thumb .mp-fallback { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 22px; color: rgba(0,0,0,.4); }
+  html[data-theme="dark"] .mp-thumb .mp-fallback { color: rgba(255,255,255,.55); }
+  .mp-thumb .mp-play { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 22px; background: rgba(0,0,0,.28); text-shadow: 0 2px 8px rgba(0,0,0,.5); }
+
+  /* ══════════════════════════════════════════════════════════════════
+     Polish pass — cinema buttons, liquid glass, reactions, vinyl card,
+     recording indicator and remote voice playback.
+     ══════════════════════════════════════════════════════════════════ */
+
+  /* 1) Cinema: smaller floating buttons, same 8px spacing. */
+  #chatBox.cinema #floatBar { top: calc(env(safe-area-inset-top) + 9px); }
+  #chatBox.cinema #watchClose { display: none !important; }
+  #chatBox.cinema #floatBar button { width: 40px; height: 40px; }
+  #chatBox.cinema #floatBar button svg { width: 16px; height: 16px; }
+
+  /* 2) Status island + bottom island.
+     The old liquid-glass recipe that lived here was fully overridden by the
+     NO EFFECTS block below, so it was removed instead of left as dead CSS.
+     Both islands are flat opaque slabs on every device and in every
+     scroll/keyboard state — no blur, no gloss, no translucency. */
+
+  /* 3) Pinned banner is only hidden while watching (match/cinema). */
+  #chatBox.match #pinBar,
+  #chatBox.cinema #pinBar { display: none !important; }
+
+  /* 4) Reactions: same colour as the bubble, tucked into the lower-left
+        corner with a background-coloured ring so it reads as a cut-out. */
+  .chat-reactions {
+    left: 10px;
+    right: auto;
+    bottom: -10px;
+    transform: none;
+    justify-content: flex-start;
+    max-width: calc(100% - 18px);
+    padding: 2px 7px;
+    gap: 1px;
+    background: inherit;
+    border: 0;
+    border-radius: 999px;
+    box-shadow: 0 0 0 3px var(--ch-list, #fff);
+    flex-wrap: nowrap;
+  }
+  html[data-theme="dark"] .chat-reactions { box-shadow: 0 0 0 3px var(--ch-list, #0d0f14); }
+  #chatBox.match .chat-reactions,
+  #chatBox.cinema .chat-reactions { box-shadow: 0 0 0 3px #0d0f14; }
+  .chat-msg.emoji-only .chat-reactions { background: var(--ch-list, #fff); box-shadow: none; }
+  .chat-msg:has(.chat-reactions:not(:empty)) { margin-bottom: 12px; }
+
+  /* 5) Cinema status bar: slightly thinner, colour-reactive and tidy. */
+  #chatBox.cinema #stageId {
+    padding: calc(env(safe-area-inset-top) + 1px) 12px 3px max(50px, calc(env(safe-area-inset-left) + 46px));
+    gap: 6px;
+    background: linear-gradient(180deg, rgba(var(--amb-rgb,18,18,24),.72) 0%, rgba(var(--amb-rgb,18,18,24),.38) 58%, rgba(var(--amb-rgb,18,18,24),0) 100%);
+  }
+  #chatBox.cinema #stageId .si-ava { width: 22px; height: 22px; font-size: 9.5px; }
+  #chatBox.cinema #stageId strong { font-size: 11px; }
+  #chatBox.cinema #stageId small { font-size: 8.5px; gap: 3px; }
+  #chatBox.cinema #stageId .st-dot { width: 4.5px; height: 4.5px; }
+
+  /* Video starts below the status bar instead of underneath it. */
+  #chatBox.cinema #ytWrap { padding-top: calc(env(safe-area-inset-top) + 31px); box-sizing: border-box; }
+  #chatBox.cinema #ytWrap iframe,
+  #chatBox.cinema #ytPlayer { max-height: calc(100dvh - env(safe-area-inset-top) - 31px); }
+
+  /* 6) Vinyl music card (cover over a spinning record + Arabic title). */
+  .chat-music {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    width: min(196px, 58vw);
+    padding: 0;
+    background: none;
+  }
+  .cm-stage {
+    position: relative;
+    width: 100%;
+    height: 138px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .cm-disc {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 112px;
+    height: 112px;
+    margin: -56px 0 0 -56px;
+    transform: translateX(-24px);
+    border-radius: 50%;
+    background:
+      radial-gradient(circle at 50% 50%, #cfcfd6 0 5%, #16161b 5.5% 11%, #2b2b33 11.5% 13%, #1a1a20 13.5% 100%),
+      repeating-radial-gradient(circle at 50% 50%, rgba(255,255,255,.05) 0 1px, transparent 1px 4px);
+    box-shadow: 0 14px 28px rgba(0,0,0,.42), inset 0 0 0 .5px rgba(255,255,255,.14);
+  }
+  .cm-disc::after {
+    content: '';
+    position: absolute;
+    inset: 40%;
+    border-radius: 50%;
+    background: radial-gradient(circle at 50% 50%, #e91e63 0 42%, #8e1440 43% 100%);
+    box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.22);
+  }
+  .chat-music.playing .cm-disc { animation: cmDiscSpin 3.6s linear infinite; }
+  @keyframes cmDiscSpin {
+    from { transform: translateX(-24px) rotate(0deg); }
+    to { transform: translateX(-24px) rotate(360deg); }
+  }
+  .cm-cover {
+    position: relative;
+    z-index: 2;
+    width: 118px;
+    height: 118px;
+    padding: 0;
+    border: 0;
+    border-radius: 16px;
+    overflow: hidden;
+    background-color: #8b8b93;
+    background-image: linear-gradient(150deg, #b9b9c1 0%, #8a8a92 46%, #6e6e76 100%);
+    background-size: cover;
+    background-position: center;
+    cursor: pointer;
+    box-shadow: 0 16px 30px rgba(0,0,0,.36), inset 0 0 0 .5px rgba(255,255,255,.3);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .cm-cover::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(150deg, rgba(255,255,255,.24) 0%, rgba(255,255,255,.02) 40%, rgba(0,0,0,.10) 100%);
+    pointer-events: none;
+  }
+  .cm-cover:active { transform: scale(.96); }
+  .cm-title {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    width: 100%;
+    font-size: 13.5px;
+    font-weight: 700;
+    line-height: 1.35;
+    text-align: center;
+  }
+  .cm-artist {
+    width: 100%;
+    margin-top: -3px;
+    font-size: 11px;
+    line-height: 1.35;
+    text-align: center;
+    opacity: .68;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .cm-bar {
+    display: block;
+    width: 100%;
+    height: 3px;
+    margin-top: 1px;
+    border-radius: 2px;
+    background: rgba(0,0,0,.16);
+    overflow: hidden;
+  }
+  .chat-row.me .cm-bar { background: rgba(255,255,255,.30); }
+  .cm-bar i {
+    display: block;
+    height: 100%;
+    width: 0;
+    border-radius: 2px;
+    background: var(--chat-accent, #e91e63);
+    transition: width .25s linear;
+  }
+  .chat-row.me .cm-bar i { background: var(--chat-accent-ink, #fff); }
+  .cm-actions { display: flex; align-items: center; justify-content: center; gap: 8px; }
+  .cm-actions .cm-tag { margin-inline-start: 0; }
+  .cm-actions .cm-sp { margin-top: 0; }
+  .cm-stop {
+    width: 32px;
+    height: 32px;
+    display: inline-grid;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(233,30,99,.14);
+    color: var(--chat-accent, #e91e63);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .chat-row.me .cm-stop { background: rgba(255,255,255,.20); color: #fff; }
+  .cm-stop:active { transform: scale(.9); }
+  .cm-stop svg { width: 14px; height: 14px; display: block; }
+  .cm-stop .i-stop { display: none; }
+  .chat-music.playing .cm-stop .i-play { display: none; }
+  .chat-music.playing .cm-stop .i-stop { display: block; }
+
+  /* 7) "Partner is recording a voice note" indicator (mic instead of dots). */
+  #recRow { display: none; }
+  #recRow.show { display: flex; animation: typingIn .22s ease-out; }
+  .rec-bubble {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    height: 36px;
+    padding: 0 14px;
+    border-radius: 18px;
+    border-bottom-left-radius: 5px;
+    background: #fff;
+    box-shadow: 0 1px 1px rgba(0,0,0,.05), inset 0 0 0 .5px rgba(0,0,0,.05);
+    color: #6b7280;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  html:not([data-theme="dark"]) .rec-bubble { background: #f2f2f7; }
+  html[data-theme="dark"] .rec-bubble { background: var(--dm-card2, #22262f); color: var(--dm-ink2, #a8adba); }
+  .rec-bubble svg { width: 15px; height: 15px; color: #e91e63; flex-shrink: 0; animation: recMicPulse 1s ease-in-out infinite alternate; }
+  @keyframes recMicPulse { from { opacity: .45; transform: scale(.92); } to { opacity: 1; transform: scale(1.06); } }
+  .rec-bubble .rec-wave { display: inline-flex; align-items: flex-end; gap: 2px; height: 12px; margin-inline-start: 2px; }
+  .rec-bubble .rec-wave i { width: 2.5px; height: 4px; border-radius: 2px; background: #e91e63; animation: recMini .7s ease-in-out infinite alternate; }
+  .rec-bubble .rec-wave i:nth-child(2) { animation-delay: .12s; }
+  .rec-bubble .rec-wave i:nth-child(3) { animation-delay: .24s; }
+  @keyframes recMini { from { height: 3px; opacity: .5; } to { height: 11px; opacity: 1; } }
+
+  /* 8) Pink playback glow on the partner's voice note. */
+  .chat-voice.remote-play .vwave i { animation: vRemoteBar .9s ease-in-out infinite alternate; }
+  .chat-voice.remote-play .vwave i:nth-child(3n) { animation-delay: .1s; }
+  .chat-voice.remote-play .vwave i:nth-child(3n+1) { animation-delay: .22s; }
+  .chat-voice.remote-play .vp { box-shadow: 0 0 0 2px rgba(233,30,99,.35), 0 4px 16px rgba(233,30,99,.45); }
+  @keyframes vRemoteBar { from { background: rgba(233,30,99,.35); } to { background: #ff5c9d; } }
+  @media (prefers-reduced-motion: reduce) {
+    .chat-music.playing .cm-disc,
+    .chat-voice.remote-play .vwave i,
+    .rec-bubble svg,
+    .rec-bubble .rec-wave i { animation: none !important; }
+  }
+
+  /* 9) Send button inside the player while previewing a search result. */
+  .mp-send {
+    width: 100%;
+    margin-top: 12px;
+    border: 0;
+    border-radius: 999px;
+    padding: 12px 18px;
+    background: linear-gradient(120deg, #f0376f, #a3267a);
+    color: #fff;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 12px 26px rgba(233,30,99,.32);
+  }
+  .mp-send:active { transform: scale(.98); }
+  .mp-send[hidden] { display: none; }
+
+  /* ══════════════════════════════════════════════════════════════════
+     Round 2 fixes — right-aligned timestamps, one liquid-glass recipe,
+     compact cinema controls, vinyl-only music card, content-sized gift,
+     docked attachment menu and taller reels.
+     ══════════════════════════════════════════════════════════════════ */
+
+  /* 1) Message time sits on the right, clear of the reactions tucked at
+        the lower-left of the bubble. */
+  .chat-time { text-align: right !important; padding-inline-end: 2px; }
+  .chat-msg.media .chat-time { left: auto !important; right: 9px !important; }
+  .chat-msg.emoji-only .chat-time { text-align: right !important; }
+
+  /* 2) One glass recipe for the islands and every floating control:
+        96 % fill (4 % transparency) + the same blur, identical in light
+        and dark so scrolling cannot change the look. */
+  :root {
+    /* iPhone-style frosted glass: strong blur + slight tint, mostly opaque
+       (only ~2% see-through) so it reads as a solid frosted slab, not a
+       transparent film. Identical in light and dark. */
+    --isl-bg: rgba(18,18,24,.98);
+    --isl-bg-btn: rgba(18,18,24,.98);
+    --isl-line: rgba(255,255,255,.20);
+    --isl-blur: none;
+    --isl-shadow: 0 16px 40px rgba(0,0,0,.34), inset 0 1px 0 rgba(255,255,255,.12);
+  }
+  #pinBar,
+  #chatBox:not(.match) #pinBar {
+    background: var(--isl-bg) !important;
+    -webkit-backdrop-filter: var(--isl-blur) !important;
+    backdrop-filter: var(--isl-blur) !important;
+    border-color: var(--isl-line) !important;
+    box-shadow: var(--isl-shadow) !important;
+  }
+  #floatBar button,
+  #chatClose,
+  #cinemaBtn,
+  #gamesBtn,
+  #scrollDownBtn,
+  .stage-x,
+  .stage-mute,
+  .chatCallout {
+    background: var(--isl-bg-btn) !important;
+    -webkit-backdrop-filter: var(--isl-blur) !important;
+    backdrop-filter: var(--isl-blur) !important;
+    border: .5px solid var(--isl-line) !important;
+    box-shadow: 0 8px 22px rgba(0,0,0,.26), inset 0 1px 0 rgba(255,255,255,.07) !important;
+  }
+
+  /* 3) Cinema: every control lives inside the status bar, and the bar
+        itself is painted with the video colour from --amb-rgb. */
+  #chatBox.cinema #floatBar {
+    display: flex;
+    top: calc(env(safe-area-inset-top) + 3px);
+    left: max(8px, env(safe-area-inset-left));
+    gap: 4px;
+    z-index: 10;
+  }
+  #chatBox.cinema #floatBar button {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.15) !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+  #chatBox.cinema #floatBar button svg { width: 17px; height: 17px; }
+  #chatBox.cinema #stageId {
+    height: auto;
+    min-height: 0;
+    padding: calc(env(safe-area-inset-top) + 3px) 10px 5px max(104px, calc(env(safe-area-inset-left) + 100px));
+    gap: 5px;
+    background: rgba(var(--amb-rgb,18,18,24),.94) !important;
+    border-bottom: .5px solid rgba(255,255,255,.10);
+    box-shadow: 0 8px 22px rgba(0,0,0,.22);
+    transition: background-color .6s linear !important;
+  }
+  #chatBox.cinema #ytWrap { padding-top: calc(env(safe-area-inset-top) + 33px); }
+
+  /* 4) Music: no bubble at all — a big vinyl with the artwork in its
+        centre, and the sleeve peeking out behind it. */
+  .chat-msg:has(.chat-music) {
+    padding: 0 !important;
+    background: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    color: var(--ch-ink, #0c0c10) !important;
+  }
+  .chat-msg:has(.chat-music) .chat-time { color: #8a8f98 !important; opacity: 1; padding: 0 2px; }
+  .chat-row:has(.chat-music) { max-width: 90%; }
+  .chat-music {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    width: min(214px, 66vw);
+    padding: 0;
+    background: none;
+  }
+  .cm-stage { position: relative; width: 100%; height: 152px; display: block; }
+  .cm-disc {
+    position: absolute;
+    right: 2px;
+    top: 50%;
+    left: auto;
+    width: 144px;
+    height: 144px;
+    margin: -72px 0 0 0;
+    transform: none;
+    border-radius: 50%;
+    z-index: 2;
+    cursor: grab;
+    touch-action: pan-y;
+    will-change: transform;
+    background:
+      radial-gradient(circle at 50% 50%, #cfcfd6 0 4.5%, #16161b 5% 10%, #2b2b33 10.5% 12%, #1a1a20 12.5% 100%),
+      repeating-radial-gradient(circle at 50% 50%, rgba(255,255,255,.05) 0 1px, transparent 1px 4px);
+    box-shadow: 0 18px 34px rgba(0,0,0,.46), inset 0 0 0 .5px rgba(255,255,255,.16);
+  }
+  .cm-disc.dragging { cursor: grabbing; }
+  .cm-disc-art {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 50px;
+    height: 50px;
+    margin: -25px 0 0 -25px;
+    border-radius: 50%;
+    background-color: #e91e63;
+    background-size: cover;
+    background-position: center;
+    box-shadow: inset 0 0 0 2px rgba(255,255,255,.26), 0 0 0 3px rgba(0,0,0,.38);
+    pointer-events: none;
+  }
+  .chat-music.playing .cm-disc { animation: cmDiscSpin 3.2s linear infinite; }
+  @keyframes cmDiscSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  .cm-cover {
+    position: absolute;
+    left: 4px;
+    top: 18px;
+    z-index: 1;
+    width: 106px;
+    height: 106px;
+    padding: 0;
+    border: 0;
+    border-radius: 18px;
+    transform: rotate(-6deg);
+    background-color: #8b8b93;
+    background-image: linear-gradient(150deg, #b9b9c1 0%, #8a8a92 46%, #6e6e76 100%);
+    background-size: cover;
+    background-position: center;
+    box-shadow: 0 14px 28px rgba(0,0,0,.34), inset 0 0 0 .5px rgba(255,255,255,.3);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .cm-cover:active { transform: rotate(-6deg) scale(.96); }
+  .cm-title { font-size: 13px; line-height: 1.35; }
+  .cm-artist { margin-top: -2px; font-size: 11px; }
+  .cm-bar, .cm-actions, .cm-stop { display: none !important; }
+
+  /* 5) Gift: the box grows and shrinks with the message, exactly like a
+        normal bubble. */
+  .gift {
+    min-width: 0;
+    width: max-content;
+    max-width: 100%;
+  }
+  .gift-body { min-height: 46px; min-width: 88px; max-width: 100%; box-sizing: border-box; }
+  .gift-text { padding: 11px 17px; font-size: 16px; line-height: 1.45; }
+  .gift-hint { display: none !important; }
+
+  /* 6) Attachment chooser: docked right above the composer instead of
+        floating in the middle of the screen. */
+  #attMenu {
+    flex-direction: row;
+    align-items: center;
+    gap: 4px;
+    padding: 6px;
+    border-radius: 999px;
+    background: var(--isl-bg);
+    border: .5px solid var(--isl-line);
+    box-shadow: var(--isl-shadow);
+    -webkit-backdrop-filter: var(--isl-blur);
+    backdrop-filter: var(--isl-blur);
+  }
+  #attMenu.open { animation: attDock .16s ease-out; }
+  @keyframes attDock { from { opacity: 0; transform: translateY(6px) scale(.96); } to { opacity: 1; transform: none; } }
+  #attMenu button { min-width: 0; padding: 7px 12px 7px 9px; border-radius: 999px; font-size: 13.5px; gap: 7px; color: #fff; }
+  #attMenu button:active { background: rgba(255,255,255,.10); }
+  #attMenu .am-ic { width: 28px; height: 28px; border-radius: 9px; }
+  #attMenu .am-ic svg { width: 18px; height: 18px; }
+
+  /* 7) Reels / shorts: fill the chat width and use the taller frame. */
+  .lc-embed { width: min(360px, 88vw); }
+  .lc-embed.vert { width: min(352px, 90vw, 60vh); padding-bottom: 178%; }
+  /* Reels render without the chat bubble chrome (just the colored embed). */
+  .chat-msg.reel-msg { background: transparent !important; box-shadow: none !important; padding: 0 !important; border-radius: 0 !important; max-width: 100%; }
+
+  /* ══════════════════════════════════════════════════════════════════
+     Round 3 — overlay layering, calmer settings, rebuilt vinyl card,
+     content-sized gifts, full-size reels and the long-term game suite.
+     ══════════════════════════════════════════════════════════════════ */
+
+  /* 1) Image / video viewers always win over every sheet. */
+  #imgViewer { z-index: 2147483645 !important; }
+  #mediaVidView { z-index: 2147483644 !important; }
+  #allMediaModal { z-index: 2147483000 !important; }
+
+  /* 2) Settings: no accidental text selection, and the busy chat keeps
+        animating only when it is visible, not while a sheet covers it. */
+  #chatSettings, #chatSettings * { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+  #chatSettings input, #chatSettings textarea, #chatSettings #pfNick, #chatSettings #chatInput { -webkit-user-select: text; user-select: text; }
+  #chatHeader, #chatHeader * { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+  body.cs-open #chatBox, body.cs-open #chatBox * { animation-play-state: paused !important; }
+  body.cs-open #chatBox { pointer-events: none; }
+
+  /* 3) Vinyl card: album art on the LEFT, overlapping half the record. */
+  .chat-music { width: min(234px, 72vw) !important; gap: 2px; }
+  .cm-stage { height: 152px !important; position: relative !important; display: block !important; padding: 0 !important; overflow: visible; }
+  .cm-cover {
+    position: absolute !important;
+    left: 24px !important; top: 8px !important;
+    width: 138px !important; height: 138px !important;
+    border-radius: 20px;
+    z-index: 3;
+    margin: 0 !important;
+    transform: none !important;
+  }
+  .cm-cover:active { transform: scale(.97) !important; }
+  .cm-disc {
+    position: absolute !important;
+    right: 8px !important; top: 50% !important;
+    width: 126px !important; height: 126px !important;
+    margin: -63px 0 0 0 !important;
+    transform: none;
+    z-index: 2;
+  }
+  .chat-music.playing .cm-disc { animation: cmDiscSpin 3.2s linear infinite !important; }
+  .chat-music.playing .cm-disc.dragging { animation: none !important; }
+  .cm-disc-art { width: 58px; height: 58px; margin: -29px 0 0 -29px; }
+  .cm-title { margin-top: 3px; }
+
+  /* 4) Gift box is exactly as wide as its message. */
+  .chat-msg.gift-msg { width: fit-content; max-width: 100%; }
+  .gift { min-width: 0 !important; width: fit-content; max-width: 100%; }
+  .gift-body { width: fit-content; max-width: 100%; min-width: 0 !important; padding: 0; }
+  .gift-text { display: inline-block; padding: 10px 17px; font-size: 15.5px; line-height: 1.5; max-width: 100%; box-sizing: border-box; }
+  .gift-hint { display: none !important; }
+
+  /* 5) Reels (Instagram) get the same big vertical stage as Shorts. */
+  .chat-row:has(.lc-embed.vert) { max-width: 94% !important; }
+  .link-card.playing:has(.lc-embed.vert) { width: 100% !important; }
+  .lc-embed.vert { width: min(360px, 92vw, 62vh) !important; padding-bottom: 177% !important; margin-inline: auto; }
+
+  /* 6) Long-term games suite. */
+  .gm-sep { grid-column: 1 / -1; margin: 4px 2px -2px; padding-top: 9px; border-top: 1px solid rgba(255,255,255,.1); font-size: 11.5px; font-weight: 800; letter-spacing: .3px; color: #c8b6ea; }
+  .gm-grid { max-height: min(62vh, 520px); overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; padding: 0 3px 4px 0; }
+  .gm-emoji { font-size: 30px; line-height: 1; }
+  .lg-hint { margin: 8px 0 0; font-size: 11.5px; line-height: 1.5; color: #a99cc6; }
+  .lg-form { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+  .lg-form textarea.lg-input { min-height: 74px; resize: vertical; }
+  .lg-list { display: flex; flex-direction: column; gap: 1px; }
+  .lg-mini { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 2px; font-size: 12.5px; }
+  .lg-mini b { font-weight: 700; }
+  .lg-mini small { color: #a99cc6; font-size: 11.5px; }
+  .lg-scroll { max-height: 36vh; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+  #lgScreen { display: none; position: absolute; inset: 0; z-index: 720; flex-direction: column; color: #fff; background: radial-gradient(130% 95% at 50% 0%, #2a1e44 0%, #140d24 52%, #07040d 100%); }
+  #lgScreen.open { display: flex; animation: lgIn .26s cubic-bezier(.2,.9,.3,1); }
+  @keyframes lgIn { from { opacity: 0; transform: translateY(12px) scale(.985); } to { opacity: 1; transform: none; } }
+  .lg-top { display: flex; align-items: center; gap: 10px; padding: calc(env(safe-area-inset-top) + 9px) 14px 9px; }
+  .lg-back { width: 38px; height: 38px; flex-shrink: 0; border: 1px solid rgba(255,255,255,.14); border-radius: 50%; background: rgba(255,255,255,.08); color: #fff; display: grid; place-items: center; padding: 0; cursor: pointer; }
+  .lg-back:active { transform: scale(.92); }
+  .lg-back svg { width: 18px; height: 18px; }
+  .lg-title { flex: 1; min-width: 0; font-size: 15px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .lg-pill { flex-shrink: 0; display: inline-flex; align-items: center; gap: 5px; padding: 6px 11px; border-radius: 999px; font-size: 12px; font-weight: 800; color: #ffe6a8; background: rgba(255,209,102,.14); border: 1px solid rgba(255,209,102,.26); font-variant-numeric: tabular-nums; }
+  .lg-body { flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; padding: 4px 14px calc(env(safe-area-inset-bottom) + 20px); }
+  .lg-card { background: rgba(255,255,255,.055); border: 1px solid rgba(255,255,255,.11); border-radius: 20px; padding: 14px; margin-bottom: 12px; }
+  .lg-row { display: flex; align-items: center; gap: 10px; }
+  .lg-row.wrap { flex-wrap: wrap; }
+  .lg-h { margin: 0 0 8px; font-size: 13px; font-weight: 700; color: #cbbce9; }
+  .lg-note { font-size: 12px; line-height: 1.55; color: #a99cc6; }
+  .lg-big { font-size: 24px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .lg-btn { border: 0; border-radius: 13px; padding: 10px 15px; font-family: inherit; font-size: 13.5px; font-weight: 800; color: #fff; background: linear-gradient(120deg,#e91e63,#a3267a); box-shadow: 0 8px 18px rgba(233,30,99,.28); cursor: pointer; }
+  .lg-btn:active { transform: scale(.96); }
+  .lg-btn.ghost { background: rgba(255,255,255,.09); border: 1px solid rgba(255,255,255,.13); box-shadow: none; color: #e8def7; }
+  .lg-btn.small { padding: 7px 11px; font-size: 12px; border-radius: 11px; }
+  .lg-btn[disabled] { opacity: .45; pointer-events: none; }
+  .lg-input { flex: 1; min-width: 0; border: 1px solid rgba(255,255,255,.16); border-radius: 12px; background: rgba(0,0,0,.24); color: #fff; padding: 10px 12px; font-family: inherit; font-size: 16px; outline: none; }
+  .lg-input::placeholder { color: #8d80a8; }
+  .lg-chip { display: inline-flex; align-items: center; gap: 4px; padding: 4px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; background: rgba(255,255,255,.08); color: #d6c9ee; }
+  .lg-toast { position: absolute; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 26px); transform: translateX(-50%) translateY(10px); max-width: 84%; padding: 10px 16px; border-radius: 14px; background: rgba(18,18,26,.96); border: 1px solid rgba(255,255,255,.16); color: #fff; font-size: 12.5px; font-weight: 700; opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; z-index: 5; text-align: center; }
+  .lg-toast.on { opacity: 1; transform: translateX(-50%); }
+
+  html, body { overscroll-behavior: none; }
+
+  /* 6a) Greenhouse */
+  .gh-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 8px; }
+  .gh-plot { position: relative; aspect-ratio: 1; border-radius: 15px; border: 1px solid rgba(255,255,255,.10); background: linear-gradient(180deg,#3a2c1c,#241a10); display: grid; place-items: center; cursor: pointer; overflow: hidden; -webkit-tap-highlight-color: transparent; }
+  .gh-plot:active { transform: scale(.96); }
+  .gh-plot.ready { box-shadow: 0 0 0 2px #7ee08c inset, 0 0 18px rgba(126,224,140,.25); }
+  .gh-plant { font-size: 27px; line-height: 1; filter: drop-shadow(0 3px 4px rgba(0,0,0,.4)); transition: transform .4s ease; }
+  .gh-plot.ready .gh-plant { animation: ghBob 1.6s ease-in-out infinite; }
+  @keyframes ghBob { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-3px) rotate(2deg); } }
+  .gh-bar { position: absolute; left: 7px; right: 7px; bottom: 6px; height: 3px; border-radius: 2px; background: rgba(0,0,0,.4); overflow: hidden; }
+  .gh-bar i { display: block; height: 100%; border-radius: 2px; background: linear-gradient(90deg,#7ee08c,#d7f58a); }
+
+  /* 6b) Dungeon */
+  .dg-wrap { position: relative; width: 100%; max-width: 460px; margin: 0 auto; aspect-ratio: 1; }
+  #dgCanvas { width: 100%; height: 100%; display: block; border-radius: 16px; background: #0b0713; touch-action: none; }
+  .dg-pad { display: grid; grid-template-columns: repeat(3, 50px); grid-template-rows: repeat(3, 50px); gap: 6px; justify-content: center; margin-top: 12px; }
+  .dg-pad button { border: 1px solid rgba(255,255,255,.14); border-radius: 13px; background: rgba(255,255,255,.08); color: #fff; font-size: 18px; font-family: inherit; padding: 0; cursor: pointer; }
+  .dg-pad button:active { background: rgba(233,30,99,.35); }
+
+  /* 6c) Connections */
+  .cn-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 7px; }
+  .cn-word { min-height: 58px; padding: 6px 4px; border-radius: 12px; border: 1px solid rgba(255,255,255,.13); background: rgba(255,255,255,.07); color: #fff; font-family: inherit; font-size: 12.5px; font-weight: 800; line-height: 1.2; cursor: pointer; }
+  .cn-word:active { transform: scale(.95); }
+  .cn-word.sel { background: rgba(233,30,99,.30); border-color: #ff7fb0; }
+  .cn-word.done { background: rgba(126,224,140,.16); border-color: rgba(126,224,140,.55); color: #bff7c8; opacity: .75; pointer-events: none; }
+  .cn-cat { border-radius: 13px; padding: 10px 12px; margin-bottom: 7px; background: rgba(126,224,140,.12); border: 1px solid rgba(126,224,140,.35); font-size: 12.5px; font-weight: 800; color: #c9ffd2; }
+  .cn-shake { animation: cnShake .32s ease; }
+  @keyframes cnShake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+
+  /* 6d) Capsule */
+  .vc-item {
+    display: flex; align-items: center; gap: 11px; padding: 11px 12px;
+    border-radius: 15px;
+    background: linear-gradient(145deg, rgba(29,24,14,.92), rgba(7,6,4,.94));
+    border: 1px solid rgba(255,209,102,.20);
+    margin-bottom: 8px;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .vc-ic {
+    width: 40px; height: 40px; flex-shrink: 0; display: grid; place-items: center;
+    border-radius: 12px; font-size: 21px;
+    background: radial-gradient(70% 70% at 50% 35%, rgba(255,209,102,.26), rgba(255,209,102,.08));
+    border: 1px solid rgba(255,209,102,.22);
+  }
+  .vc-item b { display: block; font-size: 13px; color: #fff5d0; }
+  .vc-item small { display: block; margin-top: 2px; font-size: 11px; color: #cbb98d; }
+  .vc-count { font-variant-numeric: tabular-nums; font-weight: 800; color: #ffd166; font-size: 12.5px; white-space: nowrap; }
+  .vc-item.locked { opacity: .96; }
+  .vc-item.ready { border-color: rgba(255,209,102,.48); background: linear-gradient(145deg, rgba(48,36,15,.94), rgba(10,8,4,.96)); }
+  .vc-item.ready .vc-count { color: #ffe9a3; }
+  .vc-item.opened { border-color: rgba(126,224,140,.45); background: rgba(126,224,140,.10); animation: vcPop .5s cubic-bezier(.2,1.4,.4,1); }
+  @keyframes vcPop { 0% { transform: scale(.94); } 100% { transform: none; } }
+  .vc-body { font-size: 12.5px; line-height: 1.6; color: #f1e6ff; margin-top: 6px; }
+
+  /* 6e) Relationship tree */
+  #treeSvg { display: block; width: 100%; height: auto; max-height: 52vh; }
+  .tr-bar { height: 7px; border-radius: 4px; background: rgba(0,0,0,.3); overflow: hidden; margin: 8px 0; }
+  .tr-bar i { display: block; height: 100%; border-radius: 4px; background: linear-gradient(90deg,#7ee08c,#ffd166); }
+
+  /* 6f) Diner */
+  .dn-cust { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 8px; }
+  .dn-card { min-width: 118px; padding: 10px; border-radius: 14px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.13); }
+  .dn-card b { display: block; font-size: 12px; }
+  .dn-emoji { font-size: 19px; line-height: 1.1; }
+  .dn-patience { height: 4px; border-radius: 2px; background: rgba(0,0,0,.35); overflow: hidden; margin-top: 7px; }
+  .dn-patience i { display: block; height: 100%; background: #7ee08c; transition: width .2s linear, background .2s; }
+  .dn-ing { display: flex; flex-wrap: wrap; gap: 7px; }
+  .dn-ing button { border: 1px solid rgba(255,255,255,.14); border-radius: 13px; background: rgba(255,255,255,.08); color: #fff; font-family: inherit; font-size: 13px; font-weight: 700; padding: 9px 12px; cursor: pointer; }
+  .dn-ing button:active { transform: scale(.94); }
+  .dn-tray { min-height: 38px; display: flex; align-items: center; gap: 7px; flex-wrap: wrap; padding: 8px; border-radius: 12px; background: rgba(0,0,0,.22); margin-top: 8px; }
+
+  /* 6g) Star empire */
+  #stCanvas { display: block; width: 100%; aspect-ratio: 1.35; max-height: 52vh; border-radius: 16px; background: #02020a; touch-action: none; }
+  .st-planet { display: flex; align-items: center; gap: 9px; padding: 9px 11px; border-radius: 13px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.10); margin-bottom: 7px; }
+  .st-orb { width: 30px; height: 30px; border-radius: 50%; flex-shrink: 0; box-shadow: inset -6px -5px 10px rgba(0,0,0,.4); }
+
+  /* 6h) Dreams */
+  .dm-goal { padding: 12px; border-radius: 15px; background: rgba(255,255,255,.055); border: 1px solid rgba(255,255,255,.11); margin-bottom: 9px; }
+  .dm-goal b { font-size: 13.5px; }
+  .dm-goal small { display: block; margin: 3px 0 8px; font-size: 11.5px; color: #a99cc6; }
+  .dm-bar { height: 9px; border-radius: 5px; background: rgba(0,0,0,.32); overflow: hidden; }
+  .dm-bar i { display: block; height: 100%; border-radius: 5px; background: linear-gradient(90deg,#e91e63,#ffd166); transition: width .5s ease; }
+  .dm-done { opacity: .55; }
+  .dm-done b { text-decoration: line-through; }
+
+  /* 6i) Scenario book */
+  .sc-book { perspective: 1100px; }
+  .sc-page { position: relative; border-radius: 18px; padding: 18px 16px 16px; color: #3a2a1d; background: linear-gradient(160deg,#fffaf0,#f4e6ca); box-shadow: 0 18px 40px rgba(0,0,0,.4), inset 0 0 0 1px rgba(120,90,40,.16); transform-origin: right center; animation: scFlip .42s ease-out; }
+  @keyframes scFlip { from { transform: rotateY(-16deg); opacity: .2; } to { transform: none; opacity: 1; } }
+  .sc-page h4 { margin: 0 0 10px; font-size: 16px; line-height: 1.6; }
+  .sc-opt { display: block; width: 100%; margin-top: 8px; padding: 11px 13px; border-radius: 12px; border: 1px solid rgba(120,90,40,.25); background: rgba(255,255,255,.6); color: #3a2a1d; font-family: inherit; font-size: 13.5px; font-weight: 700; text-align: right; cursor: pointer; }
+  .sc-opt:active { transform: scale(.98); }
+  .sc-opt.mine { border-color: #e91e63; background: rgba(233,30,99,.12); }
+  .sc-res { margin-top: 9px; font-size: 12px; font-weight: 700; color: #7a5630; }
+  .sc-res i { display: block; height: 6px; border-radius: 3px; background: rgba(120,90,40,.2); margin-top: 4px; overflow: hidden; }
+  .sc-res i b { display: block; height: 100%; background: #e91e63; }
+
+  /* 6j) Logic temple */
+  .tp-clue { padding: 11px 12px; border-radius: 13px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); margin-bottom: 8px; font-size: 12.5px; line-height: 1.55; }
+  .tp-clue.mine { border-color: rgba(139,123,216,.6); background: rgba(139,123,216,.14); }
+  .tp-code { display: flex; gap: 8px; justify-content: center; margin: 10px 0; direction: ltr; }
+  .tp-code input { width: 46px; height: 52px; border-radius: 12px; border: 1px solid rgba(255,255,255,.2); background: rgba(0,0,0,.28); color: #fff; font-size: 22px; font-weight: 800; text-align: center; font-family: inherit; outline: none; }
+  .tp-code input:focus { border-color: #8b7bd8; box-shadow: 0 0 0 3px rgba(139,123,216,.22); }
+
+  /* 7) The effects/gift chooser is a docked list, not floating cards. */
+  #fxMenu {
+    flex-direction: column;
+    align-items: stretch;
+    flex-wrap: nowrap;
+    gap: 6px;
+    width: min(292px, calc(100% - 20px));
+    max-width: none;
+    padding: 8px;
+    border-radius: 20px;
+    background: var(--isl-bg, rgba(18,18,24,.96)) !important;
+    -webkit-backdrop-filter: var(--isl-blur, blur(20px) saturate(160%)) !important;
+    backdrop-filter: var(--isl-blur, blur(20px) saturate(160%)) !important;
+    border: .5px solid var(--isl-line, rgba(255,255,255,.15)) !important;
+    box-shadow: var(--isl-shadow, 0 12px 32px rgba(0,0,0,.3)) !important;
+    overflow: hidden;
+  }
+  #fxMenu .fxp {
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    height: 48px;
+    padding: 0 14px 0 54px;
+    justify-content: flex-start;
+    text-align: right;
+    border-radius: 14px;
+    background: rgba(255,255,255,.06);
+    border: .5px solid rgba(255,255,255,.10);
+    overflow: hidden;
+    animation: none;
+  }
+  #fxMenu .fxp .fxt { font-size: 14px; font-weight: 800; }
+  #fxMenu .fxp.fxmsg { padding: 0 14px 0 54px; font-size: 14px; }
+  #fxMenu .ff { width: 22px; height: 66px; }
+  #fxMenu .ff.fl { left: 14px; } #fxMenu .ff.fr { right: 14px; }
+  #fxMenu .cfw { opacity: .9; }
+  #fxMenu .fxg {
+    width: 100%;
+    min-height: 48px;
+    height: 48px;
+    padding: 0;
+    border-radius: 14px;
+    background: linear-gradient(180deg,#ff5a8e,#ff4a82) !important;
+    border: .5px solid rgba(255,255,255,.22);
+  }
+  #fxMenu .fxg .fxt {
+    visibility: visible;
+    position: absolute;
+    top: 50%;
+    right: 14px;
+    left: auto;
+    transform: translateY(-50%);
+    font-size: 14px;
+    font-weight: 800;
+    padding-left: 53px;
+  }
+  #fxMenu .fxg::after { left: 27px; top: 50%; width: 39px; transform: translate(-50%,-50%); }
+
+  /* ══════════════════════════════════════════════════════════════════
+     Final polish — one size for every reel + real liquid-glass islands.
+     ══════════════════════════════════════════════════════════════════ */
+
+  /* 1) Every reel / short (poster AND player) uses one exact size: 9:16. */
+  .link-card,
+  .link-card.wide,
+  .link-card.playing,
+  .link-card.playing:has(.lc-embed.vert) {
+    width: min(320px, 88vw) !important;
+    max-width: 100% !important;
+    margin-inline: auto !important;
+  }
+  .lc-poster,
+  .link-card.wide .lc-poster,
+  .lc-embed,
+  .lc-embed.vert {
+    width: min(320px, 88vw) !important;
+    padding-bottom: 177.78% !important; /* 9:16 — identical for all reels */
+    margin-inline: auto !important;
+  }
+  .chat-row:has(.link-card),
+  .chat-row:has(.lc-embed) { max-width: 94% !important; }
+  /* Reels: match Instagram's own 4:5 player box so nothing is cropped. */
+  .lc-embed.igfe { padding-bottom: 125% !important; }
+  /* Crop IG embed chrome (white header/footer bars) — video fills the box. */
+  .lc-embed.igfe .lc-frame { top: -15%; height: 132%; }
+  /* IG cover restored (full poster); play button hidden but tap-to-play still works. */
+  .link-card .lc-poster.ig { background-size: cover; background-color: #000; padding-bottom: 125% !important; }
+  .link-card .lc-poster.ig .lc-playbtn { display: none !important; }
+
+  /* 2) Liquid glass — translucent frosted slabs, not opaque dark plastic.
+     Same recipe on the status island, the bottom island and every control. */
+  :root {
+    --isl-bg: rgba(26,28,36,.56);
+    --isl-bg-btn: rgba(26,28,36,.50);
+    --isl-line: rgba(255,255,255,.30);
+    --isl-blur: none;
+    --isl-shadow: 0 14px 24px -10px rgba(0,0,0,.60), inset 0 1px 0 rgba(255,255,255,.22), inset 0 -1px 0 rgba(255,255,255,.05);
+    --isl-gloss: linear-gradient(155deg, rgba(255,255,255,.14) 0%, rgba(255,255,255,.03) 38%, rgba(255,255,255,0) 62%);
+  }
+  /* Light theme: a 34px black halo under the floating island reads as a grey
+     "box" on the white chat, so keep the same depth with a much tighter
+     shadow. The area under the island stays clean instead of a grey band. */
+  html:not([data-theme="dark"]) {
+    --isl-shadow: 0 8px 16px -8px rgba(0,0,0,.24), inset 0 1px 0 rgba(255,255,255,.22), inset 0 -1px 0 rgba(255,255,255,.05);
+  }
+  #chatBox:not(.match) #chatHeader,
+  #chatBox:not(.match) #chatComposer,
+  #chatBox:not(.match) #replyPreview,
+  #chatBox:not(.match) #pinBar,
+  #floatBar button,
+  #chatClose,
+  #cinemaBtn,
+  #gamesBtn,
+  #scrollDownBtn,
+  .stage-x,
+  .stage-mute,
+  .chatCallout,
+  #attMenu,
+  #fxMenu {
+    -webkit-backdrop-filter: var(--isl-blur) !important;
+    backdrop-filter: var(--isl-blur) !important;
+    border: .5px solid var(--isl-line) !important;
+    box-shadow: var(--isl-shadow) !important;
+    background: var(--isl-gloss), var(--isl-bg-btn) !important;
+  }
+  #chatBox:not(.match) #chatHeader,
+  #chatBox:not(.match) #chatComposer,
+  #chatBox:not(.match) #replyPreview,
+  #chatBox:not(.match) #pinBar {
+    background: var(--isl-gloss), var(--isl-bg) !important;
+    /* Confine the frost to the island. WebKit paints a soft rectangular
+       fringe around a backdrop-filter on a rounded pill, which is what read
+       as "blur spilling above the status bar and the buttons". Clipping the
+       island (shadow still draws outside) keeps the glass inside its shape. */
+    overflow: hidden !important;
+    isolation: isolate;
+  }
+  /* The status pill matches the height of the round buttons beside it, so
+     the two top islands form one clean row with no glass rising above. */
+  #chatBox:not(.match):not(.cinema) #chatHeader {
+    height: 40px !important;
+    padding: 0 7px 0 11px !important;
+  }
+  #chatBox:not(.match):not(.cinema) #chatHeader .ch-ava {
+    width: 32px; height: 32px; font-size: 12px;
+  }
+  #chatBox:not(.match):not(.cinema) #chatHeader .ch-ava::before { inset: -3px; }
+  /* White glyphs so the icons read on the dark glass. */
+  #chatClose, #cinemaBtn, #gamesBtn { color: #fff !important; }
+  #cinemaBtn.active { color: var(--chat-accent,#e91e63) !important; }
+
+  /* Islands and buttons sit ABOVE every fog / blur layer (fxCanvas,
+        ambient light, viewEdge) while chatting. When a chat modal opens we
+        drop back to the normal stacking order so the modal still covers. */
+  :root { --isl-z: 900; }
+  body:has(#cinemaModal.open, #gamesModal.open, #musModal.open, #musPlayer.open) { --isl-z: 6; }
+  /* A full-screen game owns the whole display: the status pill, the games /
+     cinema buttons and the composer must step behind it, exactly like a
+     modal does. Without this they stayed at z-index 900 above #gameScreen
+     (500) and kept floating over the table on both phones. */
+  body.game-open { --isl-z: 6; }
+  body.game-open #chatBox:not(.match):not(.cinema) #chatHeader,
+  body.game-open #chatBox:not(.match):not(.cinema) #chatComposer,
+  body.game-open #chatBox:not(.match):not(.cinema) #floatBar,
+  body.game-open #chatBox:not(.match):not(.cinema) #replyPreview,
+  body.game-open #chatBox:not(.match):not(.cinema) #pinBar,
+  body.game-open #chatBox:not(.match):not(.cinema) #scrollDownBtn,
+  body.game-open #chatBox:not(.match):not(.cinema) #floatBar button {
+    z-index: 6 !important;
+  }
+  #chatBox:not(.match):not(.cinema) #chatHeader,
+  #chatBox:not(.match):not(.cinema) #chatComposer,
+  #chatBox:not(.match):not(.cinema) #floatBar,
+  #chatBox:not(.match):not(.cinema) #replyPreview,
+  #chatBox:not(.match):not(.cinema) #pinBar,
+  #chatBox:not(.match):not(.cinema) #scrollDownBtn,
+  #chatBox:not(.match):not(.cinema) #floatBar button {
+    z-index: var(--isl-z) !important;
+  }
+  #fxMenu { z-index: calc(var(--isl-z) + 1) !important; }
+  #attMenu { z-index: calc(var(--isl-z) + 2) !important; }
+
+  /* ── r51: floating time-capsule counter ───────────────────────────────
+     Lives INSIDE #chatBox so it follows the iOS pinned shell, but stays at
+     z-index 700 — above the message list/composer (8) and below the two chat
+     islands (900). All motion uses transform/opacity only (WAAPI), so the
+     global no-filter/no-shadow sweep stays untouched and Xiaomi stays smooth. */
+  #capsuleDock {
+    position: absolute;
+    left: 0; top: 0;
+    width: 0; height: 0;
+    z-index: 700;
+    pointer-events: none;
+    touch-action: none;
+    /* Do NOT add `paint` here: the dock is 0x0, and paint containment clips
+       every absolutely-positioned child to that empty box, making the whole
+       capsule invisible. layout/style containment is enough for smoothness. */
+    contain: layout style;
+  }
+  #capsuleDock.show { pointer-events: none; }
+  #capsuleDock.hidden-ui,
+  body.game-open #capsuleDock,
+  body:has(#gamesModal.open, #cinemaModal.open, #musModal.open, #musPlayer.open) #capsuleDock,
+  #chatBox.match #capsuleDock,
+  #chatBox.cinema #capsuleDock { display: none !important; }
+  .cap-shell {
+    position: absolute;
+    left: 0; top: 0;
+    width: 172px; height: 58px;
+    margin-left: -86px; margin-top: -29px;
+    color: #fff;
+    overflow: visible;
+    pointer-events: auto;
+    touch-action: none;
+    will-change: transform, opacity;
+    -webkit-tap-highlight-color: transparent;
+    font-family: 'Almarai', system-ui, -apple-system, sans-serif;
+    isolation: isolate;
+  }
+  /* Black-and-gold halo behind the glass. It is a gradient, not a filter or
+     box-shadow, so the document-wide effect sweep cannot remove it. */
+  .cap-halo {
+    position: absolute;
+    left: 50%; top: 50%;
+    width: 214px; height: 112px;
+    margin: -56px 0 0 -107px;
+    border-radius: 50%;
+    background: radial-gradient(50% 50% at 50% 50%,
+      rgba(255,209,102,.26) 0%,
+      rgba(255,209,102,.10) 42%,
+      rgba(255,209,102,0) 72%);
+    opacity: .62;
+    pointer-events: none;
+    z-index: 0;
+    will-change: transform, opacity;
+  }
+  .cap-float {
+    position: absolute;
+    inset: 0;
+    border-radius: 999px;
+    pointer-events: none;
+    z-index: 1;
+    will-change: transform;
+  }
+  .cap-half {
+    position: absolute; inset: 0;
+    overflow: hidden;
+    border-radius: 999px;
+    border: 1px solid rgba(255,209,102,.46);
+    background:
+      radial-gradient(120% 80% at 50% 0%, rgba(255,228,158,.16), transparent 46%),
+      linear-gradient(180deg, #262015 0%, #100d08 48%, #050403 100%);
+    will-change: transform, opacity;
+  }
+  .cap-half.l { clip-path: inset(0 50% 0 0 round 999px 0 0 999px); }
+  .cap-half.r { clip-path: inset(0 0 0 50% round 0 999px 999px 0); }
+  .cap-half::before {
+    content: "";
+    position: absolute;
+    left: 12px; right: 12px; top: 3px; height: 18px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, rgba(255,245,205,.22), rgba(255,255,255,0));
+    opacity: .8;
+    pointer-events: none;
+  }
+  .cap-half::after {
+    content: "";
+    position: absolute;
+    inset: 1px;
+    border-radius: inherit;
+    background: linear-gradient(100deg, transparent 12%, rgba(255,209,102,.12) 42%, transparent 62%);
+    opacity: .7;
+    pointer-events: none;
+  }
+  .cap-fill {
+    position: absolute;
+    left: -14%; right: -14%; bottom: -2px;
+    height: 62%;
+    opacity: .94;
+    overflow: hidden;
+    border-radius: 50% 50% 0 0 / 17px 17px 0 0;
+    background: linear-gradient(180deg,
+      #fff0b8 0%,
+      #ffd166 18%,
+      #d99a1f 55%,
+      #8a5a05 82%,
+      #573500 100%);
+    will-change: transform, height;
+  }
+  .cap-fill::before, .cap-fill::after {
+    content: "";
+    position: absolute;
+    left: -25%; width: 150%; height: 16px; top: -9px;
+    border-radius: 50%;
+    background: rgba(255,248,216,.42);
+  }
+  .cap-fill::after { top: -5px; height: 12px; background: rgba(255,209,102,.35); }
+  .cap-wave {
+    position: absolute;
+    left: -18%; right: -18%; top: -7px; height: 14px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.18);
+    will-change: transform;
+  }
+  .cap-bubble {
+    position: absolute;
+    width: 3px; height: 3px;
+    border-radius: 50%;
+    background: rgba(255,249,219,.82);
+    opacity: 0;
+    will-change: transform, opacity;
+  }
+  .cap-bubble:nth-of-type(1) { left: 22%; bottom: 12%; }
+  .cap-bubble:nth-of-type(2) { left: 48%; bottom: 22%; width: 2px; height: 2px; }
+  .cap-bubble:nth-of-type(3) { left: 72%; bottom: 9%; width: 2.5px; height: 2.5px; }
+  .cap-label {
+    position: absolute; inset: 0; z-index: 5;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 1px;
+    line-height: 1.12;
+    pointer-events: none;
+    text-shadow: 0 1px 2px rgba(0,0,0,.7);
+  }
+  .cap-label b {
+    display: block;
+    max-width: 142px;
+    font-size: 12.5px;
+    font-weight: 800;
+    color: #fff5d0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    letter-spacing: .1px;
+    font-variant-numeric: tabular-nums;
+  }
+  .cap-label small {
+    display: block;
+    max-width: 148px;
+    font-size: 10.5px;
+    line-height: 1.15;
+    color: rgba(255,232,176,.86);
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .cap-seam {
+    position: absolute; z-index: 4;
+    left: 50%; top: 7px; bottom: 7px;
+    width: 1px;
+    background: linear-gradient(180deg, transparent, rgba(255,209,102,.55) 18%, rgba(255,209,102,.55) 82%, transparent);
+    transform: translateX(-50%);
+    opacity: .8;
+    pointer-events: none;
+  }
+  .cap-spark {
+    position: absolute; inset: 0; z-index: 6;
+    pointer-events: none;
+    opacity: 1;
+  }
+  .cap-spark i {
+    position: absolute;
+    left: 50%; top: 50%;
+    width: 5px; height: 5px;
+    margin: -2.5px 0 0 -2.5px;
+    border-radius: 50%;
+    background: #ffe9a3;
+    opacity: 0;
+    will-change: transform, opacity;
+  }
+  .cap-shell.tip .cap-label { opacity: 0; }
+  .cap-shell.tip .cap-halo { opacity: .32; }
+  .cap-shell.tip .cap-fill { opacity: .58; }
+  .cap-shell.tip .cap-seam { opacity: .4; }
+  .cap-shell.dragging { opacity: .96; }
+
+  /* 4) Bottom island area — intentionally empty: the chat background itself
+        extends full-bleed to the screen edge behind the floating composer. */
+  /* Watch mode (match + cinema): one slim full-width status bar.
+     The island is reused as the bar itself, and the X / games / cinema
+     buttons are brought back, kept small and spread evenly across it. */
+  #chatBox.match #floatBar,
+  #chatBox.cinema #floatBar { display: none !important; }
+  #chatBox.match #stageId,
+  #chatBox.cinema #stageId { display: none !important; }
+  #chatBox.match #stageClose { display: none !important; }
+  #chatBox.match #chatHeader,
+  #chatBox.cinema #chatHeader {
+    display: flex !important;
+    position: absolute;
+    z-index: 8;
+    top: 0; right: 0; left: 0;
+    width: 100%; max-width: none; height: auto; box-sizing: border-box;
+    align-items: center; gap: 6px;
+    padding: calc(env(safe-area-inset-top) + 4px) max(10px, env(safe-area-inset-right)) 5px max(10px, env(safe-area-inset-left)) !important;
+    border-radius: 0 !important;
+    border: 0 !important;
+    border-bottom: .5px solid rgba(255,255,255,.14) !important;
+    background: linear-gradient(180deg, rgba(10,11,16,.95) 0%, rgba(12,13,19,.84) 100%) !important;
+    box-shadow: 0 6px 18px rgba(0,0,0,.28) !important;
+    justify-content: space-between;
+    color: #fff !important;
+  }
+  #chatBox.match #chatHeader .ch-id,
+  #chatBox.cinema #chatHeader .ch-id { gap: 6px; flex: 0 1 auto; min-width: 0; }
+  #chatBox.match #chatHeader .ch-ava,
+  #chatBox.cinema #chatHeader .ch-ava { width: 22px; height: 22px; font-size: 9px; }
+  #chatBox.match #chatHeader strong,
+  #chatBox.cinema #chatHeader strong { color: #fff !important; font-size: 11.5px; max-width: 30vw; }
+  #chatBox.match #chatHeader #statusText,
+  #chatBox.cinema #chatHeader #statusText { color: rgba(255,255,255,.74) !important; font-size: 8.5px; max-width: 32vw; }
+  #chatBox.match #chatHeader #devStatus,
+  #chatBox.cinema #chatHeader #devStatus { display: none !important; }
+  /* Leave room under the status bar so the first messages are not hidden. */
+  #chatBox.match #messagesList { padding-top: calc(env(safe-area-inset-top) + 40px); }
+  /* Buttons: visible again (cinema used to hide them), small, and spread. */
+  #chatBox.match #chatHeader .header-actions,
+  #chatBox.cinema #chatHeader .header-actions {
+    display: flex !important;
+    flex: 1 1 auto;
+    gap: 0;
+    align-items: center;
+    justify-content: space-evenly;
+    min-width: 0;
+    margin-inline-start: 6px;
+  }
+  #chatBox.match #chatHeader .header-actions button,
+  #chatBox.cinema #chatHeader .header-actions button {
+    width: 30px; height: 30px; flex: 0 0 30px;
+    padding: 0; border: 0 !important; border-radius: 50%;
+    background: rgba(255,255,255,.10) !important;
+    color: #fff !important;
+    box-shadow: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+  #chatBox.match #chatHeader .header-actions button:active,
+  #chatBox.cinema #chatHeader .header-actions button:active { background: rgba(255,255,255,.22) !important; }
+  #chatBox.match #chatHeader .header-actions button svg,
+  #chatBox.cinema #chatHeader .header-actions button svg { width: 13px; height: 13px; }
+  /* Watch mode: the X inside the island exits watch only (back to chat). */
+
+  /* Visible focus ring for keyboard users (HIG accessibility). */
+  :is(button, a, input, select, textarea, [role="button"]):focus-visible { outline: 2px solid var(--chat-accent,#e91e63); outline-offset: 2px; }
+  /* Watch mode (match + cinema): no Liquid Glass anywhere — controls stay opaque.
+     Liquid Glass is reserved for the chat page (the functional layer). */
+  #chatBox.match, #chatBox.match *,
+  #chatBox.cinema, #chatBox.cinema * {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+  /* Full-screen panels that cover the chat paint flat too: the frosted layer
+     belongs to the chat surface only, never to Settings, the dev panel or the
+     image viewer. */
+  html body #chatSettings,
+  html body #chatSettings *,
+  html body #devPanel,
+  html body #devPanel *,
+  html body #imgViewer,
+  html body #imgViewer * {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+  #chatBox.match #watchSection::before { filter: none !important; }
+  #chatBox.cinema #watchSection::before { filter: none !important; }
+
+  /* The glass recipe that used to live here (and its keyboard-time variants)
+     was fully overridden by the NO EFFECTS block below and has been removed.
+     The positioning rules that follow are the only ones still in force. */
+  /* Note: there is deliberately no filler strip under the floating island.
+     The message list itself reaches the bottom edge of the shell, so the area
+     under the composer is empty / transparent and shows the chat surface.
+     #chatBox is a full 100dvh layer, and body.chat-open paints the same
+     colour underneath as the last line of defence. */
+  body.chat-open::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: var(--ch-list, #0d0f14);
+    z-index: 0;
+    pointer-events: none;
+    transform: translateZ(0);
+  }
+  /* Backstop for the same iOS quirk: the layer above only covers the layout
+     viewport. Paint the chat colour for a good margin BELOW it so the strip
+     between the layout viewport and the physical screen can never be the
+     page colour. Purely decorative, sits outside the visible flow. */
+  body.chat-open::after {
+    content: '';
+    position: fixed;
+    left: 0; right: 0;
+    top: 100%;
+    height: 240px;
+    background: var(--ch-list, #0d0f14);
+    z-index: 1;
+    pointer-events: none;
+  }
+  /* Same backstop for the opaque full-screen panels so they never show a
+     white band under themselves on the installed app. */
+  #chatSettings::after,
+  #devPanel::after {
+    content: '';
+    position: fixed;
+    left: 0; right: 0;
+    top: 100%;
+    height: 240px;
+    background: #f2f2f7;
+    pointer-events: none;
+  }
+  #imgViewer::after {
+    content: '';
+    position: fixed;
+    left: 0; right: 0;
+    top: 100%;
+    height: 240px;
+    background: rgba(0,0,0,.92);
+    pointer-events: none;
+  }
+
+  /* ══════════════════════════════════════════════════════════════════════
+     FINAL LIQUID-GLASS PASS — authoritative, wins over every earlier rule.
+
+     1) The frost is ONE ::before layer pinned to inset:0 with
+        border-radius:inherit. The island itself is transparent and clips
+        (overflow:hidden + isolation:isolate), so WebKit cannot paint a
+        blurred rectangle outside the pill. That unclipped fringe is what
+        was rising over the status bar and above the round buttons and
+        smearing them.
+     2) The bottom island reuses the exact same variables as the top one, so
+        the two slabs are identical.
+     3) No outer shadow on the islands — nothing can bleed outside the shape.
+     4) Small floating controls are painted flat. Dozens of tiny backdrop
+        filters were smearing the whole top strip and stuttering on low-end
+        Android; tint + gloss + hairline border carry the look without them.
+     ══════════════════════════════════════════════════════════════════════ */
+  :root {
+    --isl-bg: rgba(25,27,35,.76);
+    --isl-bg-btn: rgba(25,27,35,.88);
+    --isl-line: rgba(255,255,255,.24);
+    --isl-blur: none;
+    --isl-shadow: 0 6px 14px -10px rgba(0,0,0,.45);
+    --isl-gloss: linear-gradient(155deg, rgba(255,255,255,.13) 0%, rgba(255,255,255,.03) 40%, rgba(255,255,255,0) 64%);
+    --isl-inner: inset 0 1px 0 rgba(255,255,255,.20), inset 0 -1px 0 rgba(255,255,255,.05);
+  }
+  html:not([data-theme="dark"]) {
+    --isl-shadow: 0 5px 12px -8px rgba(0,0,0,.18);
+  }
+
+  /* ---- the two islands: transparent shell + clipped frost layer ---- */
+  html body #chatBox#chatBox:not(.match):not(.cinema) #chatHeader,
+  html body #chatBox#chatBox:not(.match):not(.cinema) #chatComposer,
+  html body #chatBox#chatBox:not(.match):not(.cinema) #replyPreview,
+  html body #chatBox#chatBox:not(.match):not(.cinema) #pinBar {
+    background: transparent !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    border: .5px solid var(--isl-line) !important;
+    box-shadow: none !important;
+    overflow: hidden !important;
+    isolation: isolate;
+  }
+  html body #chatBox#chatBox:not(.match):not(.cinema) #chatHeader::before,
+  html body #chatBox#chatBox:not(.match):not(.cinema) #chatComposer::before,
+  html body #chatBox#chatBox:not(.match):not(.cinema) #replyPreview::before,
+  html body #chatBox#chatBox:not(.match):not(.cinema) #pinBar::before {
+    content: "" !important;
+    position: absolute !important;
+    inset: 0 !important;
+    z-index: -1 !important;
+    border-radius: inherit !important;
+    background: var(--isl-gloss), var(--isl-bg) !important;
+    -webkit-backdrop-filter: var(--isl-blur) !important;
+    backdrop-filter: var(--isl-blur) !important;
+    box-shadow: var(--isl-inner) !important;
+    pointer-events: none !important;
+  }
+
+  /* Frost blur lives ONLY in normal chat — flat paint in watch/cinema/match, games and settings. */
+  #chatBox.match #chatHeader, #chatBox.cinema #chatHeader,
+  #chatBox.match #pinBar, #chatBox.cinema #pinBar,
+  #chatBox.match .stage-x, #chatBox.match .stage-mute, #chatBox.cinema .stage-x, #chatBox.cinema .stage-mute,
+  #chatBox.cinema #stageId, #gamesModal, .rp-card {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+  body.game-open #chatHeader { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+  /* Blur removed at the root everywhere — flat paint only, no backdrop blur on any surface. */
+  *, *::before, *::after { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+  #chatBox.match #watchSection::before { filter: none !important; }
+
+  /* Bottom island rides just above the keyboard — never flush, never under. */
+  html body #chatBox#chatBox:not(.match):not(.cinema).kb #chatComposer {
+    bottom: calc(var(--kb-h, 0px) + 6px) !important;
+    padding-bottom: 6px !important;
+    transition: none !important;
+  }
+  html body #chatBox#chatBox:not(.match):not(.cinema).kb #replyPreview {
+    bottom: calc(var(--kb-h, 0px) + var(--comp-h, 56px) + 14px) !important;
+    transition: none !important;
+  }
+  /* Keyboard glide transitions removed: they made the whole chat shell lag
+     and jump against the viewport resize on Xiaomi/Android. The shell now
+     tracks the viewport instantly; iPhone was already excluded for the same reason. */
+
+  /* ---- small floating controls: flat frosted paint, zero backdrop ---- */
+  html body #chatBox#chatBox:not(.match):not(.cinema) #floatBar button,
+  html body #chatBox#chatBox:not(.match):not(.cinema) #chatClose,
+  html body #chatBox#chatBox:not(.match):not(.cinema) #cinemaBtn,
+  html body #chatBox#chatBox:not(.match):not(.cinema) #gamesBtn,
+  html body #chatBox#chatBox:not(.match):not(.cinema) #scrollDownBtn,
+  html body #chatBox#chatBox:not(.match):not(.cinema) #attMenu,
+  html body #chatBox#chatBox:not(.match):not(.cinema) #fxMenu,
+  html body #chatBox#chatBox:not(.match):not(.cinema) .stage-x,
+  html body #chatBox#chatBox:not(.match):not(.cinema) .stage-mute,
+  html body #chatBox#chatBox:not(.match):not(.cinema) .chatCallout {
+    background: var(--isl-gloss), var(--isl-bg-btn) !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    border: .5px solid var(--isl-line) !important;
+    box-shadow: var(--isl-shadow) !important;
+  }
+
+  /* ══════════════════════════════════════════════════════════════════════
+     NO EFFECTS — the two chat islands and their buttons are plain, opaque,
+     flat slabs. No backdrop blur, no gloss gradient, no translucency, no
+     inner highlight, no outer shadow. Nothing can show through them, nothing
+     can be painted outside the pill, and both islands are pixel-identical.
+     This is the final word: it comes after the liquid-glass block and uses
+     the same selector weight, so it wins on order.
+     ══════════════════════════════════════════════════════════════════════ */
+  :root {
+    --isl-solid: #17181f;
+    --isl-solid-2: #1d1f28;
+  }
+  html body #chatBox#chatBox:not(.match):not(.cinema) #chatHeader,
+  html body #chatBox#chatBox:not(.match):not(.cinema) #chatComposer,
+  html body #chatBox#chatBox:not(.match):not(.cinema) #replyPreview,
+  html body #chatBox#chatBox:not(.match):not(.cinema) #pinBar,
+  html body #chatBox#chatBox:not(.match):not(.cinema) #floatBar button,
+  html body #chatBox#chatBox:not(.match):not(.cinema) #chatClose,
+  html body #chatBox#chatBox:not(.match):not(.cinema) #cinemaBtn,
+  html body #chatBox#chatBox:not(.match):not(.cinema) #gamesBtn,
+  html body #chatBox#chatBox:not(.match):not(.cinema) #scrollDownBtn,
+  html body #chatBox#chatBox:not(.match):not(.cinema) #attMenu,
+  html body #chatBox#chatBox:not(.match):not(.cinema) #fxMenu,
+  html body #chatBox#chatBox:not(.match):not(.cinema) .stage-x,
+  html body #chatBox#chatBox:not(.match):not(.cinema) .stage-mute,
+  html body #chatBox#chatBox:not(.match):not(.cinema) .chatCallout {
+    background: var(--isl-solid) !important;
+    background-image: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    filter: none !important;
+    -webkit-filter: none !important;
+    box-shadow: none !important;
+    border: .5px solid rgba(255,255,255,.10) !important;
+    transition: none !important;
+  }
+  html body #chatBox#chatBox:not(.match):not(.cinema) #floatBar button,
+  html body #chatBox#chatBox:not(.match):not(.cinema) #chatClose,
+  html body #chatBox#chatBox:not(.match):not(.cinema) #cinemaBtn,
+  html body #chatBox#chatBox:not(.match):not(.cinema) #gamesBtn,
+  html body #chatBox#chatBox:not(.match):not(.cinema) #scrollDownBtn,
+  html body #chatBox#chatBox:not(.match):not(.cinema) #attMenu,
+  html body #chatBox#chatBox:not(.match):not(.cinema) #fxMenu,
+  html body #chatBox#chatBox:not(.match):not(.cinema) .stage-x,
+  html body #chatBox#chatBox:not(.match):not(.cinema) .stage-mute,
+  html body #chatBox#chatBox:not(.match):not(.cinema) .chatCallout {
+    background: var(--isl-solid-2) !important;
+  }
+  html body #chatBox#chatBox:not(.match):not(.cinema) #chatHeader::before,
+  html body #chatBox#chatBox:not(.match):not(.cinema) #chatComposer::before,
+  html body #chatBox#chatBox:not(.match):not(.cinema) #replyPreview::before,
+  html body #chatBox#chatBox:not(.match):not(.cinema) #pinBar::before {
+    background: var(--isl-solid) !important;
+    background-image: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    filter: none !important;
+    -webkit-filter: none !important;
+    box-shadow: none !important;
+  }
+
+  /* ---- frost never survives outside the chat surface ---------------- */
+  #chatBox.match, #chatBox.match *,
+  #chatBox.match *::before, #chatBox.match *::after,
+  #chatBox.cinema, #chatBox.cinema *,
+  #chatBox.cinema *::before, #chatBox.cinema *::after,
+  html body #chatSettings, html body #chatSettings *,
+  html body #chatSettings *::before, html body #chatSettings *::after,
+  html body #devPanel, html body #devPanel *,
+  html body #devPanel *::before, html body #devPanel *::after,
+  html body #imgViewer, html body #imgViewer *,
+  html body #imgViewer *::before, html body #imgViewer *::after {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+  /* Any full-screen panel open = the chat is covered: kill the frost at the
+     source so nothing can peek at its edge on iOS. */
+  html body:has(#chatSettings.open) #chatBox #chatHeader::before,
+  html body:has(#chatSettings.open) #chatBox #chatComposer::before,
+  html body:has(#chatSettings.open) #chatBox #replyPreview::before,
+  html body:has(#chatSettings.open) #chatBox #pinBar::before,
+  html body:has(#devPanel.open) #chatBox #chatHeader::before,
+  html body:has(#devPanel.open) #chatBox #chatComposer::before,
+  html body:has(#devPanel.open) #chatBox #replyPreview::before,
+  html body:has(#devPanel.open) #chatBox #pinBar::before,
+  html body:has(#imgViewer.open) #chatBox #chatHeader::before,
+  html body:has(#imgViewer.open) #chatBox #chatComposer::before,
+  html body:has(#imgViewer.open) #chatBox #replyPreview::before,
+  html body:has(#imgViewer.open) #chatBox #pinBar::before {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+
+  /* ══════════════════════════════════════════════════════════════════════
+     iOS: live backdrop blur OFF, same glass look kept.
+     WebKit paints a backdrop-filter layer outside the rounded pill (it
+     showed over the status bar and the round buttons), keeps it on screen
+     above Settings / the image viewer, and stutters while the message
+     list scrolls. The tint + gloss + hairline border below give the same
+     dark-glass read against the chat surface, with zero bleed and zero
+     compositing cost. Android / desktop keep the real blur.
+
+     The switch is the `ios-glass` class set by the small head script — the
+     `@supports (-webkit-touch-callout: none)` test was false on the phone,
+     so the old block never ran. The @supports copy below stays as a backup
+     for anything that strips the class.
+     ══════════════════════════════════════════════════════════════════════ */
+  /* Five dummy :not(#id) hooks give this rule more ID weight than any
+     earlier !important filter rule (the islands alone carry three IDs),
+     so the kill actually wins instead of being outranked. */
+  html.ios-glass body :not(#__ios_glass_1__):not(#__ios_glass_2__):not(#__ios_glass_3__):not(#__ios_glass_4__):not(#__ios_glass_5__),
+  html.ios-glass body :not(#__ios_glass_1__):not(#__ios_glass_2__):not(#__ios_glass_3__):not(#__ios_glass_4__):not(#__ios_glass_5__)::before,
+  html.ios-glass body :not(#__ios_glass_1__):not(#__ios_glass_2__):not(#__ios_glass_3__):not(#__ios_glass_4__):not(#__ios_glass_5__)::after {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+  /* Blur can also arrive as a real filter on the glass containers. */
+  html.ios-glass body #chatBox #chatHeader,
+  html.ios-glass body #chatBox #chatComposer,
+  html.ios-glass body #chatBox #replyPreview,
+  html.ios-glass body #chatBox #pinBar,
+  html.ios-glass body #chatBox #chatHeader::before,
+  html.ios-glass body #chatBox #chatComposer::before,
+  html.ios-glass body #chatBox #replyPreview::before,
+  html.ios-glass body #chatBox #pinBar::before {
+    filter: none !important;
+    -webkit-filter: none !important;
+  }
+  html.ios-glass {
+    --isl-blur: none;
+    --isl-bg: rgba(24,26,34,.90);
+    --isl-bg-btn: rgba(24,26,34,.95);
+    --isl-inner: inset 0 1px 0 rgba(255,255,255,.18), inset 0 -1px 0 rgba(255,255,255,.04);
+  }
+  /* iPhone fog root fix: backdrop blur is already off above; the remaining
+     foggy read is the gloss gradient over a translucent island tint.
+     Flatten the frost layer to one opaque slab and drop the lx sheen on iOS. */
+  html.ios-glass body #chatBox#chatBox:not(.match):not(.cinema) #chatHeader::before,
+  html.ios-glass body #chatBox#chatBox:not(.match):not(.cinema) #chatComposer::before,
+  html.ios-glass body #chatBox#chatBox:not(.match):not(.cinema) #replyPreview::before,
+  html.ios-glass body #chatBox#chatBox:not(.match):not(.cinema) #pinBar::before {
+    background: rgba(23,24,31,.97) !important;
+  }
+  html.ios-glass .lx-glass::before,
+  html.ios-glass .lx-glass::after { background: none !important; }
+
+  /* ---- Stream controls: flat, no glass, and ONLY while a live stream is on
+         screen. The .stage-on class is set by syncWatchUI() from seeStage, so
+         YouTube mode never shows them. ------------------------------------ */
+  html body #chatBox #streamMute,
+  html body #chatBox #streamFs { display: none !important; }
+  html body #chatBox.stage-on #streamMute,
+  html body #chatBox.stage-on #streamFs {
+    display: inline-flex !important;
+    position: absolute;
+    z-index: 9;
+    right: max(12px, env(safe-area-inset-right));
+    bottom: max(12px, env(safe-area-inset-bottom));
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    border: .5px solid rgba(255,255,255,.16) !important;
+    background: #17181f !important;
+    background-image: none !important;
+    color: #fff !important;
+    align-items: center; justify-content: center;
+    padding: 0; cursor: pointer;
+    box-shadow: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    transition: none !important;
+  }
+  html body #chatBox.stage-on #streamFs { right: max(60px, calc(env(safe-area-inset-right) + 48px)); }
+  html body #chatBox.stage-on #streamMute.muted { background: #3a1620 !important; border-color: rgba(255,140,140,.4) !important; }
+  html body #chatBox.stage-on #streamMute svg,
+  html body #chatBox.stage-on #streamFs svg { width: 17px; height: 17px; display: block; }
+  html body #chatBox.stage-on #streamMute .sm-cross,
+  html body #chatBox.stage-on #streamFs .fs-close { display: none; }
+  html body #chatBox.stage-on #streamMute .sm-wave,
+  html body #chatBox.stage-on #streamFs .fs-open { display: block; }
+  html body #chatBox.stage-on #streamMute.muted .sm-cross,
+  html body #chatBox.stage-on #streamFs.fs-on .fs-close { display: block; }
+  html body #chatBox.stage-on #streamMute.muted .sm-wave,
+  html body #chatBox.stage-on #streamFs.fs-on .fs-open { display: none; }
+
+  /* The status-bar island floats over the top of the stage. Its height is
+     pinned to exactly the same value the stream clears, so the two can never
+     drift apart (a taller island used to swallow the top of the video on
+     Xiaomi, where the safe area is 0). YouTube keeps its own padding. */
+  #chatBox.match #chatHeader,
+  #chatBox.cinema #chatHeader {
+    height: calc(env(safe-area-inset-top, 0px) + 40px) !important;
+  }
+  #chatBox.match #screenWrap:not(.fs-zoom),
+  #chatBox.cinema #screenWrap:not(.fs-zoom) {
+    padding-top: calc(env(safe-area-inset-top, 0px) + 40px) !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Fullscreen fallback for WebViews without the Fullscreen API. */
+  #screenWrap.fs-zoom {
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 10099 !important;
+    width: 100vw !important;
+    height: 100dvh !important;
+    max-width: none !important;
+    max-height: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    background: #000 !important;
+  }
+
+  /* ══════════════════════════════════════════════════════════════════════
+     NO BLUR ANYWHERE — except one soft shadow UNDER the chat islands.
+     Frost was leaking into settings, games, modals and the watch stage. It is
+     killed globally on every element and pseudo-element, on every platform.
+     The only soft blur left is a subtle shadow under the chat island and its
+     round buttons: chat mode only, never in watch mode, never on top of the
+     controls covering them.
+     ══════════════════════════════════════════════════════════════════════ */
+  html body :not(#__noblur_1__):not(#__noblur_2__):not(#__noblur_3__):not(#__noblur_4__):not(#__noblur_5__),
+  html body :not(#__noblur_1__):not(#__noblur_2__):not(#__noblur_3__):not(#__noblur_4__):not(#__noblur_5__)::before,
+  html body :not(#__noblur_1__):not(#__noblur_2__):not(#__noblur_3__):not(#__noblur_4__):not(#__noblur_5__)::after {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+  /* The watch-stage glow was a real CSS blur, not a backdrop filter. */
+  html body #chatBox.match #watchSection::before,
+  html body #chatBox.cinema #watchSection::before {
+    filter: none !important;
+  }
+  /* NO SHADOWS AT ALL. The soft shadow that used to sit under the islands
+     painted dark halos around every round button and above the status bar —
+     exactly the effect the user kept asking to remove. It is gone. */
+
+  /* ══════════════════════════════════════════════════════════════════════
+     NO MOTION — the shell, lists, keyboard and panels must not slide or
+     animate. Functional indicators (voice/music) are left alone; only the
+     structural movement that made it feel like a moving web page is killed.
+     ══════════════════════════════════════════════════════════════════════ */
+  html.kbd-smooth #chatBox,
+  html.kbd-smooth body #chatBox#chatBox:not(.match):not(.cinema) #chatComposer,
+  html.kbd-smooth body #chatBox#chatBox:not(.match):not(.cinema) #replyPreview {
+    transition: none !important;
+  }
+  html body #chatBox.match,
+  html body #chatBox.match #watchSection::before,
+  html body #chatBox.match #messagesList,
+  html body #chatBox.match #chatComposer,
+  html body #chatBox.match #replyPreview,
+  html body #chatBox.match #stageId,
+  html body #chatBox.match.sliding,
+  html body #chatBox.match.sliding #chatComposer,
+  html body #chatBox .chat-row,
+  html body #chatBox .chat-row.pop,
+  html body #chatBox #typingRow.show,
+  html body #rolePick.open,
+  html body #rolePick .rp-btns button,
+  html body #chatSettings .cs-rowbtn,
+  html body #chatSettings .cs-switch span,
+  html body #chatSettings .cs-switch span .cs-tick {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  /* ══════════════════════════════════════════════════════════════════════
+     FINAL BLUR / MOTION SWEEP — applies to the WHOLE document, not just chat.
+     The decorative blobs on the home screen used a real `filter: blur(30px)`
+     with a drifting animation; that is why blur and movement were still
+     visible everywhere after the earlier backdrop-filter-only kill.
+     ══════════════════════════════════════════════════════════════════════ */
+  /* The old form chained five :not(#__nosweep_N__) exclusions that matched no
+     element at all. It bought five IDs of specificity but made every style
+     recalculation test five negative IDs against every node and pseudo-element
+     on the page. Repeating one real ID on <html> keeps the exact same cascade
+     weight while the engine checks it once per selector, not once per node. */
+  html#sweepRoot#sweepRoot#sweepRoot#sweepRoot#sweepRoot body *,
+  html#sweepRoot#sweepRoot#sweepRoot#sweepRoot#sweepRoot body *::before,
+  html#sweepRoot#sweepRoot#sweepRoot#sweepRoot#sweepRoot body *::after {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    -webkit-filter: none !important;
+    filter: none !important;
+    animation: none !important;
+    transition: none !important;
+    box-shadow: none !important;
+  }
+
+  /* ══════════════════════════════════════════════════════════════════════
+     FUNCTIONAL MOTION — restored on purpose after the global sweep above.
+     The sweep is intentional (it kills decorative blur/motion for speed) but
+     it also froze the small indicators that actually carry meaning: the three
+     typing dots, the live "recording" wave, the playing-voice pulse and the
+     partner's playback glow. Each selector below adds one real #chatBox id so
+     it outranks the sweep (6 ids vs 5) and only re-enables that exact effect —
+     nothing decorative is brought back.
+     ══════════════════════════════════════════════════════════════════════ */
+  html#sweepRoot#sweepRoot#sweepRoot#sweepRoot#sweepRoot body #chatBox #typingRow.show {
+    animation: typingIn .22s ease-out !important;
+  }
+  html#sweepRoot#sweepRoot#sweepRoot#sweepRoot#sweepRoot body #chatBox .typing-bubble i {
+    animation: typingDot 1.1s infinite ease-in-out !important;
+  }
+  html#sweepRoot#sweepRoot#sweepRoot#sweepRoot#sweepRoot body #chatBox .typing-bubble i:nth-child(2) { animation-delay: .18s !important; }
+  html#sweepRoot#sweepRoot#sweepRoot#sweepRoot#sweepRoot body #chatBox .typing-bubble i:nth-child(3) { animation-delay: .36s !important; }
+  html#sweepRoot#sweepRoot#sweepRoot#sweepRoot#sweepRoot body #chatBox #recRow.show {
+    animation: typingIn .22s ease-out !important;
+  }
+  html#sweepRoot#sweepRoot#sweepRoot#sweepRoot#sweepRoot body #chatBox .rec-bubble svg {
+    animation: recMicPulse 1s ease-in-out infinite alternate !important;
+  }
+  html#sweepRoot#sweepRoot#sweepRoot#sweepRoot#sweepRoot body #chatBox .rec-bubble .rec-wave i {
+    animation: recMini .7s ease-in-out infinite alternate !important;
+  }
+  html#sweepRoot#sweepRoot#sweepRoot#sweepRoot#sweepRoot body #chatBox .rec-bubble .rec-wave i:nth-child(2) { animation-delay: .12s !important; }
+  html#sweepRoot#sweepRoot#sweepRoot#sweepRoot#sweepRoot body #chatBox .rec-bubble .rec-wave i:nth-child(3) { animation-delay: .24s !important; }
+  html#sweepRoot#sweepRoot#sweepRoot#sweepRoot#sweepRoot body #chatBox .chat-voice.playing .vp {
+    animation: vpPulse 1.6s ease-in-out infinite !important;
+  }
+  html#sweepRoot#sweepRoot#sweepRoot#sweepRoot#sweepRoot body #chatBox .chat-voice.remote-play .vwave i {
+    animation: vRemoteBar .9s ease-in-out infinite alternate !important;
+  }
+  html#sweepRoot#sweepRoot#sweepRoot#sweepRoot#sweepRoot body #chatBox .chat-voice.remote-play .vwave i:nth-child(3n) { animation-delay: .1s !important; }
+  html#sweepRoot#sweepRoot#sweepRoot#sweepRoot#sweepRoot body #chatBox .chat-voice.remote-play .vwave i:nth-child(3n+1) { animation-delay: .22s !important; }
+  /* The partner's playback glow needs its ring/shadow back — the sweep wiped
+     every box-shadow on the page. Kept pink and soft so it reads as "they are
+     listening", never as a heavy shadow. */
+  html#sweepRoot#sweepRoot#sweepRoot#sweepRoot#sweepRoot body #chatBox .chat-voice.remote-play .vp {
+    box-shadow: 0 0 0 2px rgba(233,30,99,.32), 0 4px 16px rgba(233,30,99,.42) !important;
+  }
+  html#sweepRoot#sweepRoot#sweepRoot#sweepRoot#sweepRoot body #chatBox .chat-voice .vwave i.ron {
+    box-shadow: 0 0 6px rgba(255,79,149,.65) !important;
+  }
+  /* On the sender's own (pink) bubble the pink glow would disappear, so the
+     reached-by-partner bars turn white with a soft halo instead. */
+  html#sweepRoot#sweepRoot#sweepRoot#sweepRoot#sweepRoot body #chatBox .chat-row.me .chat-voice .vwave i.ron {
+    background: #fff !important;
+    box-shadow: 0 0 7px rgba(255,255,255,.9) !important;
+  }
+  /* The vinyl record is a functional indicator: it must keep turning while
+     its song plays, exactly like the voice bars above. The global motion
+     sweep froze it, which is why a sent music card looked dead on both
+     phones. Re-enable only the disc (and the tiny EQ / cassette reels that
+     older cards still use) — no decorative animation comes back. */
+  html#sweepRoot#sweepRoot#sweepRoot#sweepRoot#sweepRoot body #chatBox .chat-music.playing .cm-disc {
+    animation: cmDiscSpin 3.2s linear infinite !important;
+  }
+  html#sweepRoot#sweepRoot#sweepRoot#sweepRoot#sweepRoot body #chatBox .chat-music.playing .cm-disc.dragging {
+    animation: none !important;
+  }
+  html#sweepRoot#sweepRoot#sweepRoot#sweepRoot#sweepRoot body #chatBox .chat-music.playing .cm-eq i:nth-child(1) {
+    animation: cmEq .68s ease-in-out infinite alternate !important;
+  }
+  html#sweepRoot#sweepRoot#sweepRoot#sweepRoot#sweepRoot body #chatBox .chat-music.playing .cm-eq i:nth-child(2) {
+    animation: cmEq .52s .1s ease-in-out infinite alternate !important;
+  }
+  html#sweepRoot#sweepRoot#sweepRoot#sweepRoot#sweepRoot body #chatBox .chat-music.playing .cm-eq i:nth-child(3) {
+    animation: cmEq .78s .22s ease-in-out infinite alternate !important;
+  }
+  html#sweepRoot#sweepRoot#sweepRoot#sweepRoot#sweepRoot body #chatBox .chat-music.playing .cm-reel {
+    animation: cmSpin 1.9s linear infinite !important;
+  }
+
+  /* ══════════════════════════════════════════════════════════════════════
+     WATCH-MODE TOP ISLAND — Xiaomi / Samsung report env(safe-area-inset-top)
+     as 0 even though the status bar is ~32px tall, so the full-width watch
+     header was painted at y=0 straight over the status bar ("island too
+     high"). One shared minimum inset puts the bar BELOW the status bar on
+     those devices and keeps the message list and the stream clearing exactly
+     the same amount.
+
+     iPhone is unaffected: its real safe-area value (e.g. 47px) is always
+     larger than the 32px minimum, so max() returns the original value and
+     every geometry stays byte-identical to what it was before.
+     ══════════════════════════════════════════════════════════════════════ */
+  :root {
+    --watch-top: max(env(safe-area-inset-top, 0px), 32px);
+    --watch-head: calc(var(--watch-top) + 40px);
+  }
+  html body #chatBox.match #chatHeader,
+  html body #chatBox.cinema #chatHeader {
+    top: var(--watch-top) !important;
+    height: 40px !important;
+    padding-top: 4px !important;
+  }
+  html body #chatBox.match #messagesList {
+    padding-top: var(--watch-head) !important;
+  }
+  html body #chatBox.match #screenWrap:not(.fs-zoom),
+  html body #chatBox.cinema #screenWrap:not(.fs-zoom) {
+    padding-top: var(--watch-head) !important;
+  }
+  html body #chatBox.cinema #ytWrap {
+    padding-top: calc(var(--watch-top) + 33px) !important;
+  }
+  html body #chatBox.cinema #ytPlayer {
+    max-height: calc(100dvh - var(--watch-top) - 33px) !important;
+  }
+  /* Watch mode leaves only the status bar above the stage. */
+  html body #chatBox.match #stageId,
+  html body #chatBox.cinema #stageId {
+    display: none !important;
+  }
+
+  /* ══════════════════════════════════════════════════════════════════════
+     LIQUID MOTION / GLASS LAYER — r55
+     The global sweep above intentionally removes CSS-driven fades, blur and
+     shadows. This layer never uses those properties: the glass is layered
+     gradients + a 1px rim, and every movement is a WAAPI animation on
+     transform / opacity / scale / translate (GPU only).
+     Tune the whole site from these variables, or live from the console:
+     LX.set({ press:.95, lift:-2, dur:220, glass:.2 })
+     ══════════════════════════════════════════════════════════════════════ */
+  :root {
+    --lx-press: .965;          /* shrink amount while a control is pressed */
+    --lx-lift: -1px;           /* desktop hover lift                       */
+    --lx-dur: 170ms;           /* one speed knob for all micro-motion      */
+    --lx-reveal: 12px;         /* entrance travel distance                 */
+    --lx-glass-rgb: 255,255,255;
+    --lx-glass-a: .15;         /* top sheen strength                       */
+    --lx-glass-b: .025;        /* mid sheen strength                       */
+    --lx-glass-rim: .18;       /* 1px rim strength                         */
+  }
+
+  /* Faux optical glass: one sheen + one rim, both painted behind the text
+     (negative z-index + isolation) so contrast never drops. */
+  .lx-glass {
+    position: relative;
+    isolation: isolate;
+  }
+  .lx-glass::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    pointer-events: none;
+    background:
+      radial-gradient(120% 90% at 50% 118%,
+        rgba(var(--lx-glass-rgb), .09),
+        rgba(var(--lx-glass-rgb), 0) 58%),
+      linear-gradient(180deg,
+        rgba(var(--lx-glass-rgb), calc(var(--lx-glass-a) + .07)) 0%,
+        rgba(var(--lx-glass-rgb), var(--lx-glass-b)) 38%,
+        rgba(var(--lx-glass-rgb), 0) 62%);
+  }
+  .lx-glass::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    pointer-events: none;
+    border: 1px solid rgba(var(--lx-glass-rgb), var(--lx-glass-rim));
+    border-top-color: rgba(var(--lx-glass-rgb), calc(var(--lx-glass-rim) + .20));
+  }
+
+  /* Press ripple (JS creates the span, WAAPI expands it). */
+  [data-lx-ripple] {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .lx-ripple {
+    position: absolute;
+    z-index: -1;
+    border-radius: 50%;
+    pointer-events: none;
+    background: radial-gradient(circle,
+      rgba(255,255,255,.55) 0%,
+      rgba(255,255,255,.16) 45%,
+      rgba(255,255,255,0) 70%);
+  }
+
+  /* Loading ring for async controls (upload busy state). */
+  #attachBtn { position: relative; }
+  .lx-spin {
+    position: absolute;
+    inset: 4px;
+    z-index: 2;
+    border-radius: 50%;
+    pointer-events: none;
+    border: 2px solid currentColor;
+    border-top-color: transparent;
+    opacity: .55;
+  }
+
+  /* Copy / action confirmation pill. */
+  #lxToast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(86px + env(safe-area-inset-bottom, 0px));
+    transform: translateX(-50%);
+    z-index: 2147483000;
+    max-width: min(80vw, 340px);
+    padding: 10px 17px;
+    border-radius: 999px;
+    background: rgba(20,22,30,.94);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,.20);
+    opacity: 0;
+    font: 600 13px/1.4 system-ui, -apple-system, sans-serif;
+    text-align: center;
+    pointer-events: none;
+    direction: rtl;
+  }
+
+  /* Scroll-aware header: solidifies once the thread is scrolled. */
+  #chatBox:not(.match):not(.cinema) #chatHeader.lx-scrolled {
+    background: rgba(250,250,252,.96);
+    border-bottom-color: rgba(0,0,0,.14);
+  }
+  html[data-theme="dark"] #chatBox:not(.match):not(.cinema) #chatHeader.lx-scrolled {
+    background: rgba(20,22,27,.96);
+    border-bottom-color: rgba(255,255,255,.18);
+  }
+
+  /* Heavy Warthog action pill — emerald hover fill + arrow rotation, both via WAAPI.
+     From Uiverse.io by nathAd17 - https://uiverse.io/nathAd17/heavy-warthog-57 (MIT License, Copyright (c) nathAd17 (nathan ady)) */
+  .hw-btn {
+    position: relative;
+    z-index: 0;
+    overflow: hidden;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border-radius: 999px;
+    border: 1.5px solid rgba(20,22,30,.16);
+    background: linear-gradient(180deg, rgba(250,250,252,.97), rgba(230,235,242,.92));
+    padding: 12px 22px;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 800;
+    color: #b3261e;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .hw-btn .hw-fill { position: absolute; inset: 0; z-index: 0; border-radius: inherit; background: linear-gradient(135deg, #34d399, #059669); transform: scale(0); opacity: 0; pointer-events: none; }
+  .hw-btn .hw-arrow { position: relative; z-index: 1; width: 30px; height: 30px; display: block; transform: rotate(45deg); }
+
+  /* Smart Ladybug cloud loader — structure only, all motion is WAAPI.
+     From Uiverse.io by andrew-manzyk - https://uiverse.io/andrew-manzyk/smart-ladybug-8 (MIT License, Copyright (c) andrew-manzyk (Andrew Manzyk)) */
+
+  /* Thin Sloth now-playing card — scoped rename of the uiverse component.
+     From Uiverse.io by Praashoo7 - https://uiverse.io/Praashoo7/thin-sloth-31 (MIT License, Copyright (c) Praashant (Prashant)) */
+
+  @media (prefers-reduced-motion: reduce) {
+    .lx-glass::before,
+    .lx-glass::after,
+    .lx-ripple,
+    .lx-spin { display: none !important; }
+    #chatBox:not(.match):not(.cinema) #chatHeader.lx-scrolled {
+      background: rgba(250,250,252,.96);
+    }
+    html[data-theme="dark"] #chatBox:not(.match):not(.cinema) #chatHeader.lx-scrolled {
+      background: rgba(20,22,27,.96);
+    }
+  }
+
+  /* ══════════════════════════════════════════════════════════════════════
+     STREAM STAGE — FIT ONCE, NO EXTRA LETTERBOX, NO TOP GLOW (r100)
+
+     المشكلة: الحاوية كانت تأخذ padding-top مساوي لشريط الحالة + الجزيرة
+     (--watch-head ≈ 87px على آيفون، 72px على شاومي) من الداخل، ثم الفيديو
+     16:9 يُحشر بـ object-fit: contain داخل المساحة المتبقية. النتيجة: صورة
+     صغيرة أعلى الشاشة، شريط أسود تحتها، وفوقها لمعة ambLight وتوهج
+     watchSection::before تحت شريط الحالة مباشرة.
+
+     الإصلاح: الحاوية تبدأ بعد شريط الحالة (top/height)، ولا padding داخلي؛
+     الفيديو يملأ الحاوية بالكامل ويُوسَّط بـ contain داخلها فقط. لا قصّ،
+     لا تشويه، ولا لمس لأي مسار التقاط/إرسال: بث الجوال (ScreenCaptureKit)
+     وبث الكمبيوتر (getDisplayMedia) وال viewer عبر WebRTC تعمل كما هي.
+     ══════════════════════════════════════════════════════════════════════ */
+  html body #chatBox.match #screenWrap:not(.fs-zoom),
+  html body #chatBox.cinema #screenWrap:not(.fs-zoom),
+  html body #chatBox.stage-on #screenWrap:not(.fs-zoom) {
+    top: var(--watch-head) !important;
+    height: calc(100% - var(--watch-head)) !important;
+    max-height: none !important;
+    padding-top: 0 !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+  html body #chatBox.match #screenVideo,
+  html body #chatBox.cinema #screenVideo,
+  html body #chatBox.stage-on #screenVideo {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: none !important;
+    max-height: none !important;
+    aspect-ratio: auto !important;
+    object-fit: contain !important;
+    object-position: center center !important;
+    margin: 0 !important;
+    background: #000 !important;
+  }
+  /* no glow above the stream: the status bar is the only thing up there */
+  html body #chatBox.stage-on #ambLight,
+  html body #chatBox.match #ambLight,
+  html body #chatBox.cinema #ambLight,
+  html body #chatBox.stage-on #watchSection::before,
+  html body #chatBox.match #watchSection::before,
+  html body #chatBox.cinema #watchSection::before {
+    display: none !important;
+  }
+
+  /* ══════════════════════════════════════════════════════════════════════
+     r101 — XIAOMI/ANDROID EDGE-TO-EDGE + QUICK PRIVACY LOCK
+
+     شاومي: لا شريط ملوّن فوق ولا تحت. الفيديو/الشات يمتد من أعلى الشاشة
+     لأسفلها (مثل آيفون standalone): الحاوية تبدأ عند 0 في وضع البث،
+     وخلفية الجذر تصير لون الشاشة نفسها متى فُتح الشات فلا يظهر أي شريط
+     أبيض/مختلف عند اختلاف dvh أو أسفل شريط التنقّل. بدون قصّ للفيديو.
+
+     r122: أُزيل غطاء الخصوصية «خطة حياة صحية» بطلب المستخدم — عند إخفاء
+     الصفحة يبقى الشات كما هو، وعند الرجوع يعود على حالته.
+     ══════════════════════════════════════════════════════════════════════ */
+  html:has(#chatBox.open) { background-color: #07080b; }
+  html:has(#chatBox.match), html:has(#chatBox.cinema) { background-color: #000; }
+  html.android-edge body #chatBox.stage-on #screenWrap:not(.fs-zoom) {
+    top: 0 !important;
+    height: 100% !important;
+  }
+  /* r122 photo-streak pill — its OWN island in the top row, centered in the
+     gap between the name island and the float buttons (not inside either).
+     WAAPI pulses only, no CSS animation (Xiaomi sweep rule). streakPlace()
+     sets its left into the measured gap (no CSS transform), so WAAPI scale
+     pulses never shift it. */
+  .streak-pill {
+    position: absolute; z-index: 900; top: calc(env(safe-area-inset-top) + 10px);
+    left: 0; width: max-content;
+    display: inline-flex; align-items: center; gap: 3px; height: 40px;
+    padding: 0 11px; border-radius: 999px;
+    background: #1d1f28; border: .5px solid rgba(255,255,255,.10);
+    color: #fff; font-family: inherit; font-size: 13px; font-weight: 800;
+    cursor: pointer; -webkit-tap-highlight-color: transparent;
+  }
+  .streak-pill[hidden] { display: none !important; }
+  .streak-pill .st-flame { font-size: 14px; line-height: 1; }
+  .streak-pill.st-warn { background: #3a2410; border-color: rgba(255,140,0,.75); }
+  #chatBox.match .streak-pill, #chatBox.cinema .streak-pill { display: none !important; }
+  body.game-open .streak-pill { display: none !important; }
+  body:has(#cinemaModal.open, #gamesModal.open, #musModal.open, #musPlayer.open) .streak-pill { z-index: 6; }
+  /* r124 voice filter toggle (recBar) + receiver badge on filtered voices */
+  #recFilterBtn {
+    flex: 0 0 auto; height: 32px; padding: 0 12px; border-radius: 999px;
+    background: transparent; border: .5px solid rgba(255,140,0,.55);
+    color: inherit; font-family: inherit; font-size: 12px; font-weight: 700;
+    cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+  }
+  #recFilterBtn[aria-pressed="true"] { background: #ff7a00; border-color: #ff7a00; color: #fff; }
+  .vfil-badge {
+    flex: 0 0 auto; font-size: 10px; font-weight: 700; line-height: 1; padding: 3px 7px;
+    border-radius: 999px; background: rgba(255,122,0,.16); color: #ff9a3c;
+    border: .5px solid rgba(255,140,0,.45); white-space: nowrap;
+  }
+  /* r132 segment picker on the preview waveform (like the reference image):
+     white bars + a draggable selection window whose played part fills with
+     the orange→pink gradient. Bars are a deterministic visual guide seeded
+     by track title+artist (selection times themselves are exact). */
+  .mp-wavewrap { position: relative; margin: 12px 2px 2px; }
+  .mp-wave { display: flex; align-items: center; gap: 2px; height: 44px; overflow: hidden; }
+  .mp-wave i { flex: 1; min-width: 2px; background: rgba(255,255,255,.78); border-radius: 2px; display: block; }
+  .mp-wavesel {
+    position: absolute; left: 0; top: 0; height: 44px; width: 30%;
+    border: 2.5px solid #fff; border-radius: 10px; box-sizing: border-box;
+    overflow: hidden; touch-action: none; cursor: grab; background: rgba(0,0,0,.18);
+  }
+  .mp-ws-fill { position: absolute; inset: 0 auto 0 0; width: 0; background: linear-gradient(180deg,#ff9a3c,#ff2e7e); opacity: .88; }
+  .mp-ws-h { position: absolute; top: 0; width: 16px; height: 100%; cursor: ew-resize; }
+  .mp-ws-h.l { left: 0; } .mp-ws-h.r { right: 0; }
+  .mp-wavetimes { display: flex; justify-content: space-between; font-size: 11px; opacity: .8; margin-top: 5px; }
+  /* r134 hidden embedded-YouTube transport for music (audio only) */
+  .mp-ytmine { position: absolute; width: 2px; height: 2px; opacity: 0; pointer-events: none; border: 0; }
+  #musPlayer iframe.mp-ytmine, #plYt { width: 2px; height: 2px; opacity: 0; }
+  /* ── r127 broadcast fit (all streams except YouTube, which is untouched):
+     the wrap takes the SOURCE aspect at the largest size fitting the stage
+     (CSS fallback 16/9 in the upper area; JS fitScreenWrap() sets exact px
+     from the real stream size). In-flow (not absolute) so rotation can never
+     push the bottom off-screen in match mode. width/height stay non-!important
+     so the JS px size wins; if JS has not run, 100% + 16/9 still applies. */
+  html body #chatBox.cinema #screenWrap:not(.fs-zoom),
+  html body #chatBox.stage-on #screenWrap:not(.fs-zoom) {
+    position: relative !important;
+    top: auto !important;
+    inset: auto !important;
+    width: 100%;
+    max-width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 16 / 9;
+    max-height: calc(100dvh - var(--watch-head)) !important;
+    margin-top: var(--watch-head) !important;
+    margin-inline: auto !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+  }
+  /* r128 match mode containment: the wrap ABSOLUTELY fills the grid stage
+     (definite size, padding-top clears the status island, border-box) and
+     the video contains inside it — measured overflow bottom was the old
+     calc(100%-head) !important height stacking with margin-top under flow
+     layout. JS fitScreenWrap leaves match mode alone (clears its inline px). */
+  html body #chatBox.match #screenWrap:not(.fs-zoom) {
+    position: absolute !important;
+    inset: 0 !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: none !important;
+    max-height: none !important;
+    aspect-ratio: auto !important;
+    margin: 0 !important;
+    padding-top: var(--watch-head) !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+  }

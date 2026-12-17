@@ -17,8 +17,8 @@ targets:
     platform: iOS
     sources:
       - MarammLiveApp.swift
-      - path: index.html
-        buildPhase: resources
+      - path: web
+        type: folder
       - Assets.xcassets
     icon: Assets.xcassets/AppIcon.appiconset
     settings:
@@ -30,7 +30,7 @@ targets:
         CFBundleDisplayName: Maramm Live
         CFBundleName: MarammLive
         CFBundleShortVersionString: "1"
-        CFBundleVersion: "6"
+        CFBundleVersion: "7"
         UILaunchScreen: {}
         NSScreenCaptureUsageDescription: "نحتاج إذن تسجيل الشاشة لعرض شاشتك المباشرة على موقع الطرف الآخر بإذنك."
         UIBackgroundModes:
